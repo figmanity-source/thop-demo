@@ -1,0 +1,14 @@
+---
+description: BIOVITY THOP design and migration requirements
+alwaysApply: true
+---
+- Preserve the existing visuals and section content when migrating the HTML prototypes to React/Next.js.
+- Current prototypes are in public/prototypes/dark.html and public/prototypes/alternating.html.
+- Maintain two design variants: full dark and alternating graphite/off-white.
+- Hero retains its own chrome 3D sculpture; do not make it travel between sections.
+- Preserve five-stage THOP journey: DISCOVER, BIOBLUEPRINT, DOX, CELLUTION, CONTINUUM.
+- Preserve 0–100% centered numeric loader, rounded dark cards, scroll-controlled typography, mobile navigation, and responsive typography.
+- Do not reintroduce scroll snapping.
+- Keep 3D canvas transparent and avoid accidental rectangular radial backgrounds behind standalone objects.
+- Use careful medical wording: no guaranteed regenerative outcomes.
+- Convert one section at a time, verify desktop and mobile before deleting legacy code.

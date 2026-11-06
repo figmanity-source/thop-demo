@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111111">
-<title>BIOVITY — THOP | Immersive 3D Homepage V2</title>
+<title>BIOVITY — THOP | Immersive 3D Homepage V18</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -354,6 +354,61 @@ header nav{align-items:center}
 .motion-eyebrow{opacity:var(--reveal,0);transform:translateY(calc((1 - var(--reveal,0))*12px));will-change:transform,opacity}
 @media(prefers-reduced-motion:reduce){.motion-heading .motion-line>span,.motion-eyebrow{opacity:1!important;transform:none!important;filter:none!important;will-change:auto!important}}
 
+/* V17: alternate full-bleed dark / warm off-white sections.
+   Keep 3D artwork transparent and keep deliberate card gradients. */
+:root{--ivory:#f2f1ee;--ivory-muted:#66645f;--dark:#111112}
+#scene{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ z-index:0!important;mix-blend-mode:normal!important;
+ opacity:1!important;
+}
+.hero{background:#111112!important;color:#f2f1ee!important;isolation:isolate}
+.hero:after{background:linear-gradient(90deg,#111112 0%,#111112e8 25%,#11111222 75%,transparent)!important;z-index:1!important}
+.hero-inner,.hero-rail{z-index:3!important}
+#journey{background:var(--ivory)!important;color:#181818!important;border-color:#d7d5d0!important}
+#journey p,#journey .eyebrow{color:var(--ivory-muted)!important}
+#scrollJourney,#scrollJourney>.sticky{background:#111112!important;color:#f2f1ee!important}
+#blueprint{background:var(--ivory)!important;color:#181818!important}
+#twin{background:#111112!important;color:#f2f1ee!important}
+#dox{background:var(--ivory)!important;color:#181818!important}
+#science{background:#111112!important;color:#f2f1ee!important}
+#continuum{background:var(--ivory)!important;color:#181818!important}
+#centre{background:#111112!important;color:#f2f1ee!important}
+#contact{background:var(--ivory)!important;color:#181818!important}
+#blueprint .body,#dox .body,#continuum .body,#contact .body{color:#65635e!important}
+#blueprint .section-head,#dox .section-head,#continuum .section-head,#contact .section-head{color:#585651!important}
+#blueprint .pill,#dox .pill,#continuum .pill,#contact .pill{border-color:#282725!important}
+#blueprint .pill:hover,#dox .pill:hover,#continuum .pill:hover,#contact .pill:hover{background:#181818!important;color:#f2f1ee!important}
+#blueprint .test{background:#1d1d1e!important;background-image:linear-gradient(145deg,#303134,#171718)!important;color:#fff!important}
+#dox [style*="radial-gradient"]{background:#1d1d1e!important;background-image:linear-gradient(140deg,#2a2b2d,#171718)!important;color:#fff!important;border-color:#343436!important}
+#dox [style*="radial-gradient"] .section-head{color:#c5c2be!important}
+#continuum .continuum-stage{
+ background-color:#202123!important;
+ background-image:radial-gradient(ellipse at 52% 43%,#65656845,transparent 76%),linear-gradient(118deg,#121314,#28292b 39%,#303133 53%,#1a1b1d 78%,#111213)!important;
+ color:#f2f1ee!important
+}
+#continuum .continuum-tags{color:#f2f1ee!important}
+#contact .pill{color:#181818!important}
+#centre .centre-copy{background:#111112!important}
+#centre .architecture{background:#171719!important}
+#centre .body{color:#aaa!important}
+#blueprint,#twin,#dox,#science,#continuum,#centre,#contact{border-top:0!important}
+#journey .motion-heading .motion-line>span,#blueprint .motion-heading .motion-line>span,#dox .motion-heading .motion-line>span,#continuum .motion-heading .motion-line>span,#contact .motion-heading .motion-line>span{color:inherit}
+footer{background:#111112!important;color:#aaa!important}
+@media(max-width:700px){
+ .hero:after{background:linear-gradient(90deg,#111112f5 0%,#111112d9 32%,#11111222 95%)!important}
+}
+
+
+/* V18 fix: Hero Three.js canvas lives inside hero, not behind opaque sections. */
+#top{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#top #scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;opacity:1!important;display:block!important;mix-blend-mode:normal!important;pointer-events:none!important}
+#top:after{z-index:2!important;pointer-events:none!important}
+#top .hero-inner,#top .hero-rail{position:relative;z-index:3!important}
+#top .hero-rail{position:absolute}
+@media(max-width:700px){#top #scene{opacity:.85!important}}
+
 /* Unified content grid: same max width and side gutters in every section. */
 :root{--site-max:1440px;--site-gutter:clamp(22px,5vw,80px);--site-inset:max(var(--site-gutter),calc((100vw - var(--site-max))/2 + var(--site-gutter)))}
 header{padding-inline:var(--site-inset)!important}
@@ -379,6 +434,28 @@ footer{padding-left:var(--site-inset)!important;padding-right:var(--site-inset)!
  :root{--site-gutter:22px}
  .journey-copy{margin-left:var(--site-inset)!important;margin-right:var(--site-inset)!important}
  .hero-rail{left:var(--site-inset)!important;right:var(--site-inset)!important}
+}
+
+
+/* Typography correction: keep full words intact in narrow editorial columns. */
+.section .display,.journey-intro h2,.cta h2{
+ font-size:clamp(32px,3.65vw,58px)!important;
+ line-height:1.13!important;
+ letter-spacing:-.055em!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+ hyphens:none!important;
+}
+.blueprint .display{font-size:clamp(30px,3.1vw,49px)!important;letter-spacing:-.06em!important}
+.motion-heading .motion-line{overflow:visible!important;max-width:100%}
+.motion-heading .motion-line>span{word-break:keep-all!important;overflow-wrap:normal!important}
+@media(max-width:1100px){.blueprint{grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;gap:4%!important}}
+@media(max-width:900px){
+ .section .display,.journey-intro h2,.cta h2{font-size:clamp(34px,6.2vw,54px)!important}
+ .blueprint .display{font-size:clamp(34px,6.2vw,54px)!important}
+}
+@media(max-width:480px){
+ .section .display,.journey-intro h2,.cta h2,.blueprint .display{font-size:clamp(30px,8vw,39px)!important;letter-spacing:-.055em!important}
 }
 
 </style>
@@ -427,7 +504,7 @@ footer{padding-left:var(--site-inset)!important;padding-right:var(--site-inset)!
 </script>
 
 <main>
-<canvas id="scene" aria-label="Persistent 3D metallic biological sculpture"></canvas><section class="hero" id="top"><div class="hero-inner"><div class="eyebrow">BIOVITY / THE HUMAN OPTIMISATION PROTOCOL</div><h1>THOP<span class="hero-period">.</span></h1><h2>Your biology.<br>Your greatest asset.</h2><div class="actions"><a class="pill fill" href="#journey">EXPLORE THE JOURNEY <span aria-hidden="true">↗</span></a></div></div><div class="hero-rail"><span>01 / BIOLOGICAL LONGEVITY</span><span>SCROLL TO EXPLORE ↓</span></div></section>
+<section class="hero" id="top"><canvas id="scene" aria-label="Hero 3D metallic biological sculpture"></canvas><div class="hero-inner"><div class="eyebrow">BIOVITY / THE HUMAN OPTIMISATION PROTOCOL</div><h1>THOP<span class="hero-period">.</span></h1><h2>Your biology.<br>Your greatest asset.</h2><div class="actions"><a class="pill fill" href="#journey">EXPLORE THE JOURNEY <span aria-hidden="true">↗</span></a></div></div><div class="hero-rail"><span>01 / BIOLOGICAL LONGEVITY</span><span>SCROLL TO EXPLORE ↓</span></div></section>
 <div class="journey-intro" id="journey"><div><div class="eyebrow">THE FIVE-STEP JOURNEY</div><h2>Five steps.<br>One connected journey.</h2></div><p>We start by understanding your body. Then we build a personalised plan and stay with you as your needs change.</p></div>
 <section class="scroll" id="scrollJourney"><div class="sticky"><canvas id="journeyScene" aria-label="Scroll-driven interactive THOP 3D stages"></canvas><div class="journey-copy"><div class="eyebrow">THE THOP JOURNEY / 01—05</div><div class="number" id="stepNumber">01</div><h2 id="stepTitle">DISCOVER</h2><p id="stepText">Your journey begins with a conversation. We listen to your health history, goals and questions.</p><div class="progress" id="progress"><i class="active"></i><i></i><i></i><i></i><i></i></div></div></div></section>
 <section class="section dark section-pad blueprint" id="blueprint"><div class="reveal"><div class="section-head">[02] / BIOBLUEPRINT</div><h2 class="display">Understand<br>your biology.</h2><p class="body">Three different tests help us build a connected picture of your health. Your clinician brings the results together into a plan made for you.</p><a class="pill" href="#twin">EXPLORE BIOBLUEPRINT ↗</a></div><div class="test-grid reveal"><div class="test"><small>01 / DIAGNOSTICS</small><canvas class="card3d" id="testOne" aria-label="Chrome cellular orb"></canvas><b>CELL SCORE ↗</b></div><div class="test"><small>02 / BIOMARKERS</small><canvas class="card3d" id="testTwo" aria-label="Chrome molecule cluster"></canvas><b>BLOOD TESTS ↗</b></div><div class="test"><small>03 / GENETICS</small><canvas class="card3d" id="testThree" aria-label="Chrome DNA helix"></canvas><b>NUTRIDNA ↗</b></div></div></section>
@@ -530,24 +607,14 @@ function getTravelTarget(){
   opacity:lerp(A.opacity,B.opacity,blend)
  };
 }
+// V17: Hero sculpture stays inside the hero. No scroll-travel choreography.
 function updatePersistentHero(t){
  if(!hero)return;
  const mobile=innerWidth<800;
- const target=getTravelTarget();
- // On phones the traveling sculpture remains on the outside of the text column.
- const x=mobile?Math.sign(target.x||1)*1.45:target.x;
- const scale=mobile?target.scale*.64:target.scale;
- const opacity=mobile?target.opacity*.64:target.opacity;
- const ease=reducedMotion.matches?1:.055;
- persistentX=lerp(persistentX,x,ease);
- persistentY=lerp(persistentY,target.y,ease);
- persistentScale=lerp(persistentScale,scale,ease);
- persistentOpacity=lerp(persistentOpacity,opacity,ease);
- hero.group.position.set(persistentX,persistentY,0);
- hero.group.scale.setScalar(persistentScale);
- hero.group.rotation.y=reducedMotion.matches?.25:t*.12+mouseX+scrollY*.00042;
- hero.group.rotation.x=reducedMotion.matches?.1:Math.sin(t*.15)*.12-mouseY+scrollY*.00015;
- document.getElementById('scene').style.opacity=String(persistentOpacity);
+ hero.group.position.set(mobile?1.3:2.5,0,0);
+ hero.group.scale.setScalar(mobile?.73:1.1);
+ hero.group.rotation.y=reducedMotion.matches?.25:t*.12+mouseX*.4;
+ hero.group.rotation.x=reducedMotion.matches?.1:Math.sin(t*.15)*.12-mouseY*.4;
  hero.renderer.render(hero.scene,hero.camera);
 }
 // Additional section-specific, real-time 3D scenes. Each canvas gets unique geometry.
