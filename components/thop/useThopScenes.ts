@@ -45,14 +45,16 @@ function disposeTree(root: THREE.Object3D) {
   });
 }
 
-function makeScene(canvas: HTMLCanvasElement): SceneEnv {
+function makeScene(canvas: HTMLCanvasElement, compact = false): SceneEnv {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
-    antialias: true,
-    powerPreference: "high-performance",
+    antialias: !compact,
+    powerPreference: compact ? "default" : "high-performance",
+    failIfMajorPerformanceCaveat: false,
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  canvas.addEventListener("webglcontextlost", (event) => event.preventDefault());
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.25 : 1.75));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -90,7 +92,7 @@ function makeScene(canvas: HTMLCanvasElement): SceneEnv {
   const resize = () => {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.75);
+    const ratio = Math.min(window.devicePixelRatio || 1, compact ? 1.25 : 1.75);
     if (width === 0 || height === 0 || (width === drawnWidth && height === drawnHeight && ratio === drawnRatio)) return;
     drawnWidth = width;
     drawnHeight = height;
@@ -140,17 +142,21 @@ export function useThopScenes(refs: SceneRefs) {
     let hero: SceneEnv | null = null;
     let journey: SceneEnv | null = null;
 
+    const compact = window.innerWidth < 900;
     try {
       if (heroCanvas) {
-        hero = makeScene(heroCanvas);
-        const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.58, 0.44, 240, 28, 2, 3), hero.mat);
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.017, 8, 160), hero.mat);
+        hero = makeScene(heroCanvas, compact);
+        const knot = new THREE.Mesh(
+          new THREE.TorusKnotGeometry(1.58, 0.44, compact ? 96 : 240, compact ? 12 : 28, 2, 3),
+          hero.mat,
+        );
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.017, 8, compact ? 80 : 160), hero.mat);
         ring.rotation.set(0.5, 0.5, 0.2);
         hero.group.add(knot, ring);
         environments.push(hero);
       }
       if (journeyCanvas) {
-        journey = makeScene(journeyCanvas);
+        journey = makeScene(journeyCanvas, compact);
         environments.push(journey);
       }
     } catch (error) {
@@ -203,7 +209,7 @@ export function useThopScenes(refs: SceneRefs) {
     const addExtra = (canvas: HTMLCanvasElement | null, kind: ExtraKind) => {
       if (!canvas) return;
       try {
-        const env = makeScene(canvas);
+        const env = makeScene(canvas, window.innerWidth < 900);
         environments.push(env);
         const chrome = env.mat;
         const darkMetal = new THREE.MeshPhysicalMaterial({ color: 0x777a80, metalness: 1, roughness: 0.23, clearcoat: 1 });
@@ -301,25 +307,59 @@ export function useThopScenes(refs: SceneRefs) {
       }
     };
 
-    addExtra(refs.testOne.current, "testOne");
-    addExtra(refs.testTwo.current, "testTwo");
-    addExtra(refs.testThree.current, "testThree");
-    addExtra(refs.twin.current, "twin");
-    addExtra(refs.cell.current, "cell");
-    addExtra(refs.continuum.current, "continuum");
-    addExtra(refs.centre.current, "centre");
+    const queued = new Map<HTMLCanvasElement, ExtraKind>();
+    const mounted = new Set<HTMLCanvasElement>();
+    const releaseExtra = (canvas: HTMLCanvasElement) => {
+      const index = extras.findIndex((item) => item.canvas === canvas);
+      if (index < 0) return;
+      const [item] = extras.splice(index, 1);
+      const envIndex = environments.indexOf(item.env);
+      if (envIndex >= 0) environments.splice(envIndex, 1);
+      item.env.dispose();
+      mounted.delete(canvas);
+    };
+    const ensureExtra = (canvas: HTMLCanvasElement) => {
+      if (mounted.has(canvas)) return;
+      const kind = queued.get(canvas);
+      if (!kind) return;
+      while (mounted.size >= 2) {
+        const victim = extras.find((item) => item.canvas !== canvas && !visible.has(item.canvas));
+        if (!victim) break;
+        releaseExtra(victim.canvas);
+      }
+      if (mounted.size >= 2) return;
+      const before = extras.length;
+      addExtra(canvas, kind);
+      if (extras.length > before) mounted.add(canvas);
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const canvas = entry.target as HTMLCanvasElement;
-          if (entry.isIntersecting) visible.add(canvas);
-          else visible.delete(canvas);
+          if (entry.isIntersecting) {
+            visible.add(canvas);
+            ensureExtra(canvas);
+          } else visible.delete(canvas);
         });
       },
-      { rootMargin: "150px" },
+      { rootMargin: "240px" },
     );
-    extras.forEach((item) => observer.observe(item.canvas));
+    (
+      [
+        [refs.testOne.current, "testOne"],
+        [refs.testTwo.current, "testTwo"],
+        [refs.testThree.current, "testThree"],
+        [refs.twin.current, "twin"],
+        [refs.cell.current, "cell"],
+        [refs.continuum.current, "continuum"],
+        [refs.centre.current, "centre"],
+      ] as const
+    ).forEach(([canvas, kind]) => {
+      if (!canvas) return;
+      queued.set(canvas, kind);
+      observer.observe(canvas);
+    });
 
     const updateJourney = () => {
       const element = document.getElementById("scrollJourney");
@@ -353,8 +393,16 @@ export function useThopScenes(refs: SceneRefs) {
       const t = time * 0.001;
       const mobile = window.innerWidth < 900;
       if (hero && !hero.renderer.getContext().isContextLost()) {
-        hero.group.position.set(mobile ? 0 : 2.5, 0, 0);
-        hero.group.scale.setScalar(mobile ? 0.9 : 1.1);
+        if (mobile) {
+          const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+          const visibleWidth = 2 * Math.tan((36 * Math.PI) / 360) * 9 * aspect;
+          const scale = Math.min(0.9, Math.max(0.4, (visibleWidth * 0.72) / 4.76));
+          hero.group.position.set(0, 0.08, 0);
+          hero.group.scale.setScalar(scale);
+        } else {
+          hero.group.position.set(2.5, 0, 0);
+          hero.group.scale.setScalar(1.1);
+        }
         hero.group.rotation.y = reduced ? 0.25 : t * 0.12 + mouseX * 0.4;
         hero.group.rotation.x = reduced ? 0.1 : Math.sin(t * 0.15) * 0.12 - mouseY * 0.4;
         hero.resize();

@@ -21,21 +21,25 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
       elements.forEach((element) => {
         const rect = element.getBoundingClientRect();
         if (rect.bottom < -90 || rect.top > height + 90) {
-          const settled = rect.top > height ? "0" : "1";
+          const above = rect.top <= height;
+          const settled = above ? "1" : "0";
           element.style.setProperty("--reveal", settled);
-          element.querySelectorAll<HTMLElement>(".motion-word").forEach((word) => word.style.setProperty("--reveal", settled));
+          if (element.classList.contains("motion-heading")) {
+            element.querySelectorAll<HTMLElement>(".motion-word").forEach((word) => word.style.setProperty("--reveal", settled));
+          }
           return;
         }
         const start = height * 0.94;
         const end = height * 0.6;
         const progress = reduce.matches ? 1 : ease(clamp((start - rect.top) / Math.max(1, start - end)));
         if (element.classList.contains("motion-heading")) {
+          const wipeStart = height * 0.9;
+          const wipeEnd = height * 0.42;
+          const wipe = reduce.matches ? 1 : ease(clamp((wipeStart - rect.top) / Math.max(1, wipeStart - wipeEnd)));
           const words = [...element.querySelectorAll<HTMLElement>(".motion-word")];
-          const start = height * 0.7;
-          const end = height * 0.64;
-          words.forEach((word) => {
-            const wordTop = word.getBoundingClientRect().top;
-            const local = reduce.matches ? 1 : ease(clamp((start - wordTop) / Math.max(1, start - end)));
+          words.forEach((word, index) => {
+            const center = words.length === 1 ? 0 : index / (words.length - 1);
+            const local = reduce.matches ? 1 : ease(clamp((wipe * 1.15 - center) / 0.22));
             word.style.setProperty("--reveal", String(local));
           });
         } else {
