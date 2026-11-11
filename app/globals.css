@@ -259,9 +259,22 @@ header nav{align-items:center}
  .centre{grid-template-columns:1fr 1fr}
 }
 @media(max-width:900px){
- header nav{display:none!important;position:absolute;top:100%;left:0;right:0;background:#101011;box-shadow:0 25px 45px #000a;padding:24px;flex-direction:column;align-items:stretch;gap:10px;border-bottom:1px solid #ffffff1a}
- header nav.is-open{display:flex!important}
- header nav a{display:block;padding:12px 8px;font-size:13px}
+ header{position:fixed;z-index:460;background:#111112}
+ .nav-scrim{display:block;position:fixed;inset:0;z-index:1;border:0;padding:0;background:#0505058c;opacity:0;pointer-events:none;transition:opacity .42s ease}
+ .nav-scrim.is-open{opacity:1;pointer-events:auto}
+ header .brand,.mobile-nav-toggle{position:relative;z-index:3}
+ header nav{display:flex!important;position:fixed;z-index:2;top:0;right:0;bottom:0;width:min(100vw,420px);margin:0;padding:108px 32px 48px;background:#111112f7;backdrop-filter:blur(18px);flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;border-left:1px solid #ffffff14;overflow:auto;transform:translateX(100%);visibility:hidden;transition:transform .46s cubic-bezier(.22,.8,.2,1),visibility 0s linear .46s}
+ header nav.is-open{transform:none;visibility:visible;transition:transform .46s cubic-bezier(.22,.8,.2,1),visibility 0s}
+ header nav a{display:block;width:100%;padding:16px 0;font-size:18px;letter-spacing:.14em;border-bottom:1px solid #ffffff14;opacity:0;transform:translateX(22px)}
+ header nav.is-open a{opacity:.92;transform:none;transition:opacity .4s ease,transform .4s ease}
+ header nav.is-open a:nth-child(1){transition-delay:.05s}
+ header nav.is-open a:nth-child(2){transition-delay:.09s}
+ header nav.is-open a:nth-child(3){transition-delay:.13s}
+ header nav.is-open a:nth-child(4){transition-delay:.17s}
+ header nav.is-open a:nth-child(5){transition-delay:.21s}
+ header nav.is-open a:nth-child(6){transition-delay:.25s}
+ header nav .pill{margin-top:28px;border-bottom:0;opacity:0;transform:translateX(22px)}
+ header nav.is-open .pill{opacity:1;transform:none;transition:opacity .4s ease .3s,transform .4s ease .3s}
  header .menu{display:none!important}
  .mobile-nav-toggle{display:inline-flex}
  .hero-inner{padding-inline:clamp(24px,5vw,50px)}
@@ -274,8 +287,10 @@ header nav{align-items:center}
  .test-grid{grid-template-columns:1fr}
  .test{padding:clamp(12px,2vw,22px)}
 }
+@media(min-width:901px){.nav-scrim{display:none}}
 @media(max-width:700px){
  header{height:70px}
+ header nav{width:100%;border-left:0;padding-inline:28px}
  .brand{font-size:19px}
  .hero{min-height:100svh}
  .hero-inner{padding:120px 22px 96px}
@@ -544,3 +559,32 @@ html.enquiry-open,html.enquiry-open body{overflow:hidden;overscroll-behavior:non
  .enquiry-dialog form{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.enquiry-backdrop,.enquiry-dialog{transition:none}}
+
+/* Phone and tablet: centered hero, sculpture behind the copy, stacked sections. */
+@media(max-width:900px){
+ #top .hero-inner{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100svh;padding-top:92px!important;padding-bottom:120px!important}
+ #top .eyebrow,#top .hero h1,#top .hero h2,#top .actions{text-align:center;margin-inline:auto}
+ #top .eyebrow{max-width:18em;letter-spacing:.16em}
+ #top .hero h2{max-width:12em}
+ #top .actions{justify-content:center}
+ #top:after{background:radial-gradient(ellipse at 50% 46%,#111112c4 0%,#11111273 42%,#1111121a 70%)!important}
+ #top .hero-rail{bottom:18px;justify-content:flex-start;padding-right:168px}
+ .twin{display:flex;flex-direction:column;gap:28px}
+ .twin-copy{order:1}
+ .twin-visual{order:2;width:100%}
+ .metrics{order:3;width:100%}
+ .journey-copy{max-width:min(88vw,420px)}
+ .journey-copy p{max-width:100%}
+ .dox-grid,.test-grid{width:100%}
+ .floating-label{right:8%;max-width:70%}
+}
+@media(max-width:700px){
+ #top .hero h1{font-size:clamp(76px,22vw,120px)!important}
+ #top .hero h2{font-size:clamp(28px,7.4vw,40px)!important}
+ .hero-rail span:nth-child(2){display:none}
+ .metrics{grid-template-columns:1fr 1fr}
+ .metric small{letter-spacing:.08em}
+}
+@media(prefers-reduced-motion:reduce){
+ .nav-scrim,header nav,header nav a,header nav .pill{transition:none!important}
+}

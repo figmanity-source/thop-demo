@@ -1,8 +1,9 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EnquireButton } from "./EnquireButton";
 import { ArrowIcon, CloseIcon, DownIcon, MenuIcon } from "./icons";
 import { canonicalPath, hrefFor, MENU } from "./paths";
@@ -14,6 +15,14 @@ export function Header({ variant }: { variant: Variant }) {
   const current = canonicalPath(pathname);
   const home = hrefFor("/", variant);
   const onHome = current === "/";
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const lenis = useLenis();
+  const lenisRef = useRef(lenis);
+  lenisRef.current = lenis;
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -30,13 +39,46 @@ export function Header({ variant }: { variant: Variant }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const scrollY = window.scrollY;
+    lenisRef.current?.stop();
+    document.documentElement.classList.add("menu-open");
+    const body = document.body;
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    return () => {
+      document.documentElement.classList.remove("menu-open");
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+      body.style.width = "";
+      window.scrollTo(0, scrollY);
+      lenisRef.current?.resize();
+      lenisRef.current?.start();
+      lenisRef.current?.scrollTo(scrollY, { immediate: true, force: true });
+      toggleRef.current?.focus();
+    };
+  }, [open]);
+
   return (
     <header>
       <Link className="brand" href={onHome ? "#top" : home} onClick={() => setOpen(false)}>
         BIOVITY
         <small>BIOLOGICAL LONGEVITY CENTRE</small>
       </Link>
-      <nav id="primaryNav" className={open ? "is-open" : undefined} aria-label="Main navigation">
+      <button
+        className={`nav-scrim${open ? " is-open" : ""}`}
+        type="button"
+        tabIndex={open ? 0 : -1}
+        aria-label="Close menu"
+        onClick={() => setOpen(false)}
+      />
+      <nav id="primaryNav" className={open ? "is-open" : undefined} aria-label="Main navigation" data-lenis-prevent="">
         {MENU.map((item) => {
           const href = hrefFor(item.path, variant);
           const active = current === item.path;
@@ -56,6 +98,7 @@ export function Header({ variant }: { variant: Variant }) {
         </EnquireButton>
       </nav>
       <button
+        ref={toggleRef}
         className="mobile-nav-toggle"
         type="button"
         aria-controls="primaryNav"

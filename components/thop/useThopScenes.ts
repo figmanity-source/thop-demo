@@ -351,18 +351,20 @@ export function useThopScenes(refs: SceneRefs) {
 
     const render = (time: number) => {
       const t = time * 0.001;
-      const mobile = window.innerWidth < 800;
+      const mobile = window.innerWidth < 900;
       if (hero && !hero.renderer.getContext().isContextLost()) {
-        hero.group.position.set(mobile ? 1.3 : 2.5, 0, 0);
-        hero.group.scale.setScalar(mobile ? 0.73 : 1.1);
+        hero.group.position.set(mobile ? 0 : 2.5, 0, 0);
+        hero.group.scale.setScalar(mobile ? 0.9 : 1.1);
         hero.group.rotation.y = reduced ? 0.25 : t * 0.12 + mouseX * 0.4;
         hero.group.rotation.x = reduced ? 0.1 : Math.sin(t * 0.15) * 0.12 - mouseY * 0.4;
         hero.resize();
         hero.renderer.render(hero.scene, hero.camera);
       }
       if (journey && !journey.renderer.getContext().isContextLost()) {
-        journey.group.position.x = window.innerWidth < 800 ? 1.2 : 2.45;
-        journey.group.scale.setScalar(window.innerWidth < 800 ? 0.75 : 1);
+        const narrow = window.innerWidth < 700;
+        journey.group.position.x = narrow ? 1.7 : window.innerWidth < 900 ? 2.1 : 2.45;
+        journey.group.position.y = narrow ? -0.55 : 0;
+        journey.group.scale.setScalar(narrow ? 0.58 : window.innerWidth < 900 ? 0.82 : 1);
         visualProgress += (progress - visualProgress) * (reduced ? 1 : 0.085);
         journey.group.rotation.y = reduced ? 0.2 : visualProgress * Math.PI * 2 + t * 0.14;
         journey.group.rotation.x = reduced ? 0.2 : 0.25 + visualProgress * 0.6;
