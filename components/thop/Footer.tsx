@@ -1,12 +1,23 @@
-export function Footer() {
+import Link from "next/link";
+import { hrefFor } from "./paths";
+import type { Variant } from "./types";
+
+export function Footer({ variant }: { variant: Variant }) {
+  const href = (path: string) => hrefFor(path, variant);
   return (
     <footer>
       <strong>BIOVITY</strong>
-      <div>THOP · BIOBLUEPRINT · DOX · CELLUTION · CONTINUUM</div>
+      <div className="footer-links">
+        <Link href={href("/")}>THOP</Link>
+        <Link href={href("/bioblueprint")}>BIOBLUEPRINT</Link>
+        <Link href={href("/science")}>SCIENCE</Link>
+        <Link href={href("/your-journey")}>YOUR JOURNEY</Link>
+        <Link href={href("/members")}>MEMBER LOGIN</Link>
+      </div>
       <div>
-        Concept preview · Illustrative 3D visuals and sample data
+        Concept preview · Illustrative visuals and sample data
         <br />
-        Clinical content and enquiry integration require final approval.
+        This website is for general information. It does not replace advice from a registered doctor.
       </div>
     </footer>
   );

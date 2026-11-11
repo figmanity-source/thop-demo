@@ -1,17 +1,19 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { EnquireButton } from "./EnquireButton";
+import { ArrowIcon, CloseIcon, DownIcon, MenuIcon } from "./icons";
+import { canonicalPath, hrefFor, MENU } from "./paths";
+import type { Variant } from "./types";
 
-const LINKS = [
-  { href: "#journey", label: "THOP" },
-  { href: "#blueprint", label: "BIOBLUEPRINT" },
-  { href: "#science", label: "SCIENCE" },
-  { href: "#centre", label: "YOUR JOURNEY" },
-  { href: "#contact", label: "MEMBER LOGIN" },
-];
-
-export function Header() {
+export function Header({ variant }: { variant: Variant }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const current = canonicalPath(pathname);
+  const home = hrefFor("/", variant);
+  const onHome = current === "/";
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -30,19 +32,28 @@ export function Header() {
 
   return (
     <header>
-      <a className="brand" href="#top">
+      <Link className="brand" href={onHome ? "#top" : home} onClick={() => setOpen(false)}>
         BIOVITY
         <small>BIOLOGICAL LONGEVITY CENTRE</small>
-      </a>
+      </Link>
       <nav id="primaryNav" className={open ? "is-open" : undefined} aria-label="Main navigation">
-        {LINKS.map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-            {link.label}
-          </a>
-        ))}
-        <a className="pill" href="#contact" onClick={() => setOpen(false)}>
-          BEGIN YOUR JOURNEY ↗
-        </a>
+        {MENU.map((item) => {
+          const href = hrefFor(item.path, variant);
+          const active = current === item.path;
+          return (
+            <Link
+              key={item.path}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+        <EnquireButton onOpen={() => setOpen(false)}>
+          BEGIN YOUR JOURNEY <ArrowIcon />
+        </EnquireButton>
       </nav>
       <button
         className="mobile-nav-toggle"
@@ -51,10 +62,11 @@ export function Header() {
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? "CLOSE ×" : "MENU ☰"}
+        {open ? "CLOSE" : "MENU"}
+        {open ? <CloseIcon /> : <MenuIcon />}
       </button>
-      <a href="#journey" className="menu">
-        EXPLORE ↓
+      <a href={onHome ? "#journey" : `${home}#journey`} className="menu">
+        EXPLORE <DownIcon />
       </a>
     </header>
   );

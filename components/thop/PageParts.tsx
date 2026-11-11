@@ -1,0 +1,81 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { hrefFor } from "./paths";
+import type { Variant } from "./types";
+
+export function Lines({ lines }: { lines: string[] }) {
+  return (
+    <>
+      {lines.map((line, index) => (
+        <span className="motion-line" key={index}>
+          <span>{line}</span>
+        </span>
+      ))}
+    </>
+  );
+}
+
+export function PageHero({
+  eyebrow,
+  title,
+  lede,
+}: {
+  eyebrow: string;
+  title: string[];
+  lede: string;
+}) {
+  return (
+    <section className="page-hero" id="top">
+      <div className="page-hero-copy">
+        <div className="eyebrow motion-eyebrow">{eyebrow}</div>
+        <h1 className="display motion-heading">
+          <Lines lines={title} />
+        </h1>
+        <p className="body">{lede}</p>
+      </div>
+    </section>
+  );
+}
+
+export function PageSection({
+  id,
+  tone = "dark",
+  eyebrow,
+  title,
+  children,
+}: {
+  id?: string;
+  tone?: "dark" | "light";
+  eyebrow?: string;
+  title?: string[];
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className={`page-section page-block ${tone === "light" ? "sheet-light" : "sheet-dark"}`}>
+      {eyebrow ? <div className="section-head motion-eyebrow">{eyebrow}</div> : null}
+      {title ? (
+        <h2 className="display motion-heading">
+          <Lines lines={title} />
+        </h2>
+      ) : null}
+      {children}
+    </section>
+  );
+}
+
+export function TextLink({
+  variant,
+  href,
+  children,
+}: {
+  variant: Variant;
+  href: string;
+  children: ReactNode;
+}) {
+  const destination = href.startsWith("#") ? `${hrefFor("/", variant)}${href}` : hrefFor(href, variant);
+  return (
+    <Link className="pill" href={destination}>
+      {children}
+    </Link>
+  );
+}

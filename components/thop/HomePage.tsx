@@ -1,27 +1,12 @@
 "use client";
 
-import { ReactLenis } from "lenis/react";
 import { useMemo, useRef } from "react";
-import { Footer } from "./Footer";
-import { Header } from "./Header";
-import { PageLoader } from "./PageLoader";
+import { SiteFrame } from "./SiteFrame";
 import { Blueprint, Cellution, Centre, Contact, Continuum, Dox, Hero, JourneyIntro, ScrollJourney, Twin } from "./sections";
 import type { Variant } from "./types";
-import { useScrollReveal } from "./useScrollReveal";
 import { useThopScenes } from "./useThopScenes";
-import { VariantSwitcher } from "./VariantSwitcher";
-
-const lenisOptions = {
-  autoRaf: true,
-  anchors: true,
-  lerp: 0.08,
-  smoothWheel: true,
-  respectReducedMotion: true,
-  stopInertiaOnNavigate: true,
-};
 
 export function HomePage({ variant }: { variant: Variant }) {
-  const rootRef = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLCanvasElement>(null);
   const journey = useRef<HTMLCanvasElement>(null);
   const testOne = useRef<HTMLCanvasElement>(null);
@@ -36,13 +21,9 @@ export function HomePage({ variant }: { variant: Variant }) {
     [],
   );
   const { step, phase, status } = useThopScenes(refs);
-  useScrollReveal(rootRef);
 
   return (
-    <ReactLenis root options={lenisOptions}>
-    <div className={`site variant-${variant}`} ref={rootRef}>
-      <PageLoader />
-      <Header />
+    <SiteFrame variant={variant} loader>
       <main>
         <Hero canvasRef={scene} />
         <JourneyIntro />
@@ -55,10 +36,7 @@ export function HomePage({ variant }: { variant: Variant }) {
         <Centre canvasRef={centre} />
         <Contact />
       </main>
-      <Footer />
       {status ? <p className="scene-status">{status}</p> : null}
-      <VariantSwitcher current={variant} />
-    </div>
-    </ReactLenis>
+    </SiteFrame>
   );
 }

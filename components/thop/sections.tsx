@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, type ReactNode, type RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
+import { EnquireButton } from "./EnquireButton";
+import { ArrowIcon, DownIcon } from "./icons";
 import { JOURNEY_STAGES } from "./types";
 
 type CanvasRef = RefObject<HTMLCanvasElement | null>;
@@ -43,13 +45,13 @@ export function Hero({ canvasRef }: { canvasRef: CanvasRef }) {
         <MotionHeading as="h2" lines={["Your biology.", "Your greatest asset."]} />
         <div className="actions">
           <a className="pill fill" href="#journey">
-            EXPLORE THE JOURNEY <span aria-hidden="true">↗</span>
+            EXPLORE THE JOURNEY <ArrowIcon />
           </a>
         </div>
       </div>
       <div className="hero-rail">
         <span>01 / BIOLOGICAL LONGEVITY</span>
-        <span>SCROLL TO EXPLORE ↓</span>
+        <span className="with-icon">SCROLL TO EXPLORE <DownIcon /></span>
       </div>
     </section>
   );
@@ -117,24 +119,24 @@ export function Blueprint({
           Three different tests help us build a connected picture of your health. Your clinician brings the results together into a plan made for you.
         </p>
         <a className="pill" href="#twin">
-          EXPLORE BIOBLUEPRINT ↗
+          EXPLORE BIOBLUEPRINT <ArrowIcon />
         </a>
       </div>
       <div className="test-grid reveal">
         <div className="test">
           <small>01 / DIAGNOSTICS</small>
           <canvas ref={testOne} className="card3d" id="testOne" aria-label="Chrome cellular orb" />
-          <b>CELL SCORE ↗</b>
+          <b className="with-icon">CELL SCORE <ArrowIcon size={12} /></b>
         </div>
         <div className="test">
           <small>02 / BIOMARKERS</small>
           <canvas ref={testTwo} className="card3d" id="testTwo" aria-label="Chrome molecule cluster" />
-          <b>BLOOD TESTS ↗</b>
+          <b className="with-icon">BLOOD TESTS <ArrowIcon size={12} /></b>
         </div>
         <div className="test">
           <small>03 / GENETICS</small>
           <canvas ref={testThree} className="card3d" id="testThree" aria-label="Chrome DNA helix" />
-          <b>NUTRIDNA ↗</b>
+          <b className="with-icon">NUTRIDNA <ArrowIcon size={12} /></b>
         </div>
       </div>
     </section>
@@ -168,7 +170,7 @@ export function Twin({ canvasRef }: { canvasRef: CanvasRef }) {
         <Display lines={["A clearer", "picture of you."]} />
         <p className="body">Your results come together in a visual dashboard. Your clinician helps you understand what they mean and what to do next.</p>
         <a className="pill" href="#science">
-          EXPLORE THE SCIENCE ↗
+          EXPLORE THE SCIENCE <ArrowIcon />
         </a>
       </div>
     </section>
@@ -207,9 +209,9 @@ export function Cellution({ canvasRef }: { canvasRef: CanvasRef }) {
         <p className="body" style={{ fontSize: 12 }}>
           Suitability is determined by qualified clinicians. No specific outcome is guaranteed.
         </p>
-        <a className="pill" href="#contact">
-          ENQUIRE ABOUT CELLUTION ↗
-        </a>
+        <EnquireButton interest="CELLUTION">
+          ENQUIRE ABOUT CELLUTION <ArrowIcon />
+        </EnquireButton>
       </div>
       <div className="lab-scene reveal">
         <canvas ref={canvasRef} className="section3d" id="cellCanvas" aria-label="3D cellular structures with chrome orbit rings" />
@@ -249,32 +251,25 @@ export function Centre({ canvasRef }: { canvasRef: CanvasRef }) {
         <SectionHead>[07] / THE BIOVITY CENTRE</SectionHead>
         <Display lines={["The BIOVITY", "Centre, Mumbai."]} />
         <p className="body">A considered space for private consultations, diagnostics and ongoing care.</p>
-        <a className="pill" style={{ alignSelf: "flex-start" }} href="#contact">
-          BEGIN YOUR JOURNEY ↗
-        </a>
+        <EnquireButton style={{ alignSelf: "flex-start" }}>
+          BEGIN YOUR JOURNEY <ArrowIcon />
+        </EnquireButton>
       </div>
     </section>
   );
 }
 
 export function Contact() {
-  const [note, setNote] = useState("");
   return (
     <section className="cta" id="contact">
       <div>
         <SectionHead>BIOVITY / MUMBAI</SectionHead>
         <MotionHeading lines={["Begin your longevity journey."]} />
         <p className="body">Start with a conversation. Clinical recommendations follow individual assessment.</p>
-        {note ? <p className="enquiry-note">{note}</p> : null}
       </div>
-      <button
-        className="pill"
-        id="enquiry"
-        type="button"
-        onClick={() => setNote("Demo preview: connect this button to the approved BIOVITY enquiry form.")}
-      >
-        BOOK A CONSULTATION ↗
-      </button>
+      <EnquireButton id="enquiry">
+        BOOK A CONSULTATION <ArrowIcon />
+      </EnquireButton>
     </section>
   );
 }

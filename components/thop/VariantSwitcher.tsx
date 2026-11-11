@@ -1,17 +1,22 @@
-import Link from "next/link";
-import type { Variant } from "./types";
+"use client";
 
-export function VariantSwitcher({ current }: { current: Variant }) {
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { canonicalPath, hrefFor } from "./paths";
+
+export function VariantSwitcher() {
+  const pathname = usePathname();
+  const path = canonicalPath(pathname);
+  const dark = hrefFor(path, "dark");
+  const alternating = hrefFor(path, "alternating");
+  const onAlternating = pathname === "/alternating" || pathname.startsWith("/alternating/");
+
   return (
     <nav className="switcher" aria-label="Design versions">
-      <Link href="/" className={current === "dark" ? "active" : undefined} aria-current={current === "dark" ? "page" : undefined}>
+      <Link href={dark} className={onAlternating ? undefined : "active"} aria-current={onAlternating ? undefined : "page"}>
         Dark
       </Link>
-      <Link
-        href="/alternating"
-        className={current === "alternating" ? "active" : undefined}
-        aria-current={current === "alternating" ? "page" : undefined}
-      >
+      <Link href={alternating} className={onAlternating ? "active" : undefined} aria-current={onAlternating ? "page" : undefined}>
         Alternating
       </Link>
     </nav>
