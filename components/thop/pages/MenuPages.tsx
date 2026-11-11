@@ -186,6 +186,112 @@ export function YourJourneyPage({ variant }: { variant: Variant }) {
   );
 }
 
+const VALUES = [
+  ["Curious", "We follow the science."],
+  ["Personal", "Every plan is built for one person."],
+  ["Clear", "We explain everything in plain words."],
+  ["Careful", "We use technology responsibly."],
+  ["Together", "Doctors, scientists and you, working as one team."],
+  ["For the long run", "We stay with you over time."],
+];
+
+export function AboutPage({ variant }: { variant: Variant }) {
+  return (
+    <SiteFrame variant={variant}>
+      <main>
+        <PageHero
+          eyebrow="ABOUT BIOVITY"
+          title={["We help you understand", "your body, and act early."]}
+          lede="BIOVITY is a biological longevity centre in Mumbai. We measure what’s happening inside your body. We explain it in plain words. Then we build a plan with you, and stay with you as you change. Everything we do is organised around THOP, our five-step journey."
+        />
+        <PageSection tone="light" eyebrow="WHY WE EXIST" title={["One place,", "finally connected."]}>
+          <p className="body">Healthcare is often split up and confusing. We wanted one place where your tests, your doctors and your plan finally connect.</p>
+        </PageSection>
+        <PageSection tone="dark" eyebrow="WHAT WE BELIEVE" title={["Six things", "we hold to."]}>
+          <div className="card-grid">
+            {VALUES.map(([title, text]) => (
+              <article className="plain-card" key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="body">Information about your body is only useful when you understand it.</p>
+          <div className="actions">
+            <TextLink variant={variant} href="/founder">
+              MEET THE FOUNDER <ArrowIcon />
+            </TextLink>
+            <TextLink variant={variant} href="/team">
+              MEET THE TEAM <ArrowIcon />
+            </TextLink>
+          </div>
+        </PageSection>
+      </main>
+    </SiteFrame>
+  );
+}
+
+const FOUNDER_STORY = [
+  "My journey into longevity started long before BIOVITY.",
+  "I studied and worked in biotechnology, embryology, stem cells and regenerative medicine. I spent more than ten years doing this in the United Kingdom.",
+  "Along the way, one question stayed with me. What if we looked at the whole person, instead of one part at a time?",
+  "Science has come so far. We understand genes, cells and metabolism better than ever. But for patients, care still feels split up. Lots of tests. Lots of specialists. Very little that connects.",
+  "I wanted to build something different. That became BIOVITY. And from BIOVITY came THOP, The Human Optimisation Protocol: five clear steps, from understanding your body to staying with you over time.",
+  "I believe health should be about more than treating illness. It should be about understanding the biology that shapes your life. That’s what BIOVITY is here to do.",
+];
+
+export function FounderPage({ variant }: { variant: Variant }) {
+  return (
+    <SiteFrame variant={variant}>
+      <main>
+        <PageHero
+          eyebrow="DR PRAJ SHENDGE · FOUNDER"
+          title={["A vision shaped by", "science, and by people."]}
+          lede="Founder and Scientific Director, BIOVITY. Founder, THOP."
+        />
+        <PageSection tone="light" eyebrow="THE STORY" title={["What if we looked", "at the whole person?"]}>
+          {FOUNDER_STORY.map((paragraph) => (
+            <p className="body" key={paragraph}>
+              {paragraph}
+            </p>
+          ))}
+          <p className="body">Dr Praj Shendge · Founder and Scientific Director, BIOVITY</p>
+          <TextLink variant={variant} href="/about">
+            BACK TO ABOUT <ArrowIcon />
+          </TextLink>
+        </PageSection>
+      </main>
+    </SiteFrame>
+  );
+}
+
+const TEAM_GROUPS = ["Doctors and specialists", "Scientists and lab team", "Patient care and coordination", "Advisers"];
+
+export function TeamPage({ variant }: { variant: Variant }) {
+  return (
+    <SiteFrame variant={variant}>
+      <main>
+        <PageHero
+          eyebrow="THE TEAM"
+          title={["The people behind", "your care."]}
+          lede="Every medical decision at BIOVITY is made by a registered doctor. Here’s who you’ll meet, and what they’re qualified to do."
+        />
+        <PageSection tone="light" eyebrow="WHO YOU’LL MEET">
+          <ul className="check-list">
+            {TEAM_GROUPS.map((group) => (
+              <li key={group}>{group}</li>
+            ))}
+          </ul>
+          <p className="body">Photographs, names and registration numbers are still to be confirmed.</p>
+          <TextLink variant={variant} href="/about">
+            BACK TO ABOUT <ArrowIcon />
+          </TextLink>
+        </PageSection>
+      </main>
+    </SiteFrame>
+  );
+}
+
 export function MembersPage({ variant }: { variant: Variant }) {
   return (
     <SiteFrame variant={variant}>

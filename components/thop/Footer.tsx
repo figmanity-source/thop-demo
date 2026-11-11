@@ -12,6 +12,7 @@ export function Footer({ variant }: { variant: Variant }) {
         <Link href={href("/bioblueprint")}>BIOBLUEPRINT</Link>
         <Link href={href("/science")}>SCIENCE</Link>
         <Link href={href("/your-journey")}>YOUR JOURNEY</Link>
+        <Link href={href("/about")}>ABOUT</Link>
         <Link href={href("/members")}>MEMBER LOGIN</Link>
       </div>
       <div>

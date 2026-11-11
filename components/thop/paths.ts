@@ -5,6 +5,7 @@ export const MENU = [
   { path: "/bioblueprint", label: "BIOBLUEPRINT" },
   { path: "/science", label: "SCIENCE" },
   { path: "/your-journey", label: "YOUR JOURNEY" },
+  { path: "/about", label: "ABOUT" },
   { path: "/members", label: "MEMBER LOGIN" },
 ] as const;
 

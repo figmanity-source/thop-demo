@@ -28,17 +28,30 @@ export function EnquiryModal() {
   lenisRef.current = lenis;
   const titleId = useId();
   const noteId = useId();
+  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setMounted(true);
+      const frame = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    setVisible(false);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => setMounted(false), reduce ? 0 : 360);
+    return () => window.clearTimeout(timer);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
     setValues((current) => ({ ...current, interest }));
+    setStatus("idle");
   }, [interest, isOpen]);
 
   useEffect(() => {
-    if (!isOpen) return;
-    setStatus("idle");
+    if (!mounted) return;
     returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const frame = requestAnimationFrame(() => nameRef.current?.focus());
     const scrollY = window.scrollY;
     lenisRef.current?.stop();
     document.documentElement.classList.add("enquiry-open");
@@ -70,7 +83,6 @@ export function EnquiryModal() {
     };
     document.addEventListener("keydown", onKey);
     return () => {
-      cancelAnimationFrame(frame);
       document.removeEventListener("keydown", onKey);
       document.documentElement.classList.remove("enquiry-open");
       body.style.position = "";
@@ -84,9 +96,15 @@ export function EnquiryModal() {
       lenisRef.current?.scrollTo(scrollY, { immediate: true, force: true });
       returnFocus.current?.focus();
     };
-  }, [closeEnquiry, isOpen]);
+  }, [closeEnquiry, mounted]);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (!visible) return;
+    const frame = requestAnimationFrame(() => nameRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [visible]);
+
+  if (!mounted) return null;
 
   function update<K extends keyof EnquiryValues>(key: K, value: EnquiryValues[K]) {
     setValues((current) => ({ ...current, [key]: value }));
@@ -134,7 +152,7 @@ export function EnquiryModal() {
   }
 
   return (
-    <div className="enquiry-backdrop" onClick={closeEnquiry}>
+    <div className={visible ? "enquiry-backdrop is-open" : "enquiry-backdrop"} onClick={closeEnquiry}>
       <div
         className="enquiry-dialog"
         data-lenis-prevent=""

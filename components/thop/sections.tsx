@@ -2,6 +2,7 @@
 
 import type { ReactNode, RefObject } from "react";
 import { EnquireButton } from "./EnquireButton";
+import { HighlightLines } from "./PageParts";
 import { ArrowIcon, DownIcon } from "./icons";
 import { JOURNEY_STAGES } from "./types";
 
@@ -18,11 +19,7 @@ function MotionHeading({
 }) {
   return (
     <Tag className={className ? `motion-heading ${className}` : "motion-heading"}>
-      {lines.map((line, index) => (
-        <span className="motion-line" key={index}>
-          <span>{line}</span>
-        </span>
-      ))}
+      <HighlightLines lines={lines} />
     </Tag>
   );
 }

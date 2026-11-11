@@ -3,16 +3,29 @@ import type { ReactNode } from "react";
 import { hrefFor } from "./paths";
 import type { Variant } from "./types";
 
-export function Lines({ lines }: { lines: string[] }) {
+export function HighlightLines({ lines }: { lines: ReactNode[] }) {
   return (
     <>
       {lines.map((line, index) => (
         <span className="motion-line" key={index}>
-          <span>{line}</span>
+          {typeof line === "string" ? (
+            line.split(" ").filter(Boolean).map((word, wordIndex, words) => (
+              <span className="motion-word" key={`${word}-${wordIndex}`}>
+                {word}
+                {wordIndex < words.length - 1 ? " " : ""}
+              </span>
+            ))
+          ) : (
+            <span className="motion-word">{line}</span>
+          )}
         </span>
       ))}
     </>
   );
+}
+
+export function Lines({ lines }: { lines: string[] }) {
+  return <HighlightLines lines={lines} />;
 }
 
 export function PageHero({

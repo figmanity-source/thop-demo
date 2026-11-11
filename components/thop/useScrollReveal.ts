@@ -21,15 +21,22 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
       elements.forEach((element) => {
         const rect = element.getBoundingClientRect();
         if (rect.bottom < -90 || rect.top > height + 90) {
-          element.style.setProperty("--reveal", rect.top > height ? "0" : "1");
+          const settled = rect.top > height ? "0" : "1";
+          element.style.setProperty("--reveal", settled);
+          element.querySelectorAll<HTMLElement>(".motion-word").forEach((word) => word.style.setProperty("--reveal", settled));
           return;
         }
         const start = height * 0.94;
         const end = height * 0.6;
         const progress = reduce.matches ? 1 : ease(clamp((start - rect.top) / Math.max(1, start - end)));
         if (element.classList.contains("motion-heading")) {
-          element.querySelectorAll<HTMLElement>(".motion-line>span").forEach((line, index) => {
-            line.style.setProperty("--reveal", String(ease(clamp(progress * 1.25 - index * 0.16))));
+          const words = [...element.querySelectorAll<HTMLElement>(".motion-word")];
+          const start = height * 0.7;
+          const end = height * 0.64;
+          words.forEach((word) => {
+            const wordTop = word.getBoundingClientRect().top;
+            const local = reduce.matches ? 1 : ease(clamp((start - wordTop) / Math.max(1, start - end)));
+            word.style.setProperty("--reveal", String(local));
           });
         } else {
           element.style.setProperty("--reveal", String(progress));
