@@ -1,2 +1,11 @@
-import Link from "next/link";
-export default function Home(){return <><iframe title="BIOVITY THOP dark concept" className="prototype" src="/prototypes/dark.html"/><nav className="switcher" aria-label="Prototype versions"><Link className="active" href="/">Dark V16</Link><Link href="/alternating">Alternating V18</Link></nav></>;}
+import type { Metadata } from "next";
+import { HomePage } from "@/components/thop/HomePage";
+
+export const metadata: Metadata = {
+  title: "BIOVITY — THOP",
+  description: "The Human Optimisation Protocol. Five connected stages of biological longevity care.",
+};
+
+export default function Page() {
+  return <HomePage variant="dark" />;
+}

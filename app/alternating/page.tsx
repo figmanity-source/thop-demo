@@ -1,2 +1,11 @@
-import Link from "next/link";
-export default function Alternating(){return <><iframe title="BIOVITY THOP alternating concept" className="prototype" src="/prototypes/alternating.html"/><nav className="switcher" aria-label="Prototype versions"><Link href="/">Dark V16</Link><Link className="active" href="/alternating">Alternating V18</Link></nav></>;}
+import type { Metadata } from "next";
+import { HomePage } from "@/components/thop/HomePage";
+
+export const metadata: Metadata = {
+  title: "BIOVITY — THOP Alternating",
+  description: "The Human Optimisation Protocol in alternating graphite and off-white sections.",
+};
+
+export default function AlternatingPage() {
+  return <HomePage variant="alternating" />;
+}
