@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <YourJourneyPage variant="alternating" />;
+  return <YourJourneyPage variant="light" />;
 }

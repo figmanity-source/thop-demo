@@ -1,6 +1,6 @@
 const MESSAGE = "Hello BIOVITY, I’d like to know more about THOP.";
 
-function whatsAppHref() {
+export function whatsAppHref() {
   const digits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
   const text = encodeURIComponent(MESSAGE);
   return digits ? `https://wa.me/${digits}?text=${text}` : `https://wa.me/?text=${text}`;

@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <BioblueprintPage variant="alternating" />;
+  return <BioblueprintPage variant="light" />;
 }

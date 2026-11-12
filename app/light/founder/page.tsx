@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <FounderPage variant="alternating" />;
+  return <FounderPage variant="light" />;
 }

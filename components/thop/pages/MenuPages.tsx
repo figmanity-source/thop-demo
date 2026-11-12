@@ -50,7 +50,7 @@ const JOURNEY = [
 export function BioblueprintPage({ variant }: { variant: Variant }) {
   return (
     <SiteFrame variant={variant}>
-      <main>
+      <main className="page-bioblueprint">
         <PageHero
           eyebrow="STEP 02 · BIOBLUEPRINT"
           title={["We map", "your biology."]}
@@ -85,7 +85,7 @@ export function BioblueprintPage({ variant }: { variant: Variant }) {
 export function SciencePage({ variant }: { variant: Variant }) {
   return (
     <SiteFrame variant={variant}>
-      <main>
+      <main className="page-science">
         <PageHero
           eyebrow="BIOVITY · SCIENCE"
           title={["Beyond the surface.", "Into the biology."]}
@@ -144,7 +144,7 @@ export function SciencePage({ variant }: { variant: Variant }) {
 export function YourJourneyPage({ variant }: { variant: Variant }) {
   return (
     <SiteFrame variant={variant}>
-      <main>
+      <main className="page-your-journey">
         <PageHero
           eyebrow="YOUR JOURNEY · MUMBAI"
           title={["Your journey starts", "with a conversation."]}
@@ -198,7 +198,7 @@ const VALUES = [
 export function AboutPage({ variant }: { variant: Variant }) {
   return (
     <SiteFrame variant={variant}>
-      <main>
+      <main className="page-about">
         <PageHero
           eyebrow="ABOUT BIOVITY"
           title={["We help you understand", "your body, and act early."]}
@@ -243,7 +243,7 @@ const FOUNDER_STORY = [
 export function FounderPage({ variant }: { variant: Variant }) {
   return (
     <SiteFrame variant={variant}>
-      <main>
+      <main className="page-founder">
         <PageHero
           eyebrow="DR PRAJ SHENDGE · FOUNDER"
           title={["A vision shaped by", "science, and by people."]}
@@ -270,7 +270,7 @@ const TEAM_GROUPS = ["Doctors and specialists", "Scientists and lab team", "Pati
 export function TeamPage({ variant }: { variant: Variant }) {
   return (
     <SiteFrame variant={variant}>
-      <main>
+      <main className="page-team">
         <PageHero
           eyebrow="THE TEAM"
           title={["The people behind", "your care."]}
@@ -295,7 +295,7 @@ export function TeamPage({ variant }: { variant: Variant }) {
 export function MembersPage({ variant }: { variant: Variant }) {
   return (
     <SiteFrame variant={variant}>
-      <main>
+      <main className="page-members">
         <PageHero
           eyebrow="MEMBER SIGN-IN"
           title={["Sign-in is not", "open yet."]}

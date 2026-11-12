@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { SiteFrame } from "./SiteFrame";
-import { Blueprint, Cellution, Centre, Contact, Continuum, Dox, Hero, JourneyIntro, ScrollJourney, Twin } from "./sections";
+import { Blueprint, Cellution, Centre, Contact, Continuum, Dox, Healthspan, Hero, HowCellution, JourneyIntro, ScrollJourney, Twin, WhyBiovity } from "./sections";
 import type { Variant } from "./types";
 import { useThopScenes } from "./useThopScenes";
 
@@ -20,18 +20,21 @@ export function HomePage({ variant }: { variant: Variant }) {
     () => ({ scene, journey, testOne, testTwo, testThree, twin, cell, continuum, centre }),
     [],
   );
-  const { step, phase, status } = useThopScenes(refs);
+  const { step, phase, status } = useThopScenes(refs, variant);
 
   return (
     <SiteFrame variant={variant} loader>
       <main>
         <Hero canvasRef={scene} />
+        <Healthspan />
+        <WhyBiovity />
         <JourneyIntro />
         <ScrollJourney canvasRef={journey} step={step} phase={phase} />
         <Blueprint testOne={testOne} testTwo={testTwo} testThree={testThree} />
         <Twin canvasRef={twin} />
         <Dox />
         <Cellution canvasRef={cell} />
+        <HowCellution />
         <Continuum canvasRef={continuum} />
         <Centre canvasRef={centre} />
         <Contact />

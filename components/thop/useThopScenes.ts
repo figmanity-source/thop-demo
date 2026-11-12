@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type RefObject } from "react";
 import * as THREE from "three";
+import { HERO_EXIT_START, type Variant } from "./types";
 
 export type SceneRefs = {
   scene: RefObject<HTMLCanvasElement | null>;
@@ -27,6 +28,54 @@ type SceneEnv = {
 
 type ExtraKind = "testOne" | "testTwo" | "testThree" | "twin" | "cell" | "continuum" | "centre";
 
+function studioEnvironment(renderer: THREE.WebGLRenderer, theme: Variant) {
+  const light = theme === "light";
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const room = new THREE.Scene();
+  room.add(new THREE.AmbientLight(light ? 0xf7f7f5 : 0xe8e8ea, light ? 0.35 : 0.18));
+  const shell = new THREE.Mesh(
+    new THREE.BoxGeometry(18, 18, 18),
+    new THREE.MeshStandardMaterial({ color: light ? 0xd5d7da : 0x141416, roughness: 0.72, metalness: 0.35, side: THREE.BackSide }),
+  );
+  room.add(shell);
+  const panel = (color: number, position: [number, number, number], scale: [number, number, number], intensity: number) => {
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: intensity,
+        roughness: 0.45,
+        metalness: 0.2,
+        side: THREE.DoubleSide,
+      }),
+    );
+    mesh.position.set(...position);
+    mesh.scale.set(...scale);
+    mesh.lookAt(0, 0, 0);
+    room.add(mesh);
+  };
+  panel(light ? 0xf7f7f5 : 0xffffff, [-4.5, 4.2, 4], [8, 7, 1], light ? 0.55 : 6.4);
+  panel(light ? 0x111214 : 0xd5d7da, [5.2, 0.6, 3.2], [4, 9, 1], light ? 0.05 : 2.4);
+  panel(light ? 0x2a2c30 : 0xf5f5f5, [0.4, 2.4, -5.4], [10, 4, 1], light ? 0.08 : 3.2);
+  const target = pmrem.fromScene(room, 0.04);
+  room.traverse((obj) => {
+    if (obj instanceof THREE.Mesh) {
+      obj.geometry.dispose();
+      const material = obj.material;
+      if (Array.isArray(material)) material.forEach((item) => item.dispose());
+      else material.dispose();
+    }
+  });
+  pmrem.dispose();
+  return target.texture;
+}
+
+function smoothstep(edge0: number, edge1: number, value: number) {
+  const t = Math.min(1, Math.max(0, (value - edge0) / Math.max(0.0001, edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
 function disposeTree(root: THREE.Object3D) {
   const seen = new Set<THREE.BufferGeometry | THREE.Material>();
   root.traverse((object) => {
@@ -45,7 +94,8 @@ function disposeTree(root: THREE.Object3D) {
   });
 }
 
-function makeScene(canvas: HTMLCanvasElement, compact = false): SceneEnv {
+function makeScene(canvas: HTMLCanvasElement, compact = false, theme: Variant = "dark"): SceneEnv {
+  const light = theme === "light";
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
@@ -58,29 +108,30 @@ function makeScene(canvas: HTMLCanvasElement, compact = false): SceneEnv {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.65;
+  renderer.toneMappingExposure = light ? 0.98 : 1.28;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
   camera.position.set(0, 0, 9);
-  scene.add(new THREE.AmbientLight(0xffffff, 1.3));
+  scene.add(new THREE.AmbientLight(light ? 0xf7f7f5 : 0xe8e8ea, light ? 0.7 : 0.42));
 
-  const key = new THREE.PointLight(0xffffff, 110);
+  const key = new THREE.PointLight(0xffffff, light ? 64 : 140);
   key.position.set(-4, 5, 5);
   scene.add(key);
-  const warm = new THREE.PointLight(0xf3dcc0, 85);
-  warm.position.set(5, -2, 4);
-  scene.add(warm);
-  const cool = new THREE.PointLight(0x8f9db2, 75);
-  cool.position.set(0, 1, -4);
-  scene.add(cool);
+  const fill = new THREE.PointLight(light ? 0xd5d7da : 0xc5c7ca, light ? 34 : 46);
+  fill.position.set(5, -2, 4);
+  scene.add(fill);
+  const rim = new THREE.PointLight(light ? 0x2c2e32 : 0x92969b, light ? 22 : 18);
+  rim.position.set(0, 1, -4);
+  scene.add(rim);
 
   const mat = new THREE.MeshPhysicalMaterial({
-    color: 0xb6b8bc,
+    color: light ? 0x3e4248 : 0xe4e6e8,
     metalness: 1,
-    roughness: 0.16,
-    clearcoat: 1,
-    clearcoatRoughness: 0.12,
+    roughness: light ? 0.22 : 0.08,
+    clearcoat: 0.45,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: light ? 0.42 : 1.65,
     side: THREE.DoubleSide,
   });
   const group = new THREE.Group();
@@ -121,7 +172,7 @@ function makeScene(canvas: HTMLCanvasElement, compact = false): SceneEnv {
   };
 }
 
-export function useThopScenes(refs: SceneRefs) {
+export function useThopScenes(refs: SceneRefs, theme: Variant = "dark") {
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState<"exit" | "enter">("enter");
   const [status, setStatus] = useState<string | null>(null);
@@ -136,27 +187,104 @@ export function useThopScenes(refs: SceneRefs) {
     let visualProgress = 0;
     let mouseX = 0;
     let mouseY = 0;
+    let heroEnv: THREE.Texture | null = null;
 
     const heroCanvas = refs.scene.current;
     const journeyCanvas = refs.journey.current;
     let hero: SceneEnv | null = null;
     let journey: SceneEnv | null = null;
+    const heroStages: Array<{ group: THREE.Group; material: THREE.MeshPhysicalMaterial }> = [];
+    let heroSpacer: HTMLElement | null = null;
 
     const compact = window.innerWidth < 900;
     try {
       if (heroCanvas) {
-        hero = makeScene(heroCanvas, compact);
-        const knot = new THREE.Mesh(
-          new THREE.TorusKnotGeometry(1.58, 0.44, compact ? 96 : 240, compact ? 12 : 28, 2, 3),
-          hero.mat,
-        );
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.017, 8, compact ? 80 : 160), hero.mat);
-        ring.rotation.set(0.5, 0.5, 0.2);
-        hero.group.add(knot, ring);
+        hero = makeScene(heroCanvas, compact, theme);
+        heroEnv = studioEnvironment(hero.renderer, theme);
+        hero.scene.environment = heroEnv;
+        hero.mat.color.set(theme === "light" ? 0x3e4248 : 0xe4e6e8);
+        hero.mat.metalness = 1;
+        hero.mat.roughness = theme === "light" ? 0.22 : 0.08;
+        hero.mat.clearcoat = 0.45;
+        hero.mat.clearcoatRoughness = 0.08;
+        hero.mat.envMapIntensity = theme === "light" ? 0.42 : 1.65;
+        hero.mat.transparent = true;
+        hero.mat.opacity = 1;
+        hero.mat.depthWrite = true;
+        hero.renderer.toneMappingExposure = theme === "light" ? 0.98 : 1.32;
+        const tube = compact ? 10 : 18;
+        const loop = compact ? 72 : 140;
+        let usingTemplate = true;
+        const stageMaterial = () => {
+          if (usingTemplate) {
+            usingTemplate = false;
+            return hero!.mat;
+          }
+          const material = hero!.mat.clone();
+          material.opacity = 0;
+          material.depthWrite = false;
+          return material;
+        };
+        const addStage = (build: (add: (geometry: THREE.BufferGeometry, x?: number, y?: number, z?: number) => THREE.Mesh) => void) => {
+          const group = new THREE.Group();
+          const material = stageMaterial();
+          const add = (geometry: THREE.BufferGeometry, x = 0, y = 0, z = 0) => {
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.position.set(x, y, z);
+            group.add(mesh);
+            return mesh;
+          };
+          build(add);
+          group.visible = material.opacity > 0;
+          hero!.group.add(group);
+          heroStages.push({ group, material });
+        };
+        addStage((add) => {
+          add(new THREE.TorusKnotGeometry(1.58, 0.44, compact ? 96 : 220, compact ? 12 : 24, 2, 3));
+          const ring = add(new THREE.TorusGeometry(1.72, 0.016, 8, compact ? 80 : 150));
+          ring.rotation.set(0.5, 0.5, 0.2);
+        });
+        addStage((add) => {
+          add(new THREE.SphereGeometry(1.28, compact ? 32 : 64, compact ? 24 : 48));
+          const halo = add(new THREE.TorusGeometry(1.78, 0.02, 8, loop));
+          halo.rotation.x = Math.PI / 2.35;
+        });
+        addStage((add) => {
+          add(new THREE.IcosahedronGeometry(1.05, compact ? 2 : 3));
+          for (let i = 0; i < 3; i += 1) {
+            const orbit = add(new THREE.TorusGeometry(1.55 + i * 0.28, 0.02, 8, loop));
+            orbit.rotation.set(i * 0.85, 0.35 + i * 0.55, i * 0.28);
+          }
+        });
+        addStage((add) => {
+          const nutrition = add(new THREE.TorusGeometry(1.28, 0.26, tube, loop));
+          nutrition.rotation.x = Math.PI / 2;
+          const liver = add(new THREE.TorusGeometry(1.28, 0.26, tube, loop));
+          liver.rotation.y = Math.PI / 2;
+        });
+        addStage((add) => {
+          for (let i = 0; i < 9; i += 1) {
+            const angle = i * 2.399;
+            const radius = Math.sqrt(i) * 0.62;
+            add(
+              new THREE.IcosahedronGeometry(0.36 + (i % 3) * 0.07, compact ? 1 : 2),
+              Math.cos(angle) * radius,
+              Math.sin(angle) * radius,
+              Math.sin(i) * 0.42,
+            );
+          }
+        });
+        addStage((add) => {
+          for (let i = 0; i < 5; i += 1) {
+            const orbit = add(new THREE.TorusGeometry(0.58 + i * 0.32, 0.05, compact ? 8 : 12, loop));
+            orbit.rotation.set(0.48 + i * 0.18, 0.16 + i * 0.2, 0.12);
+          }
+        });
         environments.push(hero);
       }
       if (journeyCanvas) {
-        journey = makeScene(journeyCanvas, compact);
+        journey = makeScene(journeyCanvas, compact, theme);
+        if (heroEnv) journey.scene.environment = heroEnv;
         environments.push(journey);
       }
     } catch (error) {
@@ -209,17 +337,24 @@ export function useThopScenes(refs: SceneRefs) {
     const addExtra = (canvas: HTMLCanvasElement | null, kind: ExtraKind) => {
       if (!canvas) return;
       try {
-        const env = makeScene(canvas, window.innerWidth < 900);
+        const env = makeScene(canvas, window.innerWidth < 900, theme);
+        if (heroEnv) env.scene.environment = heroEnv;
         environments.push(env);
         const chrome = env.mat;
-        const darkMetal = new THREE.MeshPhysicalMaterial({ color: 0x777a80, metalness: 1, roughness: 0.23, clearcoat: 1 });
+        const darkMetal = new THREE.MeshPhysicalMaterial({
+          color: theme === "light" ? 0x2c2e32 : 0x3a3c40,
+          metalness: 1,
+          roughness: 0.22,
+          clearcoat: 0.28,
+          clearcoatRoughness: 0.16,
+        });
         const glass = new THREE.MeshPhysicalMaterial({
-          color: 0xc3c6ca,
-          metalness: 0.65,
-          roughness: 0.11,
-          transmission: 0.13,
-          transparent: true,
-          opacity: 0.86,
+          color: theme === "light" ? 0x6e7278 : 0xb7bcc2,
+          metalness: 1,
+          roughness: 0.18,
+          clearcoat: 0.4,
+          clearcoatRoughness: 0.12,
+          envMapIntensity: theme === "light" ? 0.8 : 1.05,
         });
         const mesh = (geometry: THREE.BufferGeometry, material: THREE.Material = chrome, x = 0, y = 0, z = 0) => {
           const object = new THREE.Mesh(geometry, material);
@@ -266,7 +401,7 @@ export function useThopScenes(refs: SceneRefs) {
           core.rotation.set(0.4, 0.2, 0.3);
           const wire = new THREE.LineSegments(
             new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.01, 2)),
-            new THREE.LineBasicMaterial({ color: 0xc5c8cc, transparent: true, opacity: 0.48 }),
+            new THREE.LineBasicMaterial({ color: theme === "light" ? 0x3a3d42 : 0xe5e6e8, transparent: true, opacity: 0.45 }),
           );
           env.group.add(wire);
           for (let i = 0; i < 6; i += 1) {
@@ -393,18 +528,47 @@ export function useThopScenes(refs: SceneRefs) {
       const t = time * 0.001;
       const mobile = window.innerWidth < 900;
       if (hero && !hero.renderer.getContext().isContextLost()) {
-        if (mobile) {
-          const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-          const visibleWidth = 2 * Math.tan((36 * Math.PI) / 360) * 9 * aspect;
-          const scale = Math.min(0.9, Math.max(0.4, (visibleWidth * 0.72) / 4.76));
-          hero.group.position.set(0, 0.08, 0);
-          hero.group.scale.setScalar(scale);
-        } else {
-          hero.group.position.set(2.5, 0, 0);
-          hero.group.scale.setScalar(1.1);
+        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        const visibleWidth = 2 * Math.tan((36 * Math.PI) / 360) * 9 * aspect;
+        const fit = Math.max(0.32, (visibleWidth * (mobile ? 0.46 : 0.24)) / 4.9);
+        if (!heroSpacer) heroSpacer = document.querySelector<HTMLElement>(".hero-scroll");
+        const spacer = heroSpacer;
+        let heroProgress = 0;
+        if (spacer) {
+          const distance = spacer.offsetHeight - window.innerHeight;
+          heroProgress = Math.min(1, Math.max(0, -spacer.getBoundingClientRect().top / Math.max(distance, 1)));
         }
-        hero.group.rotation.y = reduced ? 0.25 : t * 0.12 + mouseX * 0.4;
-        hero.group.rotation.x = reduced ? 0.1 : Math.sin(t * 0.15) * 0.12 - mouseY * 0.4;
+        const count = Math.max(heroStages.length, 1);
+        const scaled = heroProgress * count;
+        const active = Math.min(count - 1, Math.floor(Math.min(scaled, count - 0.0001)));
+        const local = scaled - active;
+        const exiting = !reduced && active < count - 1 ? smoothstep(HERO_EXIT_START, 1, local) : 0;
+        hero.group.position.set(0, mobile ? -0.42 : 0.06, 0);
+        hero.group.scale.setScalar(fit);
+        hero.group.rotation.y = reduced ? 0.25 : t * 0.08 + mouseX * 0.35;
+        hero.group.rotation.x = reduced ? 0.1 : Math.sin(t * 0.15) * 0.1 - mouseY * 0.28;
+        heroStages.forEach((item, index) => {
+          let weight = 0;
+          let objectScale = 0.14;
+          if (index === active) {
+            weight = 1 - smoothstep(0.28, 0.72, exiting);
+            objectScale = 1 + exiting * exiting * 8.4;
+          } else if (index === active + 1 && exiting > 0) {
+            weight = smoothstep(0.08, 0.72, exiting);
+            objectScale = 0.14 + 0.86 * (1 - (1 - exiting) ** 3);
+          }
+          const arriving = index === active + 1 && weight > 0.02;
+          item.material.opacity = weight;
+          item.material.depthTest = !arriving;
+          item.material.depthWrite = !arriving && weight > 0.92;
+          item.group.scale.setScalar(objectScale);
+          item.group.visible = weight > 0.02;
+          const order = arriving ? 2 : 1;
+          item.group.traverse((object) => {
+            object.renderOrder = order;
+          });
+          if (!reduced && item.group.visible) item.group.rotation.y = t * (index % 2 ? 0.12 : -0.1);
+        });
         hero.resize();
         hero.renderer.render(hero.scene, hero.camera);
       }
@@ -461,9 +625,10 @@ export function useThopScenes(refs: SceneRefs) {
       window.removeEventListener("resize", updateJourney);
       window.removeEventListener("pointermove", onPointer);
       observer.disconnect();
+      heroEnv?.dispose();
       environments.forEach((env) => env.dispose());
     };
-  }, [refs]);
+  }, [refs, theme]);
 
   return { step, phase, status };
 }

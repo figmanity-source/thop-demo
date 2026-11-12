@@ -36,7 +36,7 @@ export function SiteFrame({
   return (
     <EnquiryProvider>
       <ReactLenis root options={lenisOptions}>
-        <div className={`site variant-${variant}`} ref={rootRef}>
+        <div className={`site variant-${variant}`} data-theme={variant} ref={rootRef}>
           {loader ? <PageLoader /> : null}
           <Header variant={variant} />
           {children}

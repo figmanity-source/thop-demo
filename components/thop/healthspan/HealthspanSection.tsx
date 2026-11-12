@@ -1,0 +1,132 @@
+"use client";
+
+import { useLenis } from "lenis/react";
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { HealthspanComparison } from "./HealthspanComparison";
+import { HealthspanFigure } from "./HealthspanFigure";
+import { HealthspanTechnicalGrid } from "./HealthspanTechnicalGrid";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const COPY =
+  "Many people live long lives. But too many spend their later years managing illness instead of enjoying life. The gap between the two is what longevity medicine is about. Find out what’s happening inside your body early. Act before small changes become big problems.";
+
+export function HealthspanSection() {
+  const rootRef = useRef<HTMLElement>(null);
+  const lenis = useLenis();
+
+  useLayoutEffect(() => {
+    if (!lenis) return;
+    const onScroll = () => ScrollTrigger.update();
+    lenis.on("scroll", onScroll);
+    return () => {
+      lenis.off("scroll", onScroll);
+    };
+  }, [lenis]);
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timeline: gsap.core.Timeline | null = null;
+
+    const build = () => {
+      timeline?.scrollTrigger?.kill();
+      timeline?.kill();
+      timeline = null;
+      const reduced = reducedQuery.matches;
+      const mobile = window.matchMedia("(max-width: 980px)").matches;
+      const prepare = (nodes: SVGGeometryElement[]) => {
+        nodes.forEach((shape) => {
+          const length = shape.getTotalLength();
+          gsap.set(shape, { strokeDasharray: length, strokeDashoffset: reduced ? 0 : length });
+        });
+      };
+      const rings = [...root.querySelectorAll<SVGGeometryElement>(".hs-ring")];
+      const guides = [...root.querySelectorAll<SVGGeometryElement>(".hs-guide")];
+      const rays = [...root.querySelectorAll<SVGGeometryElement>(".hs-ray")];
+      const edges = [...root.querySelectorAll<SVGGeometryElement>(".hs-gap-edge")];
+      const marks = root.querySelectorAll<SVGGeometryElement>(".hs-mark");
+      const solids = root.querySelectorAll<SVGPathElement>(".hs-solid");
+      const life = root.querySelector<HTMLElement>(".healthspan-life");
+      const health = root.querySelector<HTMLElement>(".healthspan-health");
+      const gap = root.querySelector<HTMLElement>(".healthspan-gap");
+
+      prepare(rings);
+      prepare(guides);
+      prepare(rays);
+      prepare(edges);
+      gsap.set(marks, { opacity: reduced ? 0.7 : 0 });
+      gsap.set(solids, { opacity: reduced ? 1 : 0 });
+      gsap.set(life, { scaleX: reduced ? 1 : 0, transformOrigin: "left center" });
+      gsap.set(health, { scaleX: reduced ? 1 : 0, transformOrigin: "left center" });
+      gsap.set(gap, { opacity: reduced ? 1 : 0 });
+      if (reduced) return;
+
+      timeline = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: root,
+          start: mobile ? "top 80%" : "top top",
+          end: mobile ? "bottom 70%" : "+=130%",
+          pin: !mobile,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          pinType: "fixed",
+        },
+      });
+      timeline.to(rings, { strokeDashoffset: 0, stagger: 0.12, duration: 0.45 }, 0);
+      timeline.to(guides, { strokeDashoffset: 0, stagger: 0.08, duration: 0.4 }, 0.2);
+      timeline.to(rays, { strokeDashoffset: 0, stagger: 0.035, duration: 0.55 }, 0.35);
+      timeline.to(edges, { strokeDashoffset: 0, duration: 0.3 }, 0.55);
+      timeline.to(solids, { opacity: 1, duration: 0.35 }, 0.5);
+      timeline.to(marks, { opacity: 0.8, duration: 0.2 }, 0.72);
+      timeline.to(life, { scaleX: 1, duration: 0.28 }, 0.62);
+      timeline.to(health, { scaleX: 1, duration: 0.28 }, 0.74);
+      timeline.to(gap, { opacity: 1, duration: 0.16 }, 0.88);
+    };
+
+    let alive = true;
+    build();
+    const refresh = () => {
+      if (alive) ScrollTrigger.refresh();
+    };
+    document.fonts?.ready.then(refresh).catch(() => undefined);
+    reducedQuery.addEventListener("change", build);
+    window.addEventListener("load", refresh);
+
+    return () => {
+      alive = false;
+      reducedQuery.removeEventListener("change", build);
+      window.removeEventListener("load", refresh);
+      timeline?.scrollTrigger?.kill();
+      timeline?.kill();
+      ScrollTrigger.refresh();
+    };
+  }, []);
+
+  return (
+    <section className="healthspan-stage" id="healthspan" ref={rootRef}>
+      <HealthspanTechnicalGrid />
+      <HealthspanFigure />
+      <div className="healthspan-layout">
+        <div className="healthspan-copy">
+          <p className="healthspan-eyebrow">THE HEALTHSPAN GAP</p>
+          <h2 className="healthspan-title">
+            <span className="healthspan-line">
+              <span>Lifespan is how long you live.</span>
+            </span>
+            <span className="healthspan-line">
+              <span>Healthspan is how long you live well.</span>
+            </span>
+          </h2>
+          <p className="healthspan-body">{COPY}</p>
+        </div>
+        <HealthspanComparison />
+      </div>
+    </section>
+  );
+}

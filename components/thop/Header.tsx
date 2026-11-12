@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EnquireButton } from "./EnquireButton";
-import { ArrowIcon, CloseIcon, DownIcon, MenuIcon } from "./icons";
+import { ArrowIcon, CloseIcon, MenuIcon } from "./icons";
 import { canonicalPath, hrefFor, MENU } from "./paths";
 import type { Variant } from "./types";
 
@@ -93,24 +93,23 @@ export function Header({ variant }: { variant: Variant }) {
             </Link>
           );
         })}
-        <EnquireButton onOpen={() => setOpen(false)}>
-          BEGIN YOUR JOURNEY <ArrowIcon />
-        </EnquireButton>
       </nav>
-      <button
-        ref={toggleRef}
-        className="mobile-nav-toggle"
-        type="button"
-        aria-controls="primaryNav"
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? "CLOSE" : "MENU"}
-        {open ? <CloseIcon /> : <MenuIcon />}
-      </button>
-      <a href={onHome ? "#journey" : `${home}#journey`} className="menu">
-        EXPLORE <DownIcon />
-      </a>
+      <div className="header-actions">
+        <EnquireButton className="pill header-enquire" onOpen={() => setOpen(false)}>
+          Enquire Now <ArrowIcon />
+        </EnquireButton>
+        <button
+          ref={toggleRef}
+          className="mobile-nav-toggle"
+          type="button"
+          aria-controls="primaryNav"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? "CLOSE" : "MENU"}
+          {open ? <CloseIcon /> : <MenuIcon />}
+        </button>
+      </div>
     </header>
   );
 }

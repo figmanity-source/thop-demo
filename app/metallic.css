@@ -1,0 +1,189 @@
+/* Monochromatic metallic themes. Dark is the :root default. Light redefines every token. */
+
+body:has(.variant-light){
+  --bg-primary:#F7F7F5;
+  --bg-secondary:#FFFFFF;
+  --bg-tertiary:#EEEEEC;
+  --bg-elevated:#E7E7E5;
+  --surface-primary:#FFFFFF;
+  --surface-secondary:#F0F0EE;
+  --surface-elevated:#E7E7E5;
+  --text-primary:#111112;
+  --text-secondary:#55555A;
+  --text-muted:#77777C;
+  --accent-primary:#5E6268;
+  --accent-secondary:#777B80;
+  --accent-champagne:#3A3C40;
+  --metal-primary:#777B80;
+  --metal-secondary:#8B8F94;
+  --metal-highlight:#D5D7DA;
+  --metal-silver:#A8ABB0;
+  --metal-champagne:#D5D7DA;
+  --metal-dark:#C5C7CA;
+  --border-primary:rgba(0,0,0,.09);
+  --border-secondary:rgba(0,0,0,.15);
+  --button-bg:#171719;
+  --button-text:#FFFFFF;
+  --shadow-color:rgba(0,0,0,.07);
+  --bg-light:#F7F7F5;
+  --text-on-light:#111112;
+  --header-fade:linear-gradient(#F7F7F5ee,#F7F7F500);
+  --grad-cinematic:radial-gradient(ellipse at 50% 40%,#FFFFFF 0%,#F3F3F1 42%,#E6E6E4 78%,#DADADC 100%);
+  --grad-forest:radial-gradient(ellipse at 70% 16%,#FFFFFF 0%,#F4F4F2 52%,#E9E9E7 100%);
+  --grad-muted:radial-gradient(ellipse at 26% 78%,#F7F7F5 0%,#EEEEEC 68%,#E4E4E2 100%);
+  --grad-obsidian:radial-gradient(ellipse at 50% 48%,#FFFFFF 0%,#F0F0EE 58%,#E7E7E5 100%);
+  --grad-near:radial-gradient(ellipse at 38% 28%,#FBFBFA 0%,#F3F3F1 50%,#E8E8E6 100%);
+  --grad-deep:radial-gradient(ellipse at 62% 34%,#F7F7F5 0%,#ECECEA 62%,#E0E0DE 100%);
+  --grad-health:radial-gradient(ellipse at 78% 42%,#FFFFFF 0%,#F6F6F4 46%,#E9E9E7 100%);
+  --grad-why:radial-gradient(ellipse at 22% 30%,#FFFFFF 0%,#F3F3F1 55%,#E6E6E4 100%);
+  --grad-journey:radial-gradient(ellipse at 80% 70%,#FBFBFA 0%,#F1F1EF 60%,#E5E5E3 100%);
+  --grad-scroll:radial-gradient(ellipse at 50% 46%,#FFFFFF 0%,#F4F4F2 40%,#E7E7E5 100%);
+  --grad-blueprint:radial-gradient(ellipse at 12% 80%,#FFFFFF 0%,#F5F5F3 48%,#E8E8E6 100%);
+  --grad-twin:radial-gradient(ellipse at 68% 24%,#FFFFFF 0%,#F2F2F0 50%,#E4E4E2 100%);
+  --grad-dox:radial-gradient(ellipse at 40% 20%,#FBFBFA 0%,#F0F0EE 62%,#E6E6E4 100%);
+  --grad-science:radial-gradient(ellipse at 74% 62%,#FFFFFF 0%,#F3F3F1 46%,#E5E5E3 100%);
+  --grad-steps:radial-gradient(ellipse at 18% 40%,#F8F8F6 0%,#EEEEEC 70%,#E3E3E1 100%);
+  --grad-continuum:radial-gradient(ellipse at 50% 18%,#FFFFFF 0%,#F1F1EF 55%,#E4E4E2 100%);
+  --grad-centre:radial-gradient(ellipse at 30% 50%,#FBFBFA 0%,#F3F3F1 58%,#E7E7E5 100%);
+  --grad-contact:var(--grad-cinematic);
+  --stage-metal:linear-gradient(160deg,#FFFFFF,#F0F0EE);
+  color:var(--text-primary);
+  background:var(--bg-primary);
+}
+
+.site .display,
+.site .motion-heading{
+  line-height:1.08;
+  letter-spacing:-.045em;
+}
+.site .body{
+  font-size:clamp(16px,1.05vw,18px);
+  line-height:1.75;
+}
+.site .section-head,
+.site .eyebrow,
+.site .stage-eyebrow{
+  font-size:12px;
+  letter-spacing:.18em;
+}
+.pill:focus-visible,
+.switcher a:focus-visible,
+header a:focus-visible,
+header button:focus-visible,
+.enquiry-dialog :focus-visible{
+  outline:1px solid var(--metal-primary);
+  outline-offset:3px;
+}
+.test:before{display:none!important}
+
+.site.variant-light :is(
+  .section,
+  .journey-intro,
+  .centre,
+  .cta,
+  .page-hero,
+  .page-section,
+  .sheet-light,
+  .sheet-dark,
+  #healthspan.healthspan-stage,
+  #scrollJourney>.sticky,
+  footer
+){
+  background:var(--grad-muted)!important;
+  color:var(--text-primary)!important;
+  border-color:var(--border-primary)!important;
+}
+.site.variant-light #top.hero-stage{background:var(--grad-cinematic)!important}
+.site.variant-light #healthspan.healthspan-stage{background:var(--grad-health)!important}
+.site.variant-light #why.section{background:var(--grad-why)!important}
+.site.variant-light #journey.journey-intro{background:var(--grad-journey)!important}
+.site.variant-light #scrollJourney>.sticky{background:var(--grad-scroll)!important}
+.site.variant-light #blueprint.section{background:var(--grad-blueprint)!important}
+.site.variant-light #twin.section{background:var(--grad-twin)!important}
+.site.variant-light #dox.section{background:var(--grad-dox)!important}
+.site.variant-light #science.section{background:var(--grad-science)!important}
+.site.variant-light #how-cellution.section{background:var(--grad-steps)!important}
+.site.variant-light #continuum.section{background:var(--grad-continuum)!important}
+.site.variant-light #centre.centre,
+.site.variant-light #centre .centre-copy,
+.site.variant-light #centre .architecture{background:var(--grad-centre)!important;color:var(--text-primary)!important}
+.site.variant-light #contact.cta{background:var(--grad-contact)!important}
+.site.variant-light .page-hero{background:var(--grad-cinematic)!important}
+.site.variant-light .sheet-dark{background:var(--grad-forest)!important}
+.site.variant-light .sheet-light{background:var(--grad-deep)!important}
+.site.variant-light footer{background:var(--bg-tertiary)!important;color:var(--text-muted)!important}
+
+.site.variant-light :is(
+  .motion-heading,
+  .motion-heading .motion-word,
+  .why-statement,
+  .healthspan-title,
+  .healthspan-eyebrow,
+  .healthspan-row,
+  h1,
+  h2,
+  h3
+){
+  color:var(--text-primary)!important;
+  -webkit-text-fill-color:var(--text-primary)!important;
+}
+.site.variant-light :is(.body,.fine-print,.eyebrow,.section-head,p){color:var(--text-secondary)!important}
+.site.variant-light .why-statement,
+.site.variant-light .step-list strong{color:var(--text-primary)!important}
+.site.variant-light #healthspan .healthspan-body{color:var(--text-secondary)!important}
+.site.variant-light #healthspan .healthspan-life,
+.site.variant-light #healthspan .healthspan-health{background:var(--text-primary)!important}
+.site.variant-light #healthspan .healthspan-gap{color:var(--text-muted)!important}
+.site.variant-light #healthspan :is(.hs-draw,.hs-mark,.hs-gap-edge,.hs-pivot){stroke:var(--text-primary)!important}
+.site.variant-dark #healthspan.healthspan-stage{background:var(--grad-health)!important}
+.site.variant-dark #healthspan :is(.hs-draw,.hs-mark,.hs-gap-edge){stroke:var(--metal-primary)!important}
+.site.variant-dark #healthspan .hs-pivot{stroke:var(--text-primary)!important}
+.site.variant-dark #healthspan .healthspan-gap{color:var(--metal-highlight)!important}
+
+.site :is(.test,#dox .dox-card,.plain-card,.glass-panel,#continuum .continuum-stage){
+  background:var(--stage-metal)!important;
+  background-image:var(--stage-metal)!important;
+  color:var(--text-primary)!important;
+  border-color:var(--border-primary)!important;
+  box-shadow:none!important;
+}
+.site #dox .dox-card h3,
+.site #dox .dox-card .section-head,
+.site .plain-card h3,
+.site .plain-card p,
+.site .plain-card small,
+.site .test b,
+.site .test small{
+  color:var(--text-primary)!important;
+}
+.site #dox .dox-card .section-head,
+.site .plain-card small,
+.site .test small{color:var(--text-muted)!important}
+.site .plain-card p,.site .test small{color:var(--text-secondary)!important}
+
+.site .pill:not(.fill){
+  border-color:var(--border-secondary)!important;
+  color:var(--text-primary)!important;
+  background:transparent!important;
+}
+.site .pill:not(.fill):hover,
+.site .pill.fill,
+.site .enquiry-submit{
+  background:var(--button-bg)!important;
+  color:var(--button-text)!important;
+  border-color:var(--button-bg)!important;
+}
+.site .number{color:color-mix(in srgb,var(--metal-primary) 42%,transparent)!important}
+.site .progress i{background:var(--border-secondary)!important}
+.site .progress i.active{background:var(--text-primary)!important}
+.site .metric small,
+.site .floating-label,
+.site .label{color:var(--text-muted)!important}
+.site .step-list li,
+.site .check-list li{border-color:var(--border-primary)!important}
+
+@media(max-width:900px){
+  body:has(.variant-light) header nav{
+    background:color-mix(in srgb,var(--bg-primary) 94%,transparent)!important;
+  }
+}

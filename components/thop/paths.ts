@@ -2,22 +2,23 @@ import type { Variant } from "./types";
 
 export const MENU = [
   { path: "/", label: "THOP" },
-  { path: "/bioblueprint", label: "BIOBLUEPRINT" },
-  { path: "/science", label: "SCIENCE" },
-  { path: "/your-journey", label: "YOUR JOURNEY" },
-  { path: "/about", label: "ABOUT" },
-  { path: "/members", label: "MEMBER LOGIN" },
+  { path: "/bioblueprint", label: "Pathways" },
+  { path: "/science", label: "Science" },
+  { path: "/your-journey", label: "Your Journey" },
+  { path: "/about", label: "About" },
+  { path: "/members", label: "Member Login" },
 ] as const;
 
 export function hrefFor(path: string, variant: Variant) {
   const clean = path.startsWith("/") ? path : `/${path}`;
   if (variant === "dark") return clean;
-  if (clean === "/") return "/alternating";
-  return `/alternating${clean}`;
+  if (clean === "/") return "/light";
+  return `/light${clean}`;
 }
 
 export function canonicalPath(pathname: string) {
-  if (pathname === "/alternating") return "/";
+  if (pathname === "/light" || pathname === "/alternating") return "/";
+  if (pathname.startsWith("/light/")) return pathname.slice("/light".length) || "/";
   if (pathname.startsWith("/alternating/")) return pathname.slice("/alternating".length) || "/";
   return pathname || "/";
 }
