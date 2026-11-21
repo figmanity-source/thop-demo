@@ -1,0 +1,2627 @@
+{
+  "about": {
+    "eyebrow": "About",
+    "title": "We help you understand your body, and act early.",
+    "lede": "BIOVITY is a biological longevity centre in Mumbai. We measure what’s happening inside your body. We explain it in plain words. Then we build a plan with you, and stay with you as you change. Everything we do is organised around THOP, our five-step journey.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "Why we exist"
+          },
+          {
+            "kind": "p",
+            "text": "Healthcare is often split up and confusing. We wanted one place where your tests, your doctors and your plan finally connect."
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "What we believe"
+          },
+          {
+            "kind": "grid",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Curious"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "we follow the science"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Personal"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "every plan is built for one person"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Clear"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "we explain everything in plain words"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Careful"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "we use technology responsibly"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Together"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "doctors, scientists and you, working as one team"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "For the long run"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "we stay with you over time"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Information about your body is only useful when you understand it."
+          },
+          {
+            "kind": "link",
+            "href": "/founder",
+            "text": "MEET THE FOUNDER"
+          },
+          {
+            "kind": "link",
+            "href": "/team",
+            "text": "MEET THE TEAM"
+          }
+        ]
+      }
+    ]
+  },
+  "centre": {
+    "eyebrow": "THE BIOVITY CENTRE · MUMBAI · Centre",
+    "title": "A calm space, designed for clarity.",
+    "lede": "Quiet. Private. Discreet. Everything happens under one roof: your consultation, your tests, your results and your treatment.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "image",
+            "href": "/images/thop_5.webp",
+            "text": ""
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "ol",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "span",
+                    "text": "01"
+                  },
+                  {
+                    "kind": "h3",
+                    "text": "ARRIVAL"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "A quiet welcome. You’re greeted by name."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "span",
+                    "text": "02"
+                  },
+                  {
+                    "kind": "h3",
+                    "text": "CONSULTATION ROOMS"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Private rooms for unhurried conversations."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "span",
+                    "text": "03"
+                  },
+                  {
+                    "kind": "h3",
+                    "text": "ASSESSMENT AREA"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Where your fingertip scan and blood draw happen."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "span",
+                    "text": "04"
+                  },
+                  {
+                    "kind": "h3",
+                    "text": "OUR LAB"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Our in-house lab, where CELLUTION cells are prepared on site."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "span",
+                    "text": "05"
+                  },
+                  {
+                    "kind": "h3",
+                    "text": "REVEAL ROOM"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Where you see your Biological Twin for the first time."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Find us in Mumbai."
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Address [to be supplied]"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Opening hours [to be supplied]"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Parking and drop-off [to be supplied]"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Discreet entry [if available]"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Your coordinator sends you everything you need: time, directions, and what to bring."
+          },
+          {
+            "kind": "span",
+            "text": "GET DIRECTIONS"
+          },
+          {
+            "kind": "link",
+            "href": "https://wa.me/?text=Hello%20BIOVITY%2C%20I%E2%80%99d%20like%20to%20know%20more%20about%20THOP.",
+            "text": "WHATSAPP BIOVITY"
+          }
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "eyebrow": "Legal",
+    "title": "Cookie Policy",
+    "lede": "What cookies we use and how to control them.",
+    "sections": []
+  },
+  "ethics-committee": {
+    "eyebrow": "Ethics",
+    "title": "Independent eyes on everything we do.",
+    "lede": "New treatments need careful oversight. Our Ethics Committee makes sure every clinical programme at BIOVITY puts your safety, your rights and your informed consent first.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "What it does"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Reviews every new clinical protocol before it starts"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Checks that consent forms are clear and complete"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Monitors safety and reports from patients"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Can pause or stop a programme if needed"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "Who sits on it"
+          },
+          {
+            "kind": "p",
+            "text": "A mix of doctors, scientists, a legal expert and independent members from outside BIOVITY."
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "Registration"
+          },
+          {
+            "kind": "p",
+            "text": "[Registration number and registering body, to be supplied]"
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "Raise a concern"
+          },
+          {
+            "kind": "p",
+            "text": "Have a question or concern about your care? Contact the Ethics Committee directly at [email to be supplied]."
+          }
+        ]
+      }
+    ]
+  },
+  "founder": {
+    "eyebrow": "Founder",
+    "title": "A vision shaped by science, and by people.",
+    "lede": "Dr Praj Shendge · Founder & Scientific Director, BIOVITY · Founder, THOP",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "My journey into longevity started long before BIOVITY."
+          },
+          {
+            "kind": "p",
+            "text": "I studied and worked in biotechnology, embryology, stem cells and regenerative medicine. I spent more than ten years doing this in the United Kingdom."
+          },
+          {
+            "kind": "p",
+            "text": "Along the way, one question stayed with me."
+          },
+          {
+            "kind": "blockquote",
+            "text": "What if we looked at the whole person, instead of one part at a time?"
+          },
+          {
+            "kind": "p",
+            "text": "Science has come so far. We understand genes, cells and metabolism better than ever. But for patients, care still feels split up. Lots of tests. Lots of specialists. Very little that connects."
+          },
+          {
+            "kind": "p",
+            "text": "I wanted to build something different. That became BIOVITY. And from BIOVITY came THOP, The Human Optimisation Protocol: five clear steps, from understanding your body to staying with you over time."
+          },
+          {
+            "kind": "p",
+            "text": "I believe health should be about more than treating illness. It should be about understanding the biology that shapes your life. That’s what BIOVITY is here to do."
+          },
+          {
+            "kind": "h3",
+            "text": "Dr Praj Shendge · Founder & Scientific Director, BIOVITY"
+          }
+        ]
+      }
+    ]
+  },
+  "journal": {
+    "eyebrow": "Journal",
+    "title": "The BIOVITY Journal.",
+    "lede": "The science of your body, explained simply.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "Categories and first topics"
+          },
+          {
+            "kind": "h3",
+            "text": "Biological ageing"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "What is biological age?"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "What your blood can tell you"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "How ageing tests work"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "h3",
+            "text": "Cells"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Mitochondria, your power stations"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "‘Zombie’ cells"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Telomeres"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "What are stem cells?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "h3",
+            "text": "Metabolic health"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Insulin resistance, explained"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Blood sugar"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Metabolic health in India"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Food and risk"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "h3",
+            "text": "Women’s biology"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Ovarian reserve"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Perimenopause"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Hormones"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Fertility"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "h3",
+            "text": "Regenerative medicine"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "PRP and growth factors"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "BMAC explained"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Your own cells vs donor cells"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "h3",
+            "text": "The THOP journey"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Inside BIOBLUEPRINT"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Your Biological Twin"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Inside DOX"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "What happens at the Reveal"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "Formats"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Longevity, Examined: popular claims, checked against the science"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Ask the Scientist: short videos with Dr Praj (cut-downs for Instagram)"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Quick Reads: one-page explainers"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "The BIOVITY Brief: a monthly email newsletter"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "medical-disclaimer": {
+    "eyebrow": "Legal",
+    "title": "Medical Disclaimer",
+    "lede": "The website gives general information, not medical advice.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "This website is for general information. It does not replace advice from a registered doctor. All medical decisions at BIOVITY are made by registered medical practitioners."
+          }
+        ]
+      }
+    ]
+  },
+  "member-login": {
+    "eyebrow": "Sign in",
+    "title": "Welcome back.",
+    "lede": "",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "Choose who you are"
+          },
+          {
+            "kind": "grid",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Patient"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "your dashboard, Biological Twin, reports and appointments"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Team"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "clinical, lab and patient coordination staff"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Admin"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "management and settings"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "h3",
+            "text": "Patients"
+          },
+          {
+            "kind": "p",
+            "text": "Sign in with your mobile number. We’ll send you a one-time code."
+          },
+          {
+            "kind": "h3",
+            "text": "Team and admin"
+          },
+          {
+            "kind": "p",
+            "text": "Sign in with your work email, password and a second check (two-factor)."
+          }
+        ]
+      }
+    ]
+  },
+  "pathways": {
+    "eyebrow": "Pathways",
+    "title": "Different goals. Different journeys.",
+    "lede": "Everyone comes to us for a different reason. Pick the one that sounds most like you. We’ll show you how THOP works for your goal.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "link",
+            "href": "/your-journey#self-check",
+            "text": "TAKE THE SELF-CHECK"
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "grid",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "link",
+                    "href": "/pathways/longevity",
+                    "children": [
+                      {
+                        "kind": "span",
+                        "text": "01"
+                      },
+                      {
+                        "kind": "h3",
+                        "text": "Longevity"
+                      },
+                      {
+                        "kind": "p",
+                        "text": "I feel well, and I want to stay that way"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "link",
+                    "href": "/pathways/performance",
+                    "children": [
+                      {
+                        "kind": "span",
+                        "text": "02"
+                      },
+                      {
+                        "kind": "h3",
+                        "text": "High performance"
+                      },
+                      {
+                        "kind": "p",
+                        "text": "I want more energy, focus and faster recovery"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "link",
+                    "href": "/pathways/metabolic",
+                    "children": [
+                      {
+                        "kind": "span",
+                        "text": "03"
+                      },
+                      {
+                        "kind": "h3",
+                        "text": "Metabolic health"
+                      },
+                      {
+                        "kind": "p",
+                        "text": "I’m worried about my sugar, weight or diabetes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "link",
+                    "href": "/pathways/fertility",
+                    "children": [
+                      {
+                        "kind": "span",
+                        "text": "04"
+                      },
+                      {
+                        "kind": "h3",
+                        "text": "Fertility"
+                      },
+                      {
+                        "kind": "p",
+                        "text": "I’m thinking about my fertility or reproductive health"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "link",
+                    "href": "/pathways/joints",
+                    "children": [
+                      {
+                        "kind": "span",
+                        "text": "05"
+                      },
+                      {
+                        "kind": "h3",
+                        "text": "Joints and recovery"
+                      },
+                      {
+                        "kind": "p",
+                        "text": "My joints are stiff, sore or slow to heal"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "link",
+                    "href": "/pathways/executive",
+                    "children": [
+                      {
+                        "kind": "span",
+                        "text": "06"
+                      },
+                      {
+                        "kind": "h3",
+                        "text": "The busy executive"
+                      },
+                      {
+                        "kind": "p",
+                        "text": "I want a clear picture of my health, fast"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "h3",
+            "text": "Not sure?"
+          },
+          {
+            "kind": "p",
+            "text": "Most people fit more than one. Take our 3-minute Self-Check and we’ll suggest where to start."
+          }
+        ]
+      }
+    ]
+  },
+  "pathways/executive": {
+    "eyebrow": "The busy executive",
+    "title": "A clear picture of your health. In very little time.",
+    "lede": "Leaders with full diaries. You want the full picture, without ten separate appointments.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "You might be"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Short on time for check-ups"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Holding reports that never connect"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Dealing with stress, travel and poor sleep"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "How THOP helps"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "One coordinator who books and manages everything"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "All three BIOBLUEPRINT tests, done quickly and privately"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "One dashboard and one Biological Twin, instead of a pile of reports"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "CONTINUUM membership to keep you on track all year"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Can you work around my schedule?"
+          },
+          {
+            "kind": "p",
+            "text": "Yes. Your coordinator plans every visit around your diary."
+          },
+          {
+            "kind": "enquire",
+            "text": "START MY JOURNEY"
+          }
+        ]
+      }
+    ]
+  },
+  "pathways/fertility": {
+    "eyebrow": "Fertility",
+    "title": "Your fertility, understood.",
+    "lede": "",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "For women: Her Biology"
+          },
+          {
+            "kind": "p",
+            "text": "Female biology ages on its own clock. Changes in your 30s and 40s, perimenopause and menopause all affect your heart, bones, brain and metabolism. Her Biology looks at the whole picture, not just one hormone."
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "For men"
+          },
+          {
+            "kind": "p",
+            "text": "Sperm health is often linked to overall health. We look at both together."
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "How THOP helps"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "DISCOVER: a private, unhurried conversation about your goals"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "BIOBLUEPRINT: your markers, your genes and your Cell Score"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "DOX: preparing your body with food and liver support"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "CELLUTION: for fertility concerns in women and men, if a specialist confirms it’s suitable, alongside specialist fertility care"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Do I need to stop my current fertility treatment?"
+          },
+          {
+            "kind": "p",
+            "text": "No. We work alongside your fertility specialist."
+          },
+          {
+            "kind": "enquire",
+            "text": "START MY FERTILITY JOURNEY"
+          }
+        ]
+      }
+    ]
+  },
+  "pathways/joints": {
+    "eyebrow": "Joints and recovery",
+    "title": "Move freely again.",
+    "lede": "People with knee or joint wear, osteoarthritis, tendon or cartilage problems, or injuries that are slow to heal.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "You might be"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Feeling stiffness or pain in your knees or joints"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Finding stairs or long walks harder"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Healing more slowly than you used to"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "How THOP helps"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "DISCOVER: includes an orthopaedic assessment, with scans if needed"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "BIOBLUEPRINT: shows what’s happening inside your body, beyond the joint"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "DOX: prepares your body before treatment"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "CELLUTION: your own stem cells for joint wear, such as knee osteoarthritis, if a specialist confirms it’s suitable"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "CONTINUUM: tracks your movement and recovery over time"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Do I need surgery first?"
+          },
+          {
+            "kind": "p",
+            "text": "Not necessarily. Your specialist will explain every option, including surgery, during your assessment."
+          },
+          {
+            "kind": "enquire",
+            "text": "START MY JOINTS JOURNEY"
+          }
+        ]
+      }
+    ]
+  },
+  "pathways/longevity": {
+    "eyebrow": "Longevity",
+    "title": "Live longer. Live better.",
+    "lede": "You feel well today. You want to keep it that way for decades. And you’d rather act early than wait for problems.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "You might be"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Curious about your biological age"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Wanting real data, not guesswork"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Thinking about your family’s health history"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "How THOP helps"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "DISCOVER: we talk through your goals and history"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "BIOBLUEPRINT: three tests show where your body stands today"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "DOX: we strengthen the foundations, with food and liver support"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "CONTINUUM: we re-test and track your progress every year"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "I’m healthy. Is this for me?"
+          },
+          {
+            "kind": "p",
+            "text": "Yes. Longevity is about acting while you’re well. That’s when small changes matter most."
+          },
+          {
+            "kind": "enquire",
+            "text": "START MY LONGEVITY JOURNEY"
+          }
+        ]
+      }
+    ]
+  },
+  "pathways/metabolic": {
+    "eyebrow": "Metabolic health",
+    "title": "Take charge of your sugar, weight and energy.",
+    "lede": "People living with diabetes or prediabetes, people finding weight hard to shift, and anyone with diabetes in the family.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "You might be"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Seeing your blood sugar creep up"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Feeling tired or foggy after meals"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Finding weight hard to lose"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "How THOP helps"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "BIOBLUEPRINT: blood tests show your sugar and metabolic markers. NutriDNA shows how your body handles carbs and fats"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "DOX: a food plan built for your body, with liver support"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "CELLUTION: for people living with diabetes, if a specialist confirms it’s suitable, alongside your usual care"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "CONTINUUM: regular re-tests so you can see your progress"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "Important"
+          },
+          {
+            "kind": "p",
+            "text": "Keep taking your diabetes medicines and seeing your doctor. THOP works alongside your care, never instead of it."
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "enquire",
+            "text": "START MY METABOLIC JOURNEY"
+          }
+        ]
+      }
+    ]
+  },
+  "pathways/performance": {
+    "eyebrow": "High performance",
+    "title": "Energy, focus and recovery, at your best.",
+    "lede": "Founders, athletes and anyone who pushes hard. You want to perform well, and keep doing it for years.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "You might be"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Tired even after a full night’s sleep"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Taking longer to recover from training"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Losing focus later in the day"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "How THOP helps"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "BIOBLUEPRINT: NutriDNA shows how your genes respond to food, exercise and sleep. Your Cell Score shows how well your cells are protected"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "DOX: a food plan and ANF sessions to support recovery"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "CONTINUUM: regular performance and recovery reviews"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Will this replace my coach or trainer?"
+          },
+          {
+            "kind": "p",
+            "text": "No. It gives you and your coach better information to work with."
+          },
+          {
+            "kind": "enquire",
+            "text": "START MY PERFORMANCE JOURNEY"
+          }
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Legal",
+    "title": "Privacy Policy",
+    "lede": "What we collect, why, how long we keep it, your rights.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A named contact for privacy questions and complaints, as required under the Digital Personal Data Protection Act."
+          }
+        ]
+      }
+    ]
+  },
+  "science": {
+    "eyebrow": "Science",
+    "title": "Beyond the surface. Into the biology.",
+    "lede": "Technology is not the goal. Understanding you is. This page explains the science behind what we do. No jargon. Just the ideas that matter.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Your birthday tells one story. Your cells tell another."
+          },
+          {
+            "kind": "p",
+            "text": "Your chronological age is how many birthdays you’ve had. Your biological age is how old your body behaves. Two people born in the same year can age at very different speeds. Genes play a part. But so do food, sleep, stress and exercise. And many of those can be changed."
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Scientists have mapped 12 ways the body ages."
+          },
+          {
+            "kind": "p",
+            "text": "In 2023, researchers listed twelve connected changes that happen as we age. They help us know where to look. Tap any one to learn more."
+          },
+          {
+            "kind": "grid",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "DNA damage"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Your DNA picks up wear and tear over time"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Shorter telomeres"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "The protective caps on your chromosomes wear down"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Gene switches drift"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "The switches that turn genes on and off go out of tune"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Protein upkeep slows"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Cells get worse at keeping their proteins in shape"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Clean-up slows"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Cells clear out their waste less well"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Fuel signals blur"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "The body reads food and energy signals less clearly"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Power stations weaken"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Mitochondria make less energy"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "‘Zombie’ cells build up"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Old cells stop working but don’t clear away"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Repair cells run low"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Stem cells become fewer and slower"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Cell signals break down"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Cells stop talking to each other clearly"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Inflammation simmers"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Low-level inflammation runs in the background"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Gut balance shifts"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "The mix of bacteria in your gut changes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "López-Otín C. et al. Hallmarks of aging: An expanding universe. Cell, 2023."
+          }
+        ],
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "How our tests work."
+          },
+          {
+            "kind": "grid",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Light"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Light can tell us about your cells. Our fingertip scanner shines light through your skin and takes more than 700,000 readings. It measures carotenoids: antioxidants from colourful fruit and vegetables that help protect your cells."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Blood"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Your blood carries signals from every organ. One blood draw shows us how your metabolism, organs and cells are working."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Genes"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Your genes don’t change. But knowing them helps you choose the food, exercise and sleep that suit your body best."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Stem cells: your body’s repair team."
+          },
+          {
+            "kind": "p",
+            "text": "Stem cells can turn into other types of cells. They help your body repair itself. They live in special spots called niches, such as your bone marrow. As we age, they become fewer and slower. That’s why DOX prepares your body first. And why CELLUTION uses your own cells."
+          },
+          {
+            "kind": "p",
+            "text": "Your platelets, tiny cells in your blood, carry growth factors. These are signals that tell your body to start repairing. CELLUTION uses both: your own repair signals and your own repair cells."
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Each test has a specific job. No single result tells the whole story of your health."
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Biological ageing and biomarkers"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Cellular biology"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Metabolic health"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Nutrition and your genes"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Antioxidants and carotenoids"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Telomeres"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Sugars and ageing (glycobiology)"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Regenerative medicine"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Recovery and movement"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "team": {
+    "eyebrow": "Team",
+    "title": "The people behind your care.",
+    "lede": "Every medical decision at BIOVITY is made by a registered doctor. Here’s who you’ll meet, and what they’re qualified to do.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "grid",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Doctors and specialists"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Scientists and lab team"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Patient care and coordination"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "h3",
+                    "text": "Advisers (optional)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Our diagnostic and technology partners, with their logos."
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "eyebrow": "Legal",
+    "title": "Terms of Use",
+    "lede": "The rules for using the website.",
+    "sections": []
+  },
+  "your-journey": {
+    "eyebrow": "Journey",
+    "title": "Your journey starts with a conversation.",
+    "lede": "Here’s exactly what happens, from your first message to your follow-ups. No surprises. No confusion.",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "kind": "ol",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "p",
+                    "text": "01 CONNECT"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Send us a message or WhatsApp. Your coordinator gets back to you."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "p",
+                    "text": "02 DISCOVER"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Meet our clinical team. Share your story and your goals."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "p",
+                    "text": "03 MAP"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Do your three BIOBLUEPRINT tests: fingertip scan, blood draw, cheek swab."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "p",
+                    "text": "04 REVEAL"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "See your Biological Twin. We explain every result."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "p",
+                    "text": "05 PREPARE"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Start DOX: your food plan and ANF sessions."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "p",
+                    "text": "06 REGENERATE"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "CELLUTION, if a specialist confirms it’s right for you."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "p",
+                    "text": "07 CONTINUE"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Regular check-ins and re-tests with CONTINUUM."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "enquire",
+            "text": "BOOK YOUR FIRST CONSULTATION"
+          }
+        ],
+        "id": "steps"
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Advanced science. Personal care."
+          },
+          {
+            "kind": "p",
+            "text": "Science can be complicated. Your care shouldn’t be. Here’s what you can count on."
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "One coordinator who looks after you"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "A clear explanation before every test"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Your results explained in person"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "A written plan you can keep"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "The right specialists, brought in when needed"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Follow-ups and re-tests"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "You’ll never leave with a pile of reports and no idea what they mean."
+          }
+        ],
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Not sure where to start?"
+          },
+          {
+            "kind": "p",
+            "text": "Answer 12 quick questions. It takes about three minutes. We’ll suggest the best first step for you."
+          },
+          {
+            "kind": "h3",
+            "text": "This is not a diagnosis or a biological age test."
+          },
+          {
+            "kind": "self-check",
+            "text": "START THE SELF-CHECK"
+          }
+        ],
+        "id": "self-check"
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "THE BIOVITY CENTRE · MUMBAI"
+          },
+          {
+            "kind": "h2",
+            "text": "A calm space, designed for clarity."
+          },
+          {
+            "kind": "p",
+            "text": "Quiet. Private. Discreet. Everything happens under one roof: your consultation, your tests, your results and your treatment."
+          },
+          {
+            "kind": "image",
+            "href": "/images/thop_5.webp",
+            "text": ""
+          }
+        ],
+        "id": "centre",
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "ol",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "span",
+                    "text": "01"
+                  },
+                  {
+                    "kind": "h3",
+                    "text": "ARRIVAL"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "A quiet welcome. You’re greeted by name."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "span",
+                    "text": "02"
+                  },
+                  {
+                    "kind": "h3",
+                    "text": "CONSULTATION ROOMS"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Private rooms for unhurried conversations."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "span",
+                    "text": "03"
+                  },
+                  {
+                    "kind": "h3",
+                    "text": "ASSESSMENT AREA"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Where your fingertip scan and blood draw happen."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "span",
+                    "text": "04"
+                  },
+                  {
+                    "kind": "h3",
+                    "text": "OUR LAB"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Our in-house lab, where CELLUTION cells are prepared on site."
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "span",
+                    "text": "05"
+                  },
+                  {
+                    "kind": "h3",
+                    "text": "REVEAL ROOM"
+                  },
+                  {
+                    "kind": "p",
+                    "text": "Where you see your Biological Twin for the first time."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dark": true
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Find us in Mumbai."
+          },
+          {
+            "kind": "image",
+            "href": "/images/biovity-lobby.webp",
+            "text": "BIOVITY Centre of Biological Longevity wordmark at the end of a metallic corridor"
+          },
+          {
+            "kind": "ul",
+            "children": [
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Address [to be supplied]"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Opening hours [to be supplied]"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Parking and drop-off [to be supplied]"
+                  }
+                ]
+              },
+              {
+                "kind": "item",
+                "children": [
+                  {
+                    "kind": "text",
+                    "text": "Discreet entry [if available]"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Your coordinator sends you everything you need: time, directions, and what to bring."
+          },
+          {
+            "kind": "span",
+            "text": "GET DIRECTIONS"
+          },
+          {
+            "kind": "link",
+            "href": "https://wa.me/?text=Hello%20BIOVITY%2C%20I%E2%80%99d%20like%20to%20know%20more%20about%20THOP.",
+            "text": "WHATSAPP BIOVITY"
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h3",
+            "text": "YOUR COORDINATOR"
+          },
+          {
+            "kind": "h2",
+            "text": "One person looks after you."
+          },
+          {
+            "kind": "p",
+            "text": "Your coordinator books your visits, answers your questions and keeps everything on track. You can reach them on WhatsApp."
+          },
+          {
+            "kind": "p",
+            "text": "Your information stays private. We never send results by WhatsApp or email. You see them in your secure dashboard."
+          }
+        ],
+        "id": "concierge"
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Coming from another city, or from abroad?"
+          },
+          {
+            "kind": "p",
+            "text": "Start with a video consultation. We’ll help you plan your tests and your visit. We can also suggest places to stay nearby."
+          },
+          {
+            "kind": "link",
+            "href": "https://wa.me/?text=Hello%20BIOVITY%2C%20I%E2%80%99d%20like%20to%20know%20more%20about%20THOP.",
+            "text": "WHATSAPP BIOVITY"
+          }
+        ],
+        "id": "outside-mumbai"
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Questions people ask"
+          },
+          {
+            "kind": "faq",
+            "text": "How long is my first visit?",
+            "children": [
+              {
+                "kind": "p",
+                "text": "[To be confirmed by BIOVITY]."
+              }
+            ]
+          },
+          {
+            "kind": "faq",
+            "text": "Do I need a doctor’s referral?",
+            "children": [
+              {
+                "kind": "p",
+                "text": "[To be confirmed by BIOVITY]."
+              }
+            ]
+          },
+          {
+            "kind": "faq",
+            "text": "Can I bring someone with me?",
+            "children": [
+              {
+                "kind": "p",
+                "text": "[To be confirmed by BIOVITY]."
+              }
+            ]
+          },
+          {
+            "kind": "faq",
+            "text": "What should I bring?",
+            "children": [
+              {
+                "kind": "p",
+                "text": "Any recent reports, a list of your medicines, and your questions."
+              }
+            ]
+          },
+          {
+            "kind": "enquire",
+            "text": "BOOK YOUR FIRST CONSULTATION"
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "Ready when you are."
+          },
+          {
+            "kind": "p",
+            "text": "Leave your details and our coordinator will get back to you. Or message us on WhatsApp if that’s easier."
+          },
+          {
+            "kind": "enquire",
+            "text": "BOOK YOUR FIRST CONSULTATION"
+          },
+          {
+            "kind": "link",
+            "href": "https://wa.me/?text=Hello%20BIOVITY%2C%20I%E2%80%99d%20like%20to%20know%20more%20about%20THOP.",
+            "text": "WHATSAPP BIOVITY"
+          }
+        ],
+        "id": "book",
+        "dark": true
+      }
+    ]
+  }
+}

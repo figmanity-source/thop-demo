@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
+import { Bone, Brain, CalendarDays, ChartNoAxesColumnIncreasing, ChevronDown, ClipboardList, Clock, Dna, Droplet, HeartPulse, Hourglass, Layers, Leaf, MapPin, MessageCircle, Network, ShieldPlus, TestTube, TrendingUp, UserRound, Users, Waves } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { EnquireButton } from "./EnquireButton";
 import { HighlightLines } from "./PageParts";
 import { ArrowIcon } from "./icons";
@@ -38,7 +40,7 @@ function SectionHead({ children }: { children: ReactNode }) {
 
 const HERO_STEPS = [
   {
-    tag: "BIOVITY · MUMBAI",
+    tag: "BIOVITY · BIOLOGICAL LONGEVITY CENTRE · MUMBAI",
     left: "Your biology is your greatest asset.",
     right: ["Understand it.", "Invest in it."],
     body: "THOP is our five-step journey to help you live longer, and live well. First, we understand your body. Then we build a plan around it. And we stay with you as you change.",
@@ -72,7 +74,7 @@ const HERO_STEPS = [
     body: "DOX has two parts, built from your BIOBLUEPRINT results: a personalised nutrition plan and ANF sessions at the Centre, provided by the clinical team.",
     center: "DOX",
     cardLabel: "DOX",
-    cardDescription: "Nutrition and liver support.",
+    cardDescription: "We prepare your body.",
     sub: "03 / 05",
   },
   {
@@ -82,7 +84,7 @@ const HERO_STEPS = [
     body: "CELLUTION uses your own blood-derived growth factors and bone marrow concentrate, when a specialist confirms that the programme is suitable for you.",
     center: "CELLUTION",
     cardLabel: "Cellution",
-    cardDescription: "A specialist-led clinical pathway.",
+    cardDescription: "Your own cells, working for you.",
     sub: "04 / 05",
   },
   {
@@ -92,7 +94,7 @@ const HERO_STEPS = [
     body: "CONTINUUM is a year of follow-up as a private membership, with re-tests, Biological Twin updates, lifestyle check-ins and specialist reviews when needed.",
     center: "CONTINUUM",
     cardLabel: "Continuum",
-    cardDescription: "A year of follow-up.",
+    cardDescription: "We stay with you.",
     sub: "05 / 05",
   },
 ] as const;
@@ -172,7 +174,7 @@ export function Hero({ canvasRef }: { canvasRef: CanvasRef }) {
             {step.right[1]}
           </h2>
           <EnquireButton className="pill fill" interest="THOP">
-            Begin Your Journey <ArrowIcon />
+            BEGIN YOUR JOURNEY <ArrowIcon />
           </EnquireButton>
         </div>
         <div className="stage-steps">
@@ -254,7 +256,7 @@ export function HeroV2({
             {step.right[1]}
           </h2>
           <EnquireButton className="pill fill" interest="THOP">
-            Begin Your Journey <ArrowIcon />
+            BEGIN YOUR JOURNEY <ArrowIcon />
           </EnquireButton>
         </div>
         <div className="stage-steps">
@@ -334,14 +336,18 @@ export function WhyBiovity() {
   );
 }
 
-export function JourneyIntro() {
+export function JourneyIntro({ redesigned = false }: { redesigned?: boolean }) {
   return (
-    <div className="journey-intro" id="journey">
-      <div>
-        <div className="eyebrow motion-eyebrow">THOP · THE HUMAN OPTIMISATION PROTOCOL</div>
+    <div className={`journey-intro${redesigned ? " journey-banner" : ""}`} id="journey">
+      <span className="content-anchor" id="five-steps" />
+      <div className={redesigned ? "journey-banner-title" : undefined}>
+        <div className="eyebrow motion-eyebrow">THE HUMAN OPTIMISATION PROTOCOL</div>
         <MotionHeading lines={["THOP: The Human", "Optimisation Protocol."]} />
       </div>
-      <p>THOP is how we work with every person. There are five steps. Each one builds on the one before. You always know where you are, and what comes next.</p>
+      <div className={redesigned ? "journey-banner-copy" : undefined}>
+        <p>THOP is how we work with every person. There are five steps. Each one builds on the one before. You always know where you are, and what comes next.</p>
+        <a className="pill" href="#scrollJourney">SEE THE FIVE STEPS <ArrowIcon /></a>
+      </div>
     </div>
   );
 }
@@ -389,6 +395,7 @@ export function Blueprint({
 }) {
   return (
     <section className="section dark section-pad blueprint" id="blueprint">
+      <span className="content-anchor" id="bioblueprint" />
       <div className="reveal">
         <SectionHead>STEP 02 · BIOBLUEPRINT</SectionHead>
         <Display lines={["We map", "your biology."]} />
@@ -399,7 +406,7 @@ export function Blueprint({
           BUILD YOUR BIOBLUEPRINT <ArrowIcon />
         </a>
         <p className="fine-print">
-          A fingertip scan reads carotenoids. No blood. No needles. The scan uses patent-pending Spectral Rai Technology, taking more than 700,000 light measurements in one reading. One blood draw checks longevity and stem cell markers. NutriDNA by Strand Life Sciences reads how your genes affect food, weight, exercise, inflammation and sleep.
+          The fingertip scan uses patent-pending Spectral Rai Technology, taking more than 700,000 light measurements in one reading.
         </p>
       </div>
       <div className="test-grid reveal">
@@ -419,6 +426,11 @@ export function Blueprint({
           <b className="with-icon">GENETIC BLUEPRINT <ArrowIcon size={12} /></b>
         </div>
       </div>
+      <ol className="step-list blueprint-test-details">
+        <li><strong>01</strong><div><h3>TEST 1 · CELL SCORE</h3><p>A fingertip scan. Rest your fingertip on a scanner for about 15 seconds. It reads your carotenoids: the antioxidants that help protect your cells. No blood. No needles.</p></div></li>
+        <li><strong>02</strong><div><h3>TEST 2 · BLOOD PICTURE</h3><p>One blood draw. We check a wide panel of longevity and stem cell markers. It shows how your metabolism, organs and cells are working right now.</p></div></li>
+        <li><strong>03</strong><div><h3>TEST 3 · GENETIC BLUEPRINT</h3><p>A quick cheek swab. NutriDNA by Strand Life Sciences reads how your genes affect food, weight, exercise, inflammation and sleep. The full report runs to around 200 pages. We turn it into a few clear actions.</p></div></li>
+      </ol>
     </section>
   );
 }
@@ -449,8 +461,10 @@ export function Twin({ canvasRef }: { canvasRef: CanvasRef }) {
         <SectionHead>YOUR BIOLOGICAL TWIN</SectionHead>
         <Display lines={["Meet your", "Biological Twin."]} />
         <p className="body">
-          Each result goes straight into your private BIOVITY dashboard. When all three are ready, you and our team get a message at the same time. Green flags show what’s working well. Red flags show where to focus. In a private meeting, your clinician walks you through your Twin, then turns it into your plan.
+          Each result goes straight into your private BIOVITY dashboard. When all three are ready, you and our team get a message at the same time. Nothing waits. Nothing gets missed.
         </p>
+        <SectionHead>YOUR REVEAL</SectionHead>
+        <p className="body">You never read your results alone. In a private meeting, your clinician walks you through your Twin, flag by flag. Then we turn it into your plan.</p>
         <a className="pill" href="#blueprint">
           BUILD YOUR BIOBLUEPRINT <ArrowIcon />
         </a>
@@ -459,26 +473,52 @@ export function Twin({ canvasRef }: { canvasRef: CanvasRef }) {
   );
 }
 
-export function Dox() {
+function LiverGlyph() {
   return (
-    <section className="section dark section-pad" id="dox">
+    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 8c-2-2-7-3-10-1-4 2-5 8-5 13 0 3 1 5 3 5 2 0 3-2 5-4 2-3 5-2 7-4 2-2 1-6 0-9Zm0 0c3 1 6-1 10 0 3 1 1 4-1 6-2 3-3 5-7 5l-2-1" />
+    </svg>
+  );
+}
+
+export function Dox({ redesigned = false }: { redesigned?: boolean }) {
+  const CardCopy = redesigned ? "div" : Fragment;
+  const Detail = redesigned ? "div" : Fragment;
+  return (
+    <section className={`section dark section-pad${redesigned ? " dox-showcase" : ""}`} id="dox">
       <SectionHead>STEP 03 · DOX · NUTRITION DETOX & ANF LIVER CLEANSE</SectionHead>
       <Display lines={["We prepare", "your body."]} />
       <p className="body">
-        Think of your stem cells as seeds. Seeds grow best in healthy soil. DOX gets that soil ready. It has two parts, and both are built from your BIOBLUEPRINT results. At the end we re-check key markers so you can see how your body has responded. It is for anyone preparing for CELLUTION, and anyone who wants structured help with food, lifestyle and recovery, alongside their usual medical care.
+        Think of your stem cells as seeds. Seeds grow best in healthy soil. DOX gets that soil ready. It has two parts, and both are built from your BIOBLUEPRINT results.
       </p>
-      <div className="dox-grid">
-        <div className="dox-card">
-          <SectionHead>PART 1 · NUTRITION DETOX</SectionHead>
-          <h3>A food plan made for you.</h3>
+      <div className={redesigned ? "dox-showcase-grid" : "dox-grid"}>
+        <div className={redesigned ? "dox-glass-card" : "dox-card"}>
+          {redesigned && <span className="dox-icon"><Leaf aria-hidden="true" strokeWidth={1.55} /></span>}
+          <CardCopy>
+            <SectionHead>PART 1 · NUTRITION DETOX</SectionHead>
+            <p className="body">A food plan made for you. It takes out what works against your body. It adds what your body needs. Our team checks in and adjusts it as you go.</p>
+          </CardCopy>
         </div>
-        <div className="dox-card">
-          <SectionHead>PART 2 · ANF LIVER CLEANSE</SectionHead>
-          <h3>ANF sessions at the Centre.</h3>
+        <div className={redesigned ? "dox-glass-card" : "dox-card"}>
+          {redesigned && <span className="dox-icon"><LiverGlyph /></span>}
+          <CardCopy>
+            <SectionHead>PART 2 · ANF LIVER CLEANSE</SectionHead>
+            <p className="body">A course of ANF sessions at the Centre, given by our clinical team. They run alongside your food plan to support your liver and your recovery.</p>
+          </CardCopy>
         </div>
       </div>
+      <Detail {...(redesigned ? { className: "dox-detail" } : {})}>
+        {redesigned && <span className="dox-icon"><ChartNoAxesColumnIncreasing aria-hidden="true" /></span>}
+        <SectionHead>AT THE END</SectionHead>
+        <p className="body">We re-check key markers. You see how your body has responded. And you’re ready for the next step.</p>
+      </Detail>
+      <Detail {...(redesigned ? { className: "dox-detail" } : {})}>
+        {redesigned && <span className="dox-icon"><Users aria-hidden="true" /></span>}
+        <SectionHead>WHO IT’S FOR</SectionHead>
+        <p className="body">Anyone preparing for CELLUTION. And anyone who wants structured help with food, lifestyle and recovery, alongside their usual medical care.</p>
+      </Detail>
       <p className="fine-print">DOX is not a replacement for medical detox, treatment of poisoning, or treatment for a medical condition.</p>
-      <EnquireButton interest="DOX">
+      <EnquireButton interest="DOX" className={redesigned ? "discover-consultation dox-consultation" : undefined}>
         ENQUIRE ABOUT DOX <ArrowIcon />
       </EnquireButton>
     </section>
@@ -488,12 +528,25 @@ export function Dox() {
 export function Cellution({ canvasRef }: { canvasRef: CanvasRef }) {
   return (
     <section className="section dark section-pad cellution" id="science">
+      <span className="content-anchor" id="cellution" />
       <div className="reveal">
         <SectionHead>STEP 04 · CELLUTION · REGENERATIVE MEDICINE</SectionHead>
         <Display lines={["Your own cells,", "working for you."]} />
         <p className="body">
-          CELLUTION uses only your own body, in two parts, in one visit. Growth factors come from a small blood sample, separated with the SW PRP system. BMAC concentrates stem cells from a small amount of your bone marrow. Nothing is added, grown or altered, and your cells never leave the Centre. It is considered for joint wear such as knee osteoarthritis, diabetes, or fertility concerns, once a specialist confirms it is suitable.
+          CELLUTION is our regenerative medicine programme. It uses only your own body, in two parts, in one visit.
         </p>
+        <SectionHead>PART 1 · GROWTH FACTORS</SectionHead>
+        <p className="body">We take a small blood sample and separate your platelets using the SW PRP system. Platelets carry growth factors: your body’s natural repair signals.</p>
+        <SectionHead>PART 2 · BMAC</SectionHead>
+        <p className="body">We collect a small amount of your bone marrow and concentrate your stem cells, your body’s repair cells. BMAC stands for Bone Marrow Aspirate Concentrate.</p>
+        <SectionHead>NOTHING ADDED</SectionHead>
+        <p className="body">Only your own blood and your own cells. No donor cells.</p>
+        <SectionHead>NOTHING GROWN</SectionHead>
+        <p className="body">Everything is concentrated in a centrifuge. Nothing is grown or multiplied in a lab.</p>
+        <SectionHead>NOTHING ALTERED</SectionHead>
+        <p className="body">Your cells are not changed in any way. And they never leave the Centre.</p>
+        <SectionHead>Who it’s for</SectionHead>
+        <p className="body">People with joint wear (such as knee osteoarthritis), diabetes, or fertility concerns, once a specialist confirms it’s suitable.</p>
         <p className="fine-print">We never promise a cure. CELLUTION isn’t right for everyone. Diabetes and fertility care sit alongside your usual specialist care, never instead of it.</p>
       </div>
       <div className="lab-scene reveal">
@@ -504,57 +557,112 @@ export function Cellution({ canvasRef }: { canvasRef: CanvasRef }) {
   );
 }
 
-export function HowCellution() {
+export function HowCellution({ redesigned = false }: { redesigned?: boolean }) {
   const steps = [
     ["01 ASSESSMENT", "A specialist reviews your results and decides with you if CELLUTION is right for you."],
     ["02 COLLECTION", "A small blood sample and a small amount of bone marrow are collected, under local anaesthetic."],
-    ["03 PREPARATION", "Our in-house lab separates your platelets and concentrates your bone marrow cells in a centrifuge. Every sample is labelled at your bedside."],
+    ["03 PREPARATION", "Our in-house lab separates your platelets and concentrates your bone marrow cells in a centrifuge. That’s all. Every sample is labelled at your bedside."],
     ["04 RETURN", "Your growth factors and cells are given back to you in the same visit, usually within an hour. We record exactly how much was collected and how much was returned."],
     ["05 FOLLOW-UP", "We track how you’re doing through CONTINUUM."],
   ] as const;
+  const areas = [
+    "Joints: for wear and tear, such as knee osteoarthritis, after an orthopaedic assessment",
+    "Diabetes: alongside your usual diabetes care, never instead of it",
+    "Fertility: for women and men, alongside specialist fertility care",
+  ];
+  const stepIcons = [ClipboardList, Droplet, TestTube, Layers, TrendingUp];
+  const areaIcons = [Bone, Droplet, Users];
+  const Columns = redesigned ? "div" : Fragment;
+  const Areas = redesigned ? "aside" : Fragment;
+
   return (
-    <section className="section section-pad cellution-steps" id="how-cellution">
+    <section className={`section section-pad cellution-steps${redesigned ? " cellution-showcase" : ""}`} id="how-cellution">
       <SectionHead>HOW CELLUTION WORKS</SectionHead>
       <Display lines={["One visit.", "Five clear steps."]} />
-      <ol className="step-list">
-        {steps.map(([title, text]) => (
-          <li key={title}>
-            <strong>{title}</strong>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ol>
-      <p className="body">
-        Joints, for wear and tear such as knee osteoarthritis, after an orthopaedic assessment. Diabetes, alongside your usual diabetes care. Fertility, for women and men, alongside specialist fertility care.
-      </p>
-      <p className="fine-print">Every patient is assessed, gives informed consent and is followed up. We never promise a cure.</p>
-      <EnquireButton interest="CELLUTION">
+      <Columns {...(redesigned ? { className: "cellution-showcase-columns" } : {})}>
+        <ol className="step-list">
+          {steps.map(([title, text], index) => {
+            const Icon = stepIcons[index];
+            return (
+              <li key={title}>
+                {redesigned && <span className="dox-icon"><Icon aria-hidden="true" strokeWidth={1.5} /></span>}
+                <strong>{redesigned ? <><span>{title.slice(0, 2)}</span>{" "}{title.slice(3)}</> : title}</strong>
+                <p>{text}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <Areas {...(redesigned ? { className: "cellution-showcase-areas" } : {})}>
+          <SectionHead>THREE AREAS</SectionHead>
+          <ul className="check-list">
+            {areas.map((area, index) => {
+              const Icon = areaIcons[index];
+              return (
+                <li key={area}>
+                  {redesigned && <span className="dox-icon"><Icon aria-hidden="true" strokeWidth={1.5} /></span>}
+                  <span>{area}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="fine-print">Every patient is assessed, gives informed consent and is followed up. We never promise a cure. And CELLUTION isn’t right for everyone.</p>
+        </Areas>
+      </Columns>
+      <EnquireButton interest="CELLUTION" className={redesigned ? "discover-consultation cellution-consultation" : undefined}>
         REQUEST A CELLUTION ASSESSMENT <ArrowIcon />
       </EnquireButton>
     </section>
   );
 }
 
-export function Continuum({ canvasRef }: { canvasRef: CanvasRef }) {
-  return (
-    <section className="section dark section-pad" id="continuum">
+export function Continuum({ canvasRef, redesigned = false }: { canvasRef: CanvasRef; redesigned?: boolean }) {
+  const introduction = (
+    <>
       <SectionHead>STEP 05 · THOP CONTINUUM</SectionHead>
-      <Display lines={["We stay", "with you."]} />
+      <Display lines={["We stay with you."]} />
       <p className="body">
-        Your body keeps changing. So your care shouldn’t stop after one visit. CONTINUUM is a year of follow-up, as a private membership. It can include regular re-tests, updates to your Biological Twin, food and lifestyle check-ins, performance and recovery reviews, specialist visits when needed, and a direct line to your coordinator. Every member receives the THOP box.
+        Your body keeps changing. So your care shouldn’t stop after one visit. CONTINUUM is a year of follow-up, as a private membership.
       </p>
-      <div className="continuum-stage reveal">
-        <canvas ref={canvasRef} className="section3d" id="continuumCanvas" aria-label="Five interconnected chrome rings" />
-        <div className="continuum-tags">
-          <span>01 / RE-TESTS</span>
-          <span>02 / TWIN UPDATES</span>
-          <span>03 / FOOD & LIFESTYLE</span>
-          <span>04 / RECOVERY REVIEWS</span>
-          <span>05 / YOUR COORDINATOR</span>
-        </div>
+    </>
+  );
+  const sculpture = (
+    <div className="continuum-stage reveal">
+      <canvas ref={canvasRef} className="section3d" id="continuumCanvas" aria-label="Five interconnected chrome rings" />
+      <div className="continuum-tags">
+        <span>01 / RE-TESTS</span>
+        <span>02 / TWIN UPDATES</span>
+        <span>03 / FOOD & LIFESTYLE</span>
+        <span>04 / RECOVERY REVIEWS</span>
+        <span>05 / YOUR COORDINATOR</span>
       </div>
+    </div>
+  );
+  const membership = (
+    <>
+      <SectionHead>IT CAN INCLUDE</SectionHead>
+      <ul className="check-list">
+        <li>Regular re-tests</li>
+        <li>Updates to your Biological Twin</li>
+        <li>Food and lifestyle check-ins</li>
+        <li>Performance and recovery reviews</li>
+        <li>Specialist visits when needed</li>
+        <li>A direct line to your coordinator</li>
+      </ul>
+      <p className="body">Every member receives the THOP box.</p>
       <p className="fine-print">What’s included depends on your membership level.</p>
-      <EnquireButton interest="CONTINUUM">
+    </>
+  );
+
+  return (
+    <section className={`section dark section-pad${redesigned ? " continuum-showcase" : ""}`} id="continuum">
+      {redesigned ? (
+        <div className="continuum-layout">
+          <div className="continuum-intro">{introduction}</div>
+          {sculpture}
+          <div className="continuum-membership">{membership}</div>
+        </div>
+      ) : <>{introduction}{sculpture}{membership}</>}
+      <EnquireButton interest="CONTINUUM" className={redesigned ? "discover-consultation continuum-consultation" : undefined}>
         ENQUIRE ABOUT CONTINUUM <ArrowIcon />
       </EnquireButton>
     </section>
@@ -577,6 +685,169 @@ export function Centre({ canvasRef }: { canvasRef: CanvasRef }) {
         <a className="pill" href={centreHref} style={{ alignSelf: "flex-start" }}>
           VISIT THE CENTRE <ArrowIcon />
         </a>
+      </div>
+    </section>
+  );
+}
+
+const discoverDescription = "Your journey starts with a conversation. You meet our clinical team in a private room. We listen to your story, your health history and your goals. We look at any reports you already have. Then, together, we agree your next step.";
+const discoverBenefits = [
+  { icon: ClipboardList, text: "A clear picture of where you are today" },
+  { icon: Dna, text: "A recommendation for your BIOBLUEPRINT tests" },
+  { icon: MessageCircle, text: "Answers to your questions" },
+];
+
+export function Discover({ redesigned = false }: { redesigned?: boolean }) {
+  if (redesigned) {
+    return (
+      <section className="section discover-showcase" id="discover" aria-labelledby="discover-heading">
+        <div className="discover-showcase-inner reveal">
+          <p className="discover-step-label">STEP 01 · DISCOVER</p>
+          <h2 id="discover-heading" className="discover-heading">We get to know you.</h2>
+          <p className="discover-description">{discoverDescription}</p>
+          <h3 className="discover-benefits-heading">You leave with</h3>
+          <ul className="discover-benefits">
+            {discoverBenefits.map(({ icon: Icon, text }) => (
+              <li className="discover-benefit" key={text}>
+                <span className="discover-benefit-icon"><Icon aria-hidden="true" strokeWidth={1.55} /></span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+          <EnquireButton className="discover-consultation">
+            BOOK YOUR DISCOVER CONSULTATION <ArrowIcon size={19} />
+          </EnquireButton>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="section section-pad" id="discover">
+      <SectionHead>STEP 01 · DISCOVER</SectionHead>
+      <Display lines={["We get to know you."]} />
+      <p className="body">{discoverDescription}</p>
+      <SectionHead>You leave with</SectionHead>
+      <ul className="check-list">
+        {discoverBenefits.map(({ text }) => <li key={text}>{text}</li>)}
+      </ul>
+      <EnquireButton>BOOK YOUR DISCOVER CONSULTATION <ArrowIcon /></EnquireButton>
+    </section>
+  );
+}
+
+const twinAreas = [
+  { label: "brain and sleep", icon: Brain },
+  { label: "heart", icon: HeartPulse },
+  { label: "metabolism and liver", icon: LiverGlyph },
+  { label: "gut", icon: Waves },
+  { label: "muscles and joints", icon: Bone },
+  { label: "hormones", icon: Network },
+  { label: "immunity", icon: ShieldPlus },
+  { label: "cells and ageing", icon: Hourglass },
+];
+
+const twinSnapshots = [
+  { label: "At the start", icon: Layers },
+  { label: "At a later check-up", icon: CalendarDays },
+];
+
+export function TwinFollowUp({ redesigned = false }: { redesigned?: boolean }) {
+  return (
+    <section className={`section section-pad${redesigned ? " biology-showcase" : ""}`} id="biology">
+      <SectionHead>SAMPLE DATA</SectionHead>
+      <Display lines={["Watch your biology change."]} />
+      <p className="body">One test is a snapshot. Repeat tests tell the story. Your dashboard shows your Twin at the start, and at every check-up after. We report what we measure. We never promise outcomes.</p>
+      <div className={redesigned ? "biology-snapshots" : "dox-grid"}>
+        {twinSnapshots.map(({ label, icon: SnapshotIcon }) => (
+          <article className={redesigned ? "biology-snapshot" : "plain-card"} key={label}>
+            <h3>
+              {redesigned && <span className="dox-icon"><SnapshotIcon aria-hidden="true" /></span>}
+              {label}
+            </h3>
+            <ul className={redesigned ? "biology-areas" : "check-list"}>
+              {twinAreas.map(({ label: area, icon: AreaIcon }) => (
+                <li key={area}>
+                  {redesigned && <span className="dox-icon"><AreaIcon aria-hidden="true" strokeWidth={1.55} /></span>}
+                  {area} <small>· Sample</small>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function FounderIntro() {
+  const variant = usePathname().startsWith("/light") ? "light" : "dark";
+  return (
+    <section className="section section-pad" id="founder">
+      <div className="home-founder-layout">
+        <div>
+          <SectionHead>THE FOUNDER</SectionHead>
+          <Display lines={["A scientist’s view.", "A human purpose."]} />
+          <h3>Dr Praj Shendge</h3>
+          <p className="body">Founder &amp; Scientific Director, BIOVITY · Founder, THOP</p>
+          <p className="body">Dr Praj Shendge has spent more than ten years in biotechnology, embryology, stem cells and regenerative medicine in the United Kingdom. Along the way, she saw how split up and confusing healthcare can feel. BIOVITY is her answer. One place where the science of your body is brought together, and explained.</p>
+          <a className="pill" href={hrefFor("/founder", variant)}>MEET THE FOUNDER <ArrowIcon /></a>
+        </div>
+        <Image className="content-photo" src="/images/founder-microscope.webp" alt="Microscope lens above a liquid sample" width={1448} height={1086} sizes="(max-width: 850px) 88vw, 50vw" />
+      </div>
+    </section>
+  );
+}
+
+export function TeamIntro() {
+  return (
+    <section className="section section-pad" id="team">
+      <SectionHead>OUR TEAM</SectionHead>
+      <Display lines={["The right experts.", "The right setting."]} />
+      <p className="body">Our team includes qualified doctors, specialists, labs and technology partners. Every medical decision is made by a registered doctor. We show you their qualifications, because trust should be earned.</p>
+      <div className="card-grid">
+        {[
+          ["Dr. Aisha Mehta", "Clinical Lead · MBBS, MD", "DEMO-001", "team-clinical"],
+          ["Rohan Shah", "Laboratory Scientist · MSc, Biochemistry", "DEMO-002", "team-lab"],
+          ["Neha Rao", "Patient Care Coordinator · BSc, Nursing", "DEMO-003", "team-care"],
+        ].map(([name, role, registration, photo]) => (
+          <article className="plain-card" key={registration}>
+            <Image className="content-photo team-photo" src={`/images/${photo}.webp`} alt="" width={720} height={960} />
+            <h3>{name}</h3>
+            <p>{role}</p>
+            <small>Demo reg. no. {registration}</small>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const homeQuestions = [
+  { question: "Do I have to do all five steps?", answer: "Everyone starts with DISCOVER and BIOBLUEPRINT. What comes next depends on your results and your goals.", icon: Layers },
+  { question: "Does any of it hurt?", answer: "The fingertip scan and cheek swab are painless. The blood test is a normal blood draw. CELLUTION uses a local anaesthetic.", icon: HeartPulse },
+  { question: "How long until I see my results?", answer: "[To be confirmed by BIOVITY]. You’ll get a message the moment they’re all ready.", icon: Clock },
+  { question: "Is CELLUTION right for me?", answer: "Only a specialist can say, after your assessment. It’s for joint wear, diabetes and fertility concerns.", icon: UserRound },
+  { question: "Where are you?", answer: "The BIOVITY Centre, Mumbai.", icon: MapPin },
+];
+
+export function HomeFaq({ redesigned = false }: { redesigned?: boolean }) {
+  return (
+    <section className={`section section-pad${redesigned ? " faq-showcase" : ""}`} id="faq">
+      <span className="content-anchor" id="questions" />
+      <SectionHead>THE BIOVITY CENTRE · MUMBAI</SectionHead>
+      <Display lines={["Questions people ask."]} />
+      <div className={redesigned ? "faq-accordion" : "step-list"}>
+        {homeQuestions.map(({ question, answer, icon: Icon }, index) => (
+          <details key={question} name={redesigned ? "home-v2-faq" : undefined} open={redesigned && index === 0}>
+            <summary>
+              {redesigned && <span className="dox-icon"><Icon aria-hidden="true" strokeWidth={1.6} /></span>}
+              {redesigned ? <span className="faq-question">{question}</span> : question}
+              {redesigned && <span className="faq-chevron"><ChevronDown aria-hidden="true" size={20} /></span>}
+            </summary>
+            <p className="body">{answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

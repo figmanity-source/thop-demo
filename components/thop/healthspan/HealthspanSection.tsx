@@ -114,7 +114,7 @@ export function HealthspanSection() {
       <HealthspanFigure />
       <div className="healthspan-layout">
         <div className="healthspan-copy">
-          <p className="healthspan-eyebrow">THE HEALTHSPAN GAP</p>
+          <p className="healthspan-eyebrow">HEALTHSPAN</p>
           <h2 className="healthspan-title">
             <span className="healthspan-line">
               <span>Lifespan is how long you live.</span>

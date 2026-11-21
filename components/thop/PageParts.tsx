@@ -44,7 +44,7 @@ export function PageHero({
         <h1 className="display motion-heading">
           <Lines lines={title} />
         </h1>
-        <p className="body">{lede}</p>
+        {lede ? <p className="body">{lede}</p> : null}
       </div>
     </section>
   );
@@ -55,23 +55,34 @@ export function PageSection({
   tone = "dark",
   eyebrow,
   title,
+  heading,
   children,
 }: {
   id?: string;
   tone?: "dark" | "light";
   eyebrow?: string;
   title?: string[];
+  heading?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section id={id} className={`page-section page-block ${tone === "light" ? "sheet-light" : "sheet-dark"}`}>
-      {eyebrow ? <div className="section-head motion-eyebrow">{eyebrow}</div> : null}
-      {title ? (
-        <h2 className="display motion-heading">
-          <Lines lines={title} />
-        </h2>
-      ) : null}
-      {children}
+      {heading ? (
+        <div className="page-section-split">
+          <div className="page-section-heading">{heading}</div>
+          <div className="page-section-content">{children}</div>
+        </div>
+      ) : (
+        <>
+          {eyebrow ? <div className="section-head motion-eyebrow">{eyebrow}</div> : null}
+          {title ? (
+            <h2 className="display motion-heading">
+              <Lines lines={title} />
+            </h2>
+          ) : null}
+          {children}
+        </>
+      )}
     </section>
   );
 }

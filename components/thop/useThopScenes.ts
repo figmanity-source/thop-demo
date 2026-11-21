@@ -469,16 +469,16 @@ export function useThopScenes(
       item.env.dispose();
       mounted.delete(canvas);
     };
-    const ensureExtra = (canvas: HTMLCanvasElement) => {
+    const ensureExtra = (canvas: HTMLCanvasElement, capacity: number) => {
       if (mounted.has(canvas)) return;
       const kind = queued.get(canvas);
       if (!kind) return;
-      while (mounted.size >= 2) {
+      while (mounted.size >= capacity) {
         const victim = extras.find((item) => item.canvas !== canvas && !visible.has(item.canvas));
         if (!victim) break;
         releaseExtra(victim.canvas);
       }
-      if (mounted.size >= 2) return;
+      if (mounted.size >= capacity) return;
       const before = extras.length;
       addExtra(canvas, kind);
       if (extras.length > before) mounted.add(canvas);
@@ -488,11 +488,13 @@ export function useThopScenes(
       (entries) => {
         entries.forEach((entry) => {
           const canvas = entry.target as HTMLCanvasElement;
-          if (entry.isIntersecting) {
-            visible.add(canvas);
-            ensureExtra(canvas);
-          } else visible.delete(canvas);
+          if (entry.isIntersecting) visible.add(canvas);
+          else visible.delete(canvas);
         });
+        // The three BIOBLUEPRINT canvases can enter the viewport together.
+        const visibleTests = [...visible].filter((canvas) => queued.get(canvas)?.startsWith("test")).length;
+        const capacity = Math.max(2, visibleTests);
+        visible.forEach((canvas) => ensureExtra(canvas, capacity));
       },
       { rootMargin: "240px" },
     );

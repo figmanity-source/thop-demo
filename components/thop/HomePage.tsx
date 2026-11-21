@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { SiteFrame } from "./SiteFrame";
-import { Blueprint, Cellution, Centre, Contact, Continuum, Dox, Healthspan, Hero, HeroV2, HERO_STAGE_COUNT, HowCellution, JourneyIntro, ScrollJourney, Twin, WhyBiovity } from "./sections";
+import { Blueprint, Cellution, Centre, Contact, Continuum, Discover, Dox, FounderIntro, Healthspan, Hero, HeroV2, HERO_STAGE_COUNT, HomeFaq, HowCellution, JourneyIntro, ScrollJourney, TeamIntro, Twin, TwinFollowUp, WhyBiovity } from "./sections";
 import { HERO_COPY_SWAP, type Variant } from "./types";
 import { useThopScenes, type HeroSceneControl } from "./useThopScenes";
 
@@ -163,6 +163,7 @@ function HomeContent({ variant, interactiveHero }: {
   variant: Variant;
   interactiveHero?: ReturnType<typeof useHeroSelection>;
 }) {
+  const redesignedSections = Boolean(interactiveHero) && variant === "dark";
   const scene = useRef<HTMLCanvasElement>(null);
   const journey = useRef<HTMLCanvasElement>(null);
   const testOne = useRef<HTMLCanvasElement>(null);
@@ -180,19 +181,24 @@ function HomeContent({ variant, interactiveHero }: {
 
   return (
     <>
-      <main>
+      <main id="home-content">
         {interactiveHero ? <HeroV2 canvasRef={scene} premiumCards={variant === "dark"} {...interactiveHero} /> : <Hero canvasRef={scene} />}
         <Healthspan />
         <WhyBiovity />
-        <JourneyIntro />
+        <JourneyIntro redesigned={redesignedSections} />
         <ScrollJourney canvasRef={journey} step={step} phase={phase} />
+        <Discover redesigned={redesignedSections} />
         <Blueprint testOne={testOne} testTwo={testTwo} testThree={testThree} />
         <Twin canvasRef={twin} />
-        <Dox />
+        <Dox redesigned={redesignedSections} />
         <Cellution canvasRef={cell} />
-        <HowCellution />
-        <Continuum canvasRef={continuum} />
+        <HowCellution redesigned={redesignedSections} />
+        <Continuum canvasRef={continuum} redesigned={redesignedSections} />
+        <TwinFollowUp redesigned={redesignedSections} />
+        <FounderIntro />
+        <TeamIntro />
         <Centre canvasRef={centre} />
+        <HomeFaq redesigned={redesignedSections} />
         <Contact />
       </main>
       {status ? <p className="scene-status">{status}</p> : null}

@@ -12,7 +12,8 @@ import type { Variant } from "./types";
 export function Header({ variant }: { variant: Variant }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const current = canonicalPath(pathname);
+  const canonical = canonicalPath(pathname);
+  const current = canonical === "/members" ? "/member-login" : canonical === "/bioblueprint" ? "/pathways" : canonical;
   const home = hrefFor("/", variant);
   const onHome = current === "/" || current === "/home-v2";
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -82,11 +83,12 @@ export function Header({ variant }: { variant: Variant }) {
         {MENU.map((item) => {
           const href = hrefFor(item.path, variant);
           const active = current === item.path;
+          const withinPathways = item.path === "/pathways" && current.startsWith("/pathways/");
           return (
             <Link
               key={item.path}
               href={href}
-              aria-current={active ? "page" : undefined}
+              aria-current={active ? "page" : withinPathways ? "location" : undefined}
               onClick={() => setOpen(false)}
             >
               {item.label}
@@ -96,7 +98,7 @@ export function Header({ variant }: { variant: Variant }) {
       </nav>
       <div className="header-actions">
         <EnquireButton className="pill header-enquire" onOpen={() => setOpen(false)}>
-          Enquire Now <ArrowIcon />
+          Begin Your Journey <ArrowIcon />
         </EnquireButton>
         <button
           ref={toggleRef}

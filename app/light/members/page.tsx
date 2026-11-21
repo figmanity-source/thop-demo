@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import { MembersPage } from "@/components/thop/pages/MenuPages";
+import { ApprovedPage, approvedMetadata } from "@/components/thop/pages/ApprovedPage";
 
-export const metadata: Metadata = {
-  title: "BIOVITY — Member sign-in",
-  description: "Patient, team and admin sign-in is not open in this preview.",
-};
+export const metadata = approvedMetadata("member-login");
 
 export default function Page() {
-  return <MembersPage variant="light" />;
+  return <ApprovedPage path="member-login" variant="light" />;
 }

@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import { SciencePage } from "@/components/thop/pages/MenuPages";
+import { ApprovedPage, approvedMetadata } from "@/components/thop/pages/ApprovedPage";
 
-export const metadata: Metadata = {
-  title: "BIOVITY — Science",
-  description: "Plain-language science behind biological age, the twelve hallmarks of ageing, and how BIOVITY measures them.",
-};
+export const metadata = approvedMetadata("science");
 
 export default function Page() {
-  return <SciencePage variant="light" />;
+  return <ApprovedPage path="science" variant="light" />;
 }

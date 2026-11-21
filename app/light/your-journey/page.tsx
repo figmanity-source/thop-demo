@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import { YourJourneyPage } from "@/components/thop/pages/MenuPages";
+import { ApprovedPage, approvedMetadata } from "@/components/thop/pages/ApprovedPage";
 
-export const metadata: Metadata = {
-  title: "BIOVITY — Your Journey",
-  description: "What happens from the first conversation to follow-up at the BIOVITY Centre, Mumbai.",
-};
+export const metadata = approvedMetadata("your-journey");
 
 export default function Page() {
-  return <YourJourneyPage variant="light" />;
+  return <ApprovedPage path="your-journey" variant="light" />;
 }

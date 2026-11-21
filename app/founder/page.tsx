@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import { FounderPage } from "@/components/thop/pages/MenuPages";
+import { ApprovedPage, approvedMetadata } from "@/components/thop/pages/ApprovedPage";
 
-export const metadata: Metadata = {
-  title: "BIOVITY — Founder",
-  description: "Dr Praj Shendge, founder of BIOVITY and THOP.",
-};
+export const metadata = approvedMetadata("founder");
 
 export default function Page() {
-  return <FounderPage variant="dark" />;
+  return <ApprovedPage path="founder" variant="dark" />;
 }

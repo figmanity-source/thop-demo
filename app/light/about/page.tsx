@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import { AboutPage } from "@/components/thop/pages/MenuPages";
+import { ApprovedPage, approvedMetadata } from "@/components/thop/pages/ApprovedPage";
 
-export const metadata: Metadata = {
-  title: "BIOVITY — About",
-  description: "BIOVITY is a biological longevity centre in Mumbai. We measure what is happening, explain it in plain words, and stay with you.",
-};
+export const metadata = approvedMetadata("about");
 
 export default function Page() {
-  return <AboutPage variant="light" />;
+  return <ApprovedPage path="about" variant="light" />;
 }
