@@ -3,7 +3,7 @@
 import { useLenis } from "lenis/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { EnquireButton } from "./EnquireButton";
 import { ArrowIcon, CloseIcon, MenuIcon } from "./icons";
 import { canonicalPath, hrefFor, MENU } from "./paths";
@@ -17,9 +17,50 @@ export function Header({ variant }: { variant: Variant }) {
   const home = hrefFor("/", variant);
   const onHome = current === "/" || current === "/home-v2";
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const highlightRef = useRef<HTMLSpanElement>(null);
+  const hoveredLink = useRef<HTMLAnchorElement | null>(null);
+  const focusedLink = useRef<HTMLAnchorElement | null>(null);
   const lenis = useLenis();
   const lenisRef = useRef(lenis);
   lenisRef.current = lenis;
+
+  const positionHighlight = useCallback(() => {
+    const nav = navRef.current;
+    const highlight = highlightRef.current;
+    if (!nav || !highlight) return;
+    const link = hoveredLink.current ?? focusedLink.current ?? nav.querySelector<HTMLAnchorElement>("a[aria-current]");
+    const bounds = link?.getBoundingClientRect();
+    if (!bounds?.width) {
+      highlight.removeAttribute("data-visible");
+      return;
+    }
+    highlight.style.setProperty("--nav-highlight-x", `${bounds.left - nav.getBoundingClientRect().left}px`);
+    highlight.style.setProperty("--nav-highlight-width", `${bounds.width}px`);
+    highlight.setAttribute("data-visible", "");
+    highlight.toggleAttribute("data-preview", Boolean(hoveredLink.current || focusedLink.current));
+  }, []);
+
+  useLayoutEffect(() => {
+    hoveredLink.current = null;
+    focusedLink.current = null;
+    positionHighlight();
+  }, [pathname, positionHighlight]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const observer = new ResizeObserver(positionHighlight);
+    observer.observe(nav);
+    nav.querySelectorAll("a").forEach((link) => observer.observe(link));
+    window.addEventListener("resize", positionHighlight, { passive: true });
+    document.fonts?.addEventListener("loadingdone", positionHighlight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", positionHighlight);
+      document.fonts?.removeEventListener("loadingdone", positionHighlight);
+    };
+  }, [positionHighlight]);
 
   useEffect(() => {
     setOpen(false);
@@ -79,7 +120,12 @@ export function Header({ variant }: { variant: Variant }) {
         aria-label="Close menu"
         onClick={() => setOpen(false)}
       />
-      <nav id="primaryNav" className={open ? "is-open" : undefined} aria-label="Main navigation" data-lenis-prevent="">
+      <nav id="primaryNav" ref={navRef} className={open ? "is-open" : undefined} aria-label="Main navigation" data-lenis-prevent=""
+        onPointerLeave={() => {
+          hoveredLink.current = null;
+          positionHighlight();
+        }}
+      >
         {MENU.map((item) => {
           const href = hrefFor(item.path, variant);
           const active = current === item.path;
@@ -89,12 +135,27 @@ export function Header({ variant }: { variant: Variant }) {
               key={item.path}
               href={href}
               aria-current={active ? "page" : withinPathways ? "location" : undefined}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "touch") return;
+                hoveredLink.current = event.currentTarget;
+                positionHighlight();
+              }}
+              onFocus={(event) => {
+                if (!event.currentTarget.matches(":focus-visible")) return;
+                focusedLink.current = event.currentTarget;
+                positionHighlight();
+              }}
+              onBlur={() => {
+                focusedLink.current = null;
+                positionHighlight();
+              }}
               onClick={() => setOpen(false)}
             >
               {item.label}
             </Link>
           );
         })}
+        <span className="nav-highlight" ref={highlightRef} aria-hidden="true" />
       </nav>
       <div className="header-actions">
         <EnquireButton className="pill header-enquire" onOpen={() => setOpen(false)}>

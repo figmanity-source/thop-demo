@@ -2768,3 +2768,46 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   .loader-curve-bloom, .loader-ring-tip { display: none; }
   .is-complete .loader-check > * { stroke-dashoffset: 0; }
 }
+
+/* Shared desktop navigation light */
+#primaryNav .nav-highlight { display: none; }
+@media (min-width: 901px) {
+  header #primaryNav { position: relative; }
+  header #primaryNav a[aria-current] { text-decoration: none; }
+  header #primaryNav a:focus-visible { opacity: 1; }
+  #primaryNav .nav-highlight {
+    position: absolute;
+    display: block;
+    left: 0;
+    bottom: -10px;
+    width: var(--nav-highlight-width, 0px);
+    height: 1px;
+    transform: translateX(var(--nav-highlight-x, 0px));
+    background: linear-gradient(90deg, transparent, #ffffff65 22%, #fff 50%, #ffffff65 78%, transparent);
+    box-shadow: 0 0 5px #ffffff56;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .38s cubic-bezier(.22,.8,.22,1), width .38s cubic-bezier(.22,.8,.22,1), opacity .24s ease;
+  }
+  #primaryNav .nav-highlight[data-visible] { opacity: 1; }
+  #primaryNav .nav-highlight::before,
+  #primaryNav .nav-highlight::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  #primaryNav .nav-highlight::before {
+    inset: -6px -35%;
+    background: radial-gradient(ellipse at center, #ffffff35, #ffffff0d 45%, transparent 72%);
+  }
+  #primaryNav .nav-highlight::after {
+    inset: -1px 31%;
+    background: radial-gradient(ellipse at center, #fff 0%, #fffffff0 25%, transparent 75%);
+    filter: drop-shadow(0 0 4px #fff7);
+    transition: filter .3s ease;
+  }
+  #primaryNav .nav-highlight[data-preview]::after { filter: drop-shadow(0 0 5px #fffc); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #primaryNav .nav-highlight, #primaryNav .nav-highlight::after { transition: none; }
+}
