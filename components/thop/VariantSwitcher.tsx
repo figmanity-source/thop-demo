@@ -8,7 +8,7 @@ export function VariantSwitcher() {
   const pathname = usePathname();
   const path = canonicalPath(pathname);
   const dark = hrefFor(path, "dark");
-  const light = hrefFor(path, "light");
+  const light = hrefFor(path === "/home-v2" ? "/" : path, "light");
   const onLight = pathname === "/light" || pathname.startsWith("/light/");
 
   return (

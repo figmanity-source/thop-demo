@@ -12,7 +12,7 @@ import type { Variant } from "./types";
 export function Header({ variant }: { variant: Variant }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const current = canonicalPath(pathname);
+  const current = pathname === "/home-v2" ? "/" : canonicalPath(pathname);
   const home = hrefFor("/", variant);
   const onHome = current === "/";
   const toggleRef = useRef<HTMLButtonElement>(null);

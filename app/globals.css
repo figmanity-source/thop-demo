@@ -1489,3 +1489,73 @@ footer strong,.footer-links a{color:var(--text-primary)!important}
   }
 }
 
+/* Interactive THOP controls sit above the existing hero progress line. */
+#top.hero-stage-v2 {
+  --hero-card-height: 42px;
+  --hero-card-bottom: 10px;
+  --hero-bottom-inset: max(0px, calc(650px - 100svh));
+  --hero-card-clearance: calc(var(--hero-bottom-inset) + var(--hero-card-height) + var(--hero-card-bottom) + 7px);
+}
+#top.hero-stage-v2 .stage-center {
+  bottom: max(6%, var(--hero-card-clearance));
+  transition: opacity .45s ease;
+}
+#top.hero-stage-v2 .stage-center.is-out { opacity: 0; }
+#top.hero-stage-v2 .stage-hint {
+  bottom: var(--hero-card-clearance);
+  left: max(3%, 76px);
+}
+.hero-stage-v2 .hero-step-cards {
+  position: absolute;
+  z-index: 8;
+  inset-inline: 4% max(4%, 150px);
+  bottom: calc(var(--hero-card-bottom) + var(--hero-bottom-inset));
+  display: grid;
+  grid-template-columns: repeat(5, minmax(132px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hero-stage-v2 .hero-step-cards button {
+  min-height: var(--hero-card-height);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg-primary) 45%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--text-secondary);
+  font-size: 12px;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.hero-stage-v2 .hero-step-cards button span { color: var(--text-muted); font-size: 10px; }
+.hero-stage-v2 .hero-step-cards button[aria-current="step"] {
+  border-color: var(--border-secondary);
+  background: color-mix(in srgb, var(--text-primary) 12%, var(--bg-primary) 65%);
+  color: var(--text-primary);
+}
+.hero-stage-v2 .hero-step-cards button[aria-current="step"] span { color: inherit; }
+.hero-stage-v2 .hero-step-cards button:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: -3px;
+}
+@media (max-width: 850px) {
+  #top.hero-stage-v2 { --hero-bottom-inset: max(0px, calc(600px - 100svh)); }
+  #top.hero-stage-v2 .stage-center { bottom: max(8%, var(--hero-card-clearance)); }
+  #top.hero-stage-v2 .stage-right { bottom: max(16%, calc(var(--hero-card-clearance) + 63px)); }
+  .hero-stage-v2 .hero-step-cards { inset-inline-start: 6%; }
+}
+@media (min-width: 601px) and (max-width: 850px) {
+  .hero-stage-v2 .hero-step-cards { grid-template-columns: repeat(5, minmax(102px, 1fr)); }
+  .hero-stage-v2 .hero-step-cards button { padding-inline: 6px; gap: 4px; }
+}
+@media (max-width: 600px) {
+  .hero-stage-v2 .hero-step-cards { inset-inline-end: 146px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #top.hero-stage-v2 .stage-center, .hero-stage-v2 .hero-step-cards button { transition: none; }
+}

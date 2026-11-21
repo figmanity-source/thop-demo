@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function LightPage() {
-  return <HomePage variant="light" />;
+  return <HomePage variant="light" interactive />;
 }

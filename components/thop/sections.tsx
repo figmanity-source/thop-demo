@@ -51,6 +51,7 @@ const HERO_STEPS = [
     right: ["Your journey starts", "with a conversation."],
     body: "You meet our clinical team in a private room. We listen to your story, your health history and your goals. Together, we agree your next step.",
     center: "DISCOVER",
+    cardLabel: "Discover",
     sub: "01 / 05",
   },
   {
@@ -59,6 +60,7 @@ const HERO_STEPS = [
     right: ["Three simple tests.", "One clearer picture."],
     body: "Before we change anything, we measure. A fingertip Cell Score scan, blood tests and a NutriDNA cheek swab help us understand how your body is doing today.",
     center: "BIOBLUEPRINT",
+    cardLabel: "BioBlueprint",
     sub: "02 / 05",
   },
   {
@@ -67,6 +69,7 @@ const HERO_STEPS = [
     right: ["Nutrition and", "liver support."],
     body: "DOX has two parts, built from your BIOBLUEPRINT results: a personalised nutrition plan and ANF sessions at the Centre, provided by the clinical team.",
     center: "DOX",
+    cardLabel: "DOX",
     sub: "03 / 05",
   },
   {
@@ -75,6 +78,7 @@ const HERO_STEPS = [
     right: ["A specialist-led", "clinical pathway."],
     body: "CELLUTION uses your own blood-derived growth factors and bone marrow concentrate, when a specialist confirms that the programme is suitable for you.",
     center: "CELLUTION",
+    cardLabel: "Cellution",
     sub: "04 / 05",
   },
   {
@@ -83,9 +87,13 @@ const HERO_STEPS = [
     right: ["Your biology", "keeps changing."],
     body: "CONTINUUM is a year of follow-up as a private membership, with re-tests, Biological Twin updates, lifestyle check-ins and specialist reviews when needed.",
     center: "CONTINUUM",
+    cardLabel: "Continuum",
     sub: "05 / 05",
   },
 ] as const;
+
+export const HERO_STAGE_COUNT = HERO_STEPS.length;
+const [, ...SELECTABLE_HERO_STEPS] = HERO_STEPS;
 
 export function Hero({ canvasRef }: { canvasRef: CanvasRef }) {
   const spacerRef = useRef<HTMLDivElement>(null);
@@ -183,6 +191,107 @@ export function Hero({ canvasRef }: { canvasRef: CanvasRef }) {
         <p className="stage-hint">SCROLL TO EXPLORE</p>
         <div className="stage-progress" aria-hidden="true">
           <i style={{ width: `${progress * 100}%` }} />
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function HeroV2({
+  canvasRef,
+  spacer,
+  stage,
+  index,
+  visible,
+  previewStep,
+  clearPreview,
+  selectStep,
+}: {
+  canvasRef: CanvasRef;
+  spacer: RefObject<HTMLDivElement | null>;
+  stage: RefObject<HTMLElement | null>;
+  index: number;
+  visible: boolean;
+  previewStep: (index: number) => void;
+  clearPreview: () => void;
+  selectStep: (index: number, jump?: boolean) => void;
+}) {
+  const step = HERO_STEPS[index] ?? HERO_STEPS[0];
+  const fadeClass = visible ? "" : " is-out";
+  const cardsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const row = cardsRef.current;
+    const card = row?.querySelector('[aria-current="step"]');
+    if (!row || !card) return;
+    const viewport = row.getBoundingClientRect();
+    const bounds = card.getBoundingClientRect();
+    if (bounds.right <= viewport.left || bounds.left >= viewport.right) {
+      row.scrollLeft += bounds.left - viewport.left;
+    }
+  }, [index]);
+
+  return (
+    <div className="hero-scroll" ref={spacer}>
+      <section className="hero hero-stage hero-stage-v2" id="top" ref={stage}>
+        <canvas ref={canvasRef} id="scene" aria-label="Metallic biological sculpture" />
+        <div className={`stage-copy stage-left${fadeClass}`}>
+          <div className="stage-eyebrow">{step.tag}</div>
+          <h1>{step.left}</h1>
+          <p>{step.body}</p>
+        </div>
+        <div className={`stage-copy stage-right${fadeClass}`}>
+          <h2>
+            {step.right[0]}
+            <br />
+            {step.right[1]}
+          </h2>
+          <EnquireButton className="pill fill" interest="THOP">
+            Begin Your Journey <ArrowIcon />
+          </EnquireButton>
+        </div>
+        <div className="stage-steps">
+          {SELECTABLE_HERO_STEPS.map((item, itemIndex) => (
+            <button
+              key={item.center}
+              type="button"
+              className={index === itemIndex + 1 ? "active" : undefined}
+              aria-label={item.center}
+              aria-current={index === itemIndex + 1 ? "step" : undefined}
+              onClick={() => selectStep(itemIndex + 1, true)}
+            >
+              {String(itemIndex + 1).padStart(2, "0")}
+            </button>
+          ))}
+        </div>
+        <div className={`stage-center${fadeClass}`}>
+          <strong>{step.center}</strong>
+          <span>{step.sub}</span>
+        </div>
+        <p className="stage-hint">SCROLL TO EXPLORE</p>
+        <div className="hero-step-cards" ref={cardsRef} role="group" aria-label="THOP stages" onPointerLeave={clearPreview}>
+          {SELECTABLE_HERO_STEPS.map((item, itemIndex) => {
+            const stepIndex = itemIndex + 1;
+            return (
+              <button
+                key={item.center}
+                type="button"
+                aria-current={index === stepIndex ? "step" : undefined}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse" && window.matchMedia("(any-hover: hover)").matches) {
+                    previewStep(stepIndex);
+                  }
+                }}
+                onClick={() => selectStep(stepIndex)}
+              >
+                <span>{String(stepIndex).padStart(2, "0")}</span>
+                {item.cardLabel}
+              </button>
+            );
+          })}
+        </div>
+        <div className="stage-progress" aria-hidden="true">
+          <i style={{ width: "var(--hero-scroll-progress, 0%)" }} />
         </div>
       </section>
     </div>

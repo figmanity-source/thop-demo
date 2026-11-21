@@ -4,6 +4,14 @@ import { useEffect, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { HERO_EXIT_START, type Variant } from "./types";
 
+export type HeroSceneControl = {
+  index: number;
+  storyIndex: number;
+  progress: number;
+  rotation: number;
+  interactive: boolean;
+};
+
 export type SceneRefs = {
   scene: RefObject<HTMLCanvasElement | null>;
   journey: RefObject<HTMLCanvasElement | null>;
@@ -172,13 +180,18 @@ function makeScene(canvas: HTMLCanvasElement, compact = false, theme: Variant = 
   };
 }
 
-export function useThopScenes(refs: SceneRefs, theme: Variant = "dark") {
+export function useThopScenes(
+  refs: SceneRefs,
+  theme: Variant,
+  heroControl?: RefObject<HeroSceneControl>,
+) {
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState<"exit" | "enter">("enter");
   const [status, setStatus] = useState<string | null>(null);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reduced = motion.matches;
     const environments: SceneEnv[] = [];
     let frame = 0;
     let copyTimer = 0;
@@ -194,7 +207,10 @@ export function useThopScenes(refs: SceneRefs, theme: Variant = "dark") {
     let hero: SceneEnv | null = null;
     let journey: SceneEnv | null = null;
     const heroStages: Array<{ group: THREE.Group; material: THREE.MeshPhysicalMaterial }> = [];
-    let heroSpacer: HTMLElement | null = null;
+    const heroSpacer = heroCanvas?.closest<HTMLElement>(".hero-scroll");
+    let previousFrame = 0;
+    let wheelRotation = 0;
+    let interactiveUntil = 0;
 
     const compact = window.innerWidth < 900;
     try {
@@ -526,38 +542,53 @@ export function useThopScenes(refs: SceneRefs, theme: Variant = "dark") {
 
     const render = (time: number) => {
       const t = time * 0.001;
+      const delta = previousFrame ? Math.min(t - previousFrame, 0.05) : 0;
+      previousFrame = t;
       const mobile = window.innerWidth < 900;
       if (hero && !hero.renderer.getContext().isContextLost()) {
         const aspect = window.innerWidth / Math.max(1, window.innerHeight);
         const visibleWidth = 2 * Math.tan((36 * Math.PI) / 360) * 9 * aspect;
         const fit = Math.max(0.32, (visibleWidth * (mobile ? 0.46 : 0.24)) / 4.9);
-        if (!heroSpacer) heroSpacer = document.querySelector<HTMLElement>(".hero-scroll");
-        const spacer = heroSpacer;
-        let heroProgress = 0;
-        if (spacer) {
-          const distance = spacer.offsetHeight - window.innerHeight;
-          heroProgress = Math.min(1, Math.max(0, -spacer.getBoundingClientRect().top / Math.max(distance, 1)));
+        const control = heroControl?.current;
+        const reduceHeroMotion = control ? motion.matches : reduced;
+        let heroProgress = control?.progress ?? 0;
+        if (!control && heroSpacer) {
+          const distance = heroSpacer.offsetHeight - window.innerHeight;
+          heroProgress = Math.min(1, Math.max(0, -heroSpacer.getBoundingClientRect().top / Math.max(distance, 1)));
         }
         const count = Math.max(heroStages.length, 1);
         const scaled = heroProgress * count;
         const active = Math.min(count - 1, Math.floor(Math.min(scaled, count - 0.0001)));
         const local = scaled - active;
-        const exiting = !reduced && active < count - 1 ? smoothstep(HERO_EXIT_START, 1, local) : 0;
+        const override = control && (control.interactive || control.index !== control.storyIndex) ? control.index : null;
+        if (override !== null) interactiveUntil = t + 0.35;
+        const blend = !reduceHeroMotion && t < interactiveUntil;
+        const exiting = override === null && !reduceHeroMotion && active < count - 1 ? smoothstep(HERO_EXIT_START, 1, local) : 0;
+        if (control) wheelRotation = THREE.MathUtils.damp(wheelRotation, control.rotation, 10, delta);
         hero.group.position.set(0, mobile ? -0.42 : 0.06, 0);
         hero.group.scale.setScalar(fit);
-        hero.group.rotation.y = reduced ? 0.25 : t * 0.08 + mouseX * 0.35;
-        hero.group.rotation.x = reduced ? 0.1 : Math.sin(t * 0.15) * 0.1 - mouseY * 0.28;
+        hero.group.rotation.y = wheelRotation + (reduceHeroMotion ? 0.25 : t * 0.08 + mouseX * 0.35);
+        hero.group.rotation.x = reduceHeroMotion ? 0.1 : Math.sin(t * 0.15) * 0.1 - mouseY * 0.28;
         heroStages.forEach((item, index) => {
           let weight = 0;
           let objectScale = 0.14;
-          if (index === active) {
+          if (override !== null) {
+            weight = Number(index === override);
+            objectScale = 1;
+          } else if (index === active) {
             weight = 1 - smoothstep(0.28, 0.72, exiting);
             objectScale = 1 + exiting * exiting * 8.4;
           } else if (index === active + 1 && exiting > 0) {
             weight = smoothstep(0.08, 0.72, exiting);
             objectScale = 0.14 + 0.86 * (1 - (1 - exiting) ** 3);
           }
-          const arriving = index === active + 1 && weight > 0.02;
+          if (blend) {
+            weight = THREE.MathUtils.damp(item.material.opacity, weight, 15, delta);
+            objectScale = THREE.MathUtils.damp(item.group.scale.x, objectScale, 22, delta);
+          }
+          const arriving = override === null
+            ? index === active + 1 && weight > 0.02
+            : index === override && weight < 0.98;
           item.material.opacity = weight;
           item.material.depthTest = !arriving;
           item.material.depthWrite = !arriving && weight > 0.92;
@@ -567,7 +598,7 @@ export function useThopScenes(refs: SceneRefs, theme: Variant = "dark") {
           item.group.traverse((object) => {
             object.renderOrder = order;
           });
-          if (!reduced && item.group.visible) item.group.rotation.y = t * (index % 2 ? 0.12 : -0.1);
+          if (!reduceHeroMotion && item.group.visible) item.group.rotation.y = t * (index % 2 ? 0.12 : -0.1);
         });
         hero.resize();
         hero.renderer.render(hero.scene, hero.camera);
@@ -628,7 +659,7 @@ export function useThopScenes(refs: SceneRefs, theme: Variant = "dark") {
       heroEnv?.dispose();
       environments.forEach((env) => env.dispose());
     };
-  }, [refs, theme]);
+  }, [refs, theme, heroControl]);
 
   return { step, phase, status };
 }
