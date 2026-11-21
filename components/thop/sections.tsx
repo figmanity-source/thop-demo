@@ -52,6 +52,7 @@ const HERO_STEPS = [
     body: "You meet our clinical team in a private room. We listen to your story, your health history and your goals. Together, we agree your next step.",
     center: "DISCOVER",
     cardLabel: "Discover",
+    cardDescription: "We get to know you.",
     sub: "01 / 05",
   },
   {
@@ -61,6 +62,7 @@ const HERO_STEPS = [
     body: "Before we change anything, we measure. A fingertip Cell Score scan, blood tests and a NutriDNA cheek swab help us understand how your body is doing today.",
     center: "BIOBLUEPRINT",
     cardLabel: "BioBlueprint",
+    cardDescription: "We map your biology.",
     sub: "02 / 05",
   },
   {
@@ -70,6 +72,7 @@ const HERO_STEPS = [
     body: "DOX has two parts, built from your BIOBLUEPRINT results: a personalised nutrition plan and ANF sessions at the Centre, provided by the clinical team.",
     center: "DOX",
     cardLabel: "DOX",
+    cardDescription: "Nutrition and liver support.",
     sub: "03 / 05",
   },
   {
@@ -79,6 +82,7 @@ const HERO_STEPS = [
     body: "CELLUTION uses your own blood-derived growth factors and bone marrow concentrate, when a specialist confirms that the programme is suitable for you.",
     center: "CELLUTION",
     cardLabel: "Cellution",
+    cardDescription: "A specialist-led clinical pathway.",
     sub: "04 / 05",
   },
   {
@@ -88,6 +92,7 @@ const HERO_STEPS = [
     body: "CONTINUUM is a year of follow-up as a private membership, with re-tests, Biological Twin updates, lifestyle check-ins and specialist reviews when needed.",
     center: "CONTINUUM",
     cardLabel: "Continuum",
+    cardDescription: "A year of follow-up.",
     sub: "05 / 05",
   },
 ] as const;
@@ -199,6 +204,7 @@ export function Hero({ canvasRef }: { canvasRef: CanvasRef }) {
 
 export function HeroV2({
   canvasRef,
+  premiumCards,
   spacer,
   stage,
   index,
@@ -208,6 +214,7 @@ export function HeroV2({
   selectStep,
 }: {
   canvasRef: CanvasRef;
+  premiumCards: boolean;
   spacer: RefObject<HTMLDivElement | null>;
   stage: RefObject<HTMLElement | null>;
   index: number;
@@ -233,7 +240,7 @@ export function HeroV2({
 
   return (
     <div className="hero-scroll" ref={spacer}>
-      <section className="hero hero-stage hero-stage-v2" id="top" ref={stage}>
+      <section className={`hero hero-stage hero-stage-v2${premiumCards ? " hero-premium-cards" : ""}`} id="top" ref={stage}>
         <canvas ref={canvasRef} id="scene" aria-label="Metallic biological sculpture" />
         <div className={`stage-copy stage-left${fadeClass}`}>
           <div className="stage-eyebrow">{step.tag}</div>
@@ -268,7 +275,7 @@ export function HeroV2({
           <strong>{step.center}</strong>
           <span>{step.sub}</span>
         </div>
-        <p className="stage-hint">SCROLL TO EXPLORE</p>
+        {!premiumCards && <p className="stage-hint">SCROLL TO EXPLORE</p>}
         <div className="hero-step-cards" ref={cardsRef} role="group" aria-label="THOP stages" onPointerLeave={clearPreview}>
           {SELECTABLE_HERO_STEPS.map((item, itemIndex) => {
             const stepIndex = itemIndex + 1;
@@ -284,8 +291,20 @@ export function HeroV2({
                 }}
                 onClick={() => selectStep(stepIndex)}
               >
-                <span>{String(stepIndex).padStart(2, "0")}</span>
-                {item.cardLabel}
+                {premiumCards ? (
+                  <>
+                    <span className="hero-card-number">{String(stepIndex).padStart(2, "0")}</span>
+                    <span className="hero-card-art" aria-hidden="true" />
+                    <span className="hero-card-title">{item.cardLabel}</span>
+                    <span className="hero-card-description">{item.cardDescription}</span>
+                    <span className="hero-card-arrow" aria-hidden="true"><ArrowIcon /></span>
+                  </>
+                ) : (
+                  <>
+                    <span>{String(stepIndex).padStart(2, "0")}</span>
+                    {item.cardLabel}
+                  </>
+                )}
               </button>
             );
           })}

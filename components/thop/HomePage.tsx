@@ -181,7 +181,7 @@ function HomeContent({ variant, interactiveHero }: {
   return (
     <>
       <main>
-        {interactiveHero ? <HeroV2 canvasRef={scene} {...interactiveHero} /> : <Hero canvasRef={scene} />}
+        {interactiveHero ? <HeroV2 canvasRef={scene} premiumCards={variant === "dark"} {...interactiveHero} /> : <Hero canvasRef={scene} />}
         <Healthspan />
         <WhyBiovity />
         <JourneyIntro />

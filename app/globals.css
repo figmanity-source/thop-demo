@@ -530,7 +530,12 @@ footer{padding-left:var(--site-inset)!important;padding-right:var(--site-inset)!
 html.lenis,html.lenis body{height:auto}
 html.lenis{scroll-behavior:auto!important}
 
-header nav a[aria-current="page"]{opacity:1}
+header nav a[aria-current="page"]{
+  opacity:1;
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:.45em;
+}
 .footer-links{display:flex;flex-wrap:wrap;gap:8px 18px}
 .footer-links a{color:#f2f1ee;letter-spacing:.12em}
 .page-hero{position:relative;min-height:68svh;display:flex;align-items:flex-end;background:#111112;color:#f2f1ee;padding:150px var(--site-inset) 72px}
@@ -1558,4 +1563,203 @@ footer strong,.footer-links a{color:var(--text-primary)!important}
 }
 @media (prefers-reduced-motion: reduce) {
   #top.hero-stage-v2 .stage-center, .hero-stage-v2 .hero-step-cards button { transition: none; }
+}
+
+/* Home V2 glass step cards */
+#top.hero-premium-cards {
+  --hero-card-height: clamp(110px, 14svh, 134px);
+  --hero-card-bottom: 34px;
+  --hero-card-clearance: calc(var(--hero-bottom-inset) + var(--hero-card-height) + var(--hero-card-bottom) + 12px);
+}
+.hero-premium-cards .hero-step-cards {
+  --card-gutter: 12px;
+  inset-inline-start: calc(max(4%, 76px) - var(--card-gutter));
+  inset-inline-end: calc(max(4%, 150px) - var(--card-gutter));
+  bottom: calc(var(--hero-bottom-inset) + var(--hero-card-bottom) - var(--card-gutter));
+  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  gap: clamp(16px, 1.2vw, 20px);
+  padding: var(--card-gutter);
+}
+.hero-premium-cards .hero-step-cards button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 0;
+  height: var(--hero-card-height);
+  padding: clamp(12px, 1.25vw, 24px);
+  border: 1px solid #ffffff30;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #ffffff10, #ffffff02 75%), #ffffff06;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 6px 12px #0004, inset 0 1px 0 #ffffff15;
+  color: #f6f6f6;
+  text-align: left;
+  white-space: normal;
+  transition: transform .3s ease, background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.hero-premium-cards .hero-step-cards button[aria-current="step"] {
+  border-color: #ffffffe0;
+  background: linear-gradient(145deg, #ffffff22, #ffffff04 75%), #ffffff10;
+  box-shadow: 0 0 12px #ffffff52, inset 0 1px 7px #ffffff4f, 0 6px 12px #0005;
+}
+.hero-premium-cards .hero-step-cards button .hero-card-number {
+  color: #efefef;
+  font-size: clamp(13px, 1.15vw, 18px);
+  line-height: 1.05;
+}
+.hero-premium-cards .hero-step-cards button .hero-card-title {
+  color: #f6f6f6;
+  font-size: clamp(16px, 1.5vw, 25px);
+  letter-spacing: -.045em;
+  line-height: 1.14;
+}
+.hero-premium-cards .hero-step-cards button .hero-card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  max-width: min(24ch, calc(100% - 26px));
+  margin-top: clamp(5px, .65vw, 10px);
+  color: #dfdfdf;
+  font-size: clamp(10px, .78vw, 12px);
+  line-height: 1.3;
+}
+.hero-premium-cards .hero-step-cards button .hero-card-arrow {
+  position: absolute;
+  right: clamp(9px, 1vw, 18px);
+  bottom: clamp(9px, 1vw, 18px);
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 2vw, 34px);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff60;
+  border-radius: 50%;
+  background: #17171766;
+  color: #fff;
+  transition: border-color .3s ease, background-color .3s ease;
+}
+.hero-premium-cards .hero-card-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 35%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .72;
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+}
+.hero-premium-cards .hero-card-art::before,
+.hero-premium-cards .hero-card-art::after {
+  content: "";
+  position: absolute;
+  display: block;
+}
+.hero-premium-cards button:nth-child(1) .hero-card-art::before {
+  width: 118%;
+  height: 165%;
+  left: 15%;
+  top: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 64% 67%, #111 35%, #444 59%, #aaa 73%, #e6e6e6 83%);
+  box-shadow: inset 2px 3px 8px #fff9;
+}
+.hero-premium-cards button:nth-child(2) .hero-card-art::before,
+.hero-premium-cards button:nth-child(2) .hero-card-art::after {
+  width: 145%;
+  height: 70%;
+  top: 42%;
+  left: -4%;
+  border-radius: 62% 31% 56% 24%;
+  transform: rotate(-31deg);
+  background: linear-gradient(170deg, #ffffff12 12%, #ffffff66 27%, #4b4b4b91 46%, #141414 66%);
+  box-shadow: inset 0 2px 9px #fff4;
+}
+.hero-premium-cards button:nth-child(2) .hero-card-art::after {
+  left: 22%;
+  top: 28%;
+  transform: rotate(-43deg);
+  opacity: .58;
+}
+.hero-premium-cards button:nth-child(3) .hero-card-art::before,
+.hero-premium-cards button:nth-child(3) .hero-card-art::after {
+  width: 39%;
+  height: 160%;
+  top: -23%;
+  left: 57%;
+  border-radius: 76% 24% 72% 30%;
+  transform: rotate(-34deg);
+  background: linear-gradient(111deg, transparent 7%, #fff7 30%, #fff2 42%, #111b 66%, transparent);
+}
+.hero-premium-cards button:nth-child(3) .hero-card-art::after {
+  left: 35%;
+  transform: rotate(-57deg);
+  opacity: .66;
+}
+.hero-premium-cards button:nth-child(4) .hero-card-art {
+  background:
+    radial-gradient(circle closest-side at 75% 75%, #1b1b1b 68%, #515151 89%, #999 98%, transparent 100%) 100% 100% / 62% 90% no-repeat,
+    radial-gradient(circle closest-side at 55% 78%, #363636 69%, #676767 90%, #b5b5b5 98%, transparent 100%) 2% 100% / 72% 65% no-repeat,
+    radial-gradient(circle closest-side at 58% 45%, #1e1e1e 69%, #666 90%, #a5a5a5 98%, transparent 100%) 59% 0 / 69% 85% no-repeat;
+}
+.hero-premium-cards button:nth-child(5) .hero-card-art::before {
+  inset: 10% -45% -43% 12%;
+  border-radius: 50%;
+  transform: rotate(-29deg);
+  background: repeating-radial-gradient(ellipse at center, #181818 0%, #242424 9%, #ffffff40 15%, #646464 17%, #232323 24%);
+  box-shadow: inset 3px 5px 9px #ffffff69;
+}
+@media (hover: hover) {
+  .hero-premium-cards .hero-step-cards button:hover {
+    transform: translateY(-3px);
+    border-color: #ffffffc4;
+    background-color: #ffffff17;
+  }
+  .hero-premium-cards .hero-step-cards button:hover .hero-card-arrow {
+    border-color: #ffffffd0;
+    background-color: #ffffff22;
+  }
+}
+@media (max-width: 850px) {
+  #top.hero-premium-cards {
+    --hero-card-height: clamp(98px, 13svh, 120px);
+    --hero-card-bottom: 10px;
+  }
+  .hero-premium-cards .hero-step-cards {
+    inset-inline-start: calc(max(6%, 72px) - var(--card-gutter));
+    grid-template-columns: repeat(5, minmax(160px, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .hero-premium-cards .hero-step-cards {
+    inset-inline-end: calc(146px - var(--card-gutter));
+    grid-template-columns: repeat(5, minmax(126px, 1fr));
+    gap: 12px;
+  }
+  .hero-premium-cards .hero-step-cards button {
+    padding-inline: 10px;
+  }
+}
+@media (max-height: 700px) {
+  #top.hero-premium-cards { --hero-card-height: 96px; --hero-card-bottom: 10px; }
+  .hero-premium-cards .hero-step-cards button { padding-block: 10px; }
+}
+@media (max-width: 600px) and (max-height: 600px) {
+  #top.hero-premium-cards {
+    --hero-card-height: 76px;
+    --hero-card-clearance: calc(var(--hero-bottom-inset) + var(--hero-card-height) + var(--hero-card-bottom) + 6px);
+  }
+  #top.hero-premium-cards .stage-right {
+    bottom: max(16%, calc(var(--hero-card-clearance) + 57px));
+  }
+  .hero-premium-cards .hero-step-cards button { padding-block: 7px; }
+  .hero-premium-cards .hero-step-cards button .hero-card-arrow { width: 22px; bottom: 7px; }
+  .hero-premium-cards .hero-step-cards button .hero-card-description { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-premium-cards .hero-step-cards button,
+  .hero-premium-cards .hero-step-cards button .hero-card-arrow { transition: none; }
+  .hero-premium-cards .hero-step-cards button:hover { transform: none; }
 }
