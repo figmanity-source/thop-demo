@@ -2,6 +2,7 @@ import type { Variant } from "./types";
 
 export const MENU = [
   { path: "/", label: "THOP" },
+  { path: "/home-v2", label: "Home V2" },
   { path: "/bioblueprint", label: "Pathways" },
   { path: "/science", label: "Science" },
   { path: "/your-journey", label: "Your Journey" },
@@ -11,7 +12,7 @@ export const MENU = [
 
 export function hrefFor(path: string, variant: Variant) {
   const clean = path.startsWith("/") ? path : `/${path}`;
-  if (variant === "dark") return clean;
+  if (variant === "dark" || clean === "/home-v2") return clean;
   if (clean === "/") return "/light";
   return `/light${clean}`;
 }
