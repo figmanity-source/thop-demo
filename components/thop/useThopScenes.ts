@@ -207,6 +207,7 @@ export function useThopScenes(
     let hero: SceneEnv | null = null;
     let journey: SceneEnv | null = null;
     const heroStages: Array<{ group: THREE.Group; material: THREE.MeshPhysicalMaterial }> = [];
+    let disposed = false;
     const heroSpacer = heroCanvas?.closest<HTMLElement>(".hero-scroll");
     let previousFrame = 0;
     let wheelRotation = 0;
@@ -297,6 +298,35 @@ export function useThopScenes(
           }
         });
         environments.push(hero);
+
+        if (heroControl && theme === "dark") {
+          const discover = heroStages[1];
+          void import("three/addons/loaders/GLTFLoader.js")
+            .then(({ GLTFLoader }) => new GLTFLoader().loadAsync("/models/tesla-bot.glb"))
+            .then(({ scene }) => {
+              if (disposed) {
+                disposeTree(scene);
+                return;
+              }
+
+              scene.traverse((object) => {
+                if (object instanceof THREE.Mesh) {
+                  object.material.dispose();
+                  object.material = discover.material;
+                }
+              });
+              for (const child of [...discover.group.children]) {
+                if (child instanceof THREE.Mesh) child.geometry.dispose();
+                discover.group.remove(child);
+              }
+              discover.material.roughness = 0.24;
+              discover.material.metalness = 0.82;
+              discover.group.add(scene);
+            })
+            .catch((error: unknown) => {
+              if (!disposed) console.warn("Discover model could not load; using the original sculpture.", error);
+            });
+        }
       }
       if (journeyCanvas) {
         journey = makeScene(journeyCanvas, compact, theme);
@@ -652,6 +682,7 @@ export function useThopScenes(
     frame = window.requestAnimationFrame(render);
 
     return () => {
+      disposed = true;
       window.cancelAnimationFrame(frame);
       window.clearTimeout(copyTimer);
       window.removeEventListener("scroll", updateJourney);
