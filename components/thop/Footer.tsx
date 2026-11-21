@@ -9,6 +9,7 @@ export function Footer({ variant }: { variant: Variant }) {
       <strong>BIOVITY</strong>
       <div className="footer-links">
         <Link href={href("/")}>THOP</Link>
+        <Link href="/home-v2">HOME V2</Link>
         <Link href={href("/bioblueprint")}>BIOBLUEPRINT</Link>
         <Link href={href("/science")}>SCIENCE</Link>
         <Link href={href("/your-journey")}>YOUR JOURNEY</Link>
