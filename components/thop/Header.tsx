@@ -167,6 +167,7 @@ export function Header({ variant }: { variant: Variant }) {
           type="button"
           aria-controls="primaryNav"
           aria-expanded={open}
+          aria-label={open ? "Close navigation" : "Open navigation"}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? "CLOSE" : "MENU"}

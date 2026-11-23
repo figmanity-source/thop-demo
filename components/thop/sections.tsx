@@ -233,7 +233,7 @@ export function LandingHero({ selectStep }: { selectStep: (index: number, jump: 
           <EnquireButton className="pill fill">BEGIN YOUR JOURNEY <ArrowIcon /></EnquireButton>
         </div>
       </div>
-      <div className="hero-step-cards" role="group" aria-label="Explore the five THOP steps">
+      <div className="hero-step-cards" role="group" aria-label="Explore the five THOP steps" data-lenis-prevent-horizontal="">
         {SELECTABLE_HERO_STEPS.map((item, index) => (
           <button key={item.center} type="button" onClick={() => selectStep(index + 1, true)}>
             <PremiumStepLabel step={item} index={index + 1} />
@@ -280,7 +280,8 @@ export function ThopSteps({ canvasRef, spacer, stage, index, visible, selectStep
           <h3>{step.right.join(" ")}</h3>
           <p>{step.body}</p>
         </div>
-        <div className={glassNavigation ? "hero-step-cards thop-step-cards" : "thop-step-control"} ref={cardsRef} role="group" aria-label="THOP steps">
+        <div className={glassNavigation ? "hero-step-cards thop-step-cards" : "thop-step-control"} ref={cardsRef} role="group" aria-label="THOP steps"
+          data-lenis-prevent-horizontal={glassNavigation ? "" : undefined}>
           {SELECTABLE_HERO_STEPS.map((item, i) => (
             <button key={item.center} type="button" aria-label={item.cardLabel}
               aria-current={index === i + 1 ? "step" : undefined} onClick={() => selectStep(i + 1, true)}>
