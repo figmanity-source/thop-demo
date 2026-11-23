@@ -67,7 +67,6 @@ body:has(.variant-light){
   letter-spacing:.18em;
 }
 .pill:focus-visible,
-.switcher a:focus-visible,
 header a:focus-visible,
 header button:focus-visible,
 .enquiry-dialog :focus-visible{

@@ -513,13 +513,10 @@ footer{padding-left:var(--site-inset)!important;padding-right:var(--site-inset)!
 .variant-alternating #blueprint,.variant-alternating #twin,.variant-alternating #dox,.variant-alternating #science,.variant-alternating #continuum,.variant-alternating #centre,.variant-alternating #contact{border-top:0!important}
 .variant-alternating footer{background:#111112!important;color:#aaa!important}
 
-.switcher{position:fixed;z-index:400;right:16px;bottom:16px;display:flex;gap:8px;padding:8px;border:1px solid #ffffff24;border-radius:999px;background:#111111d9;backdrop-filter:blur(12px)}
-.switcher a{font-size:11px;color:#ddd;text-decoration:none;padding:9px 12px;border-radius:99px}
-.switcher a.active{background:#f2f1ee;color:#111}
 .whatsapp{position:fixed;z-index:420;left:20px;bottom:72px;display:grid;place-items:center;width:48px;height:48px;border:1px solid #ffffff24;border-radius:999px;background:#111111d9;color:#f2f1ee;backdrop-filter:blur(12px)}
 .whatsapp svg{width:22px;height:22px;display:block}
 .whatsapp:hover{background:#f2f1ee;color:#111}
-@media(max-width:600px){.switcher{right:12px;bottom:12px}.whatsapp{left:16px;bottom:72px}}
+@media(max-width:600px){.whatsapp{left:16px;bottom:72px}}
 
 /* Lenis smooth scroll. Native scroll-behavior stays off so it does not fight the lerp. */
 html.lenis,html.lenis body{height:auto}
@@ -1227,13 +1224,12 @@ footer{
   border-top-color:var(--border-primary)!important;
 }
 footer strong,.footer-links a{color:var(--text-primary)!important}
-.switcher,.whatsapp{
+.whatsapp{
   background:color-mix(in srgb,var(--bg-secondary) 88%,transparent)!important;
   border-color:var(--border-secondary)!important;
   color:var(--text-primary)!important;
 }
-.switcher a{color:var(--text-secondary)!important}
-.switcher a.active,.whatsapp:hover{
+.whatsapp:hover{
   background:var(--button-bg)!important;
   color:var(--button-text)!important;
 }
@@ -1938,7 +1934,7 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   width: 100%;
   min-height: clamp(570px, 42.5vw, 900px);
   padding: clamp(64px, 5.5vw, 118px) 6.25% clamp(84px, 8vw, 165px);
-  background: #121212 url("/images/discover-planetary-arc.png") center center / cover no-repeat !important;
+  background: #121212 !important;
   color: #f7f7f7;
   scroll-margin-top: 60px;
 }
@@ -3007,7 +3003,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 
   .site:has(.thop-landing) { --thop-mobile-controls: calc(70px + env(safe-area-inset-bottom)); }
   .site:has(.thop-landing) .whatsapp { bottom: calc(12px + env(safe-area-inset-bottom)); }
-  .site:has(.thop-landing) .switcher { bottom: calc(12px + env(safe-area-inset-bottom)); }
 
   #top.thop-landing {
     --hero-card-height: 96px;

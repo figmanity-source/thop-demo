@@ -9,7 +9,6 @@ import { Header } from "./Header";
 import { PageLoader } from "./PageLoader";
 import type { Variant } from "./types";
 import { useScrollReveal } from "./useScrollReveal";
-import { VariantSwitcher } from "./VariantSwitcher";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 const lenisOptions = {
@@ -41,7 +40,6 @@ export function SiteFrame({
           <Header variant={variant} />
           {children}
           <Footer variant={variant} />
-          <VariantSwitcher />
           <WhatsAppButton />
           <EnquiryModal />
         </div>
