@@ -1,5 +1,7 @@
 "use client";
 
+import { CONTINUUM_MARKERS } from "./continuumInfographic";
+
 import Image from "next/image";
 import { Bone, Brain, CalendarDays, ChartNoAxesColumnIncreasing, ChevronDown, ClipboardList, Clock, Dna, Droplet, HeartPulse, Hourglass, Layers, Leaf, MapPin, MessageCircle, Network, ShieldPlus, TestTube, TrendingUp, UserRound, Users, Waves } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -224,11 +226,11 @@ export function LandingHero({ selectStep }: { selectStep: (index: number, jump: 
         <div className="thop-landing-intro">
           <div className="stage-eyebrow">{intro.tag}</div>
           <h1>{intro.left}</h1>
+          <h2 className="thop-landing-supporting-heading">{intro.right.join(" ")}</h2>
           <p>{intro.body}</p>
           <EnquireButton className="pill fill">BEGIN YOUR JOURNEY <ArrowIcon /></EnquireButton>
         </div>
         <div className="thop-landing-callout">
-          <div className="thop-landing-message">{intro.right.join(" ")}</div>
           <strong>{intro.center}</strong>
           <div className="thop-landing-protocol">{intro.sub}</div>
         </div>
@@ -255,6 +257,7 @@ export function ThopSteps({ canvasRef, spacer, stage, index, visible, selectStep
 }) {
   const step = HERO_STEPS[index] ?? HERO_STEPS[1];
   const fade = visible ? "" : " is-out";
+  const discover = step.center === "DISCOVER";
   const cardsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const row = cardsRef.current;
@@ -268,15 +271,29 @@ export function ThopSteps({ canvasRef, spacer, stage, index, visible, selectStep
   }, [index]);
   return (
     <div className="hero-scroll thop-steps-scroll" ref={spacer}>
-      <section id="thop-steps" className={`thop-steps-stage${glassNavigation ? " hero-stage-v2 hero-premium-cards thop-steps-with-cards" : ""}`} ref={stage} aria-label="The five THOP steps">
+      <section id="thop-steps" className={`thop-steps-stage${glassNavigation ? " hero-stage-v2 hero-premium-cards thop-steps-with-cards" : ""}`} data-discover={discover || undefined} ref={stage} aria-label="The five THOP steps">
         <div className={`thop-step-heading stage-copy${fade}`}>
           <div className="stage-eyebrow">{step.tag}</div>
           <h2>{step.left}</h2>
         </div>
         <div className="thop-step-figure">
           <canvas ref={canvasRef} id="scene" aria-label="Rotating human figure" />
+          {glassNavigation && (
+            <div className="continuum-infographic" role="group" aria-label="Anatomical indicators">
+              {CONTINUUM_MARKERS.map(({ label, side }, index) => (
+                <div key={label} className="continuum-marker" data-side={side < 0 ? "left" : "right"} style={{ "--marker-delay": `${index * 45}ms` } as React.CSSProperties}>
+                  <svg className="continuum-connector" aria-hidden="true">
+                    <path pathLength="1" />
+                  </svg>
+                  <span className="continuum-marker-label" aria-hidden="true">{label}</span>
+                  <button type="button" aria-label={label} aria-pressed="false" disabled />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
         <div className={`thop-step-description stage-copy${fade}`}>
+          {discover && <MessageCircle className="thop-discover-icon" size={18} strokeWidth={1.4} aria-hidden="true" />}
           <h3>{step.right.join(" ")}</h3>
           <p>{step.body}</p>
         </div>
@@ -568,11 +585,11 @@ function LiverGlyph() {
   );
 }
 
-export function Dox({ redesigned = false }: { redesigned?: boolean }) {
+export function Dox({ redesigned = false, featured = false }: { redesigned?: boolean; featured?: boolean }) {
   const CardCopy = redesigned ? "div" : Fragment;
   const Detail = redesigned ? "div" : Fragment;
   return (
-    <section className={`section dark section-pad${redesigned ? " dox-showcase" : ""}`} id="dox">
+    <section className={`section dark section-pad${redesigned ? " dox-showcase" : ""}${featured ? " dox-featured" : ""}`} id="dox">
       <SectionHead>STEP 03 · DOX · NUTRITION DETOX & ANF LIVER CLEANSE</SectionHead>
       <Display lines={["We prepare", "your body."]} />
       <p className="body">
@@ -612,9 +629,10 @@ export function Dox({ redesigned = false }: { redesigned?: boolean }) {
   );
 }
 
-export function Cellution({ canvasRef }: { canvasRef: CanvasRef }) {
+export function Cellution({ canvasRef, featured = false }: { canvasRef: CanvasRef; featured?: boolean }) {
+  const Group = featured ? "div" : Fragment;
   return (
-    <section className="section dark section-pad cellution" id="science">
+    <section className={`section dark section-pad cellution${featured ? " cellution-featured" : ""}`} id="science">
       <span className="content-anchor" id="cellution" />
       <div className="reveal">
         <SectionHead>STEP 04 · CELLUTION · REGENERATIVE MEDICINE</SectionHead>
@@ -622,16 +640,28 @@ export function Cellution({ canvasRef }: { canvasRef: CanvasRef }) {
         <p className="body">
           CELLUTION is our regenerative medicine programme. It uses only your own body, in two parts, in one visit.
         </p>
-        <SectionHead>PART 1 · GROWTH FACTORS</SectionHead>
-        <p className="body">We take a small blood sample and separate your platelets using the SW PRP system. Platelets carry growth factors: your body’s natural repair signals.</p>
-        <SectionHead>PART 2 · BMAC</SectionHead>
-        <p className="body">We collect a small amount of your bone marrow and concentrate your stem cells, your body’s repair cells. BMAC stands for Bone Marrow Aspirate Concentrate.</p>
-        <SectionHead>NOTHING ADDED</SectionHead>
-        <p className="body">Only your own blood and your own cells. No donor cells.</p>
-        <SectionHead>NOTHING GROWN</SectionHead>
-        <p className="body">Everything is concentrated in a centrifuge. Nothing is grown or multiplied in a lab.</p>
-        <SectionHead>NOTHING ALTERED</SectionHead>
-        <p className="body">Your cells are not changed in any way. And they never leave the Centre.</p>
+        <Group {...(featured ? { className: "cellution-part" } : {})}>
+          <SectionHead>PART 1 · GROWTH FACTORS</SectionHead>
+          <p className="body">We take a small blood sample and separate your platelets using the SW PRP system. Platelets carry growth factors: your body’s natural repair signals.</p>
+        </Group>
+        <Group {...(featured ? { className: "cellution-part" } : {})}>
+          <SectionHead>PART 2 · BMAC</SectionHead>
+          <p className="body">We collect a small amount of your bone marrow and concentrate your stem cells, your body’s repair cells. BMAC stands for Bone Marrow Aspirate Concentrate.</p>
+        </Group>
+        <Group {...(featured ? { className: "cellution-principles" } : {})}>
+          <Group>
+            <SectionHead>NOTHING ADDED</SectionHead>
+            <p className="body">Only your own blood and your own cells. No donor cells.</p>
+          </Group>
+          <Group>
+            <SectionHead>NOTHING GROWN</SectionHead>
+            <p className="body">Everything is concentrated in a centrifuge. Nothing is grown or multiplied in a lab.</p>
+          </Group>
+          <Group>
+            <SectionHead>NOTHING ALTERED</SectionHead>
+            <p className="body">Your cells are not changed in any way. And they never leave the Centre.</p>
+          </Group>
+        </Group>
         <SectionHead>Who it’s for</SectionHead>
         <p className="body">People with joint wear (such as knee osteoarthritis), diabetes, or fertility concerns, once a specialist confirms it’s suitable.</p>
         <p className="fine-print">We never promise a cure. CELLUTION isn’t right for everyone. Diabetes and fertility care sit alongside your usual specialist care, never instead of it.</p>
@@ -644,7 +674,7 @@ export function Cellution({ canvasRef }: { canvasRef: CanvasRef }) {
   );
 }
 
-export function HowCellution({ redesigned = false }: { redesigned?: boolean }) {
+export function HowCellution({ redesigned = false, featured = false }: { redesigned?: boolean; featured?: boolean }) {
   const steps = [
     ["01 ASSESSMENT", "A specialist reviews your results and decides with you if CELLUTION is right for you."],
     ["02 COLLECTION", "A small blood sample and a small amount of bone marrow are collected, under local anaesthetic."],
@@ -661,9 +691,14 @@ export function HowCellution({ redesigned = false }: { redesigned?: boolean }) {
   const areaIcons = [Bone, Droplet, Users];
   const Columns = redesigned ? "div" : Fragment;
   const Areas = redesigned ? "aside" : Fragment;
+  const assessment = (
+    <EnquireButton interest="CELLUTION" className={redesigned ? "discover-consultation cellution-consultation" : undefined}>
+      REQUEST A CELLUTION ASSESSMENT <ArrowIcon />
+    </EnquireButton>
+  );
 
   return (
-    <section className={`section section-pad cellution-steps${redesigned ? " cellution-showcase" : ""}`} id="how-cellution">
+    <section className={`section section-pad cellution-steps${redesigned ? " cellution-showcase" : ""}${featured ? " cellution-pathway" : ""}`} id="how-cellution">
       <SectionHead>HOW CELLUTION WORKS</SectionHead>
       <Display lines={["One visit.", "Five clear steps."]} />
       <Columns {...(redesigned ? { className: "cellution-showcase-columns" } : {})}>
@@ -672,7 +707,7 @@ export function HowCellution({ redesigned = false }: { redesigned?: boolean }) {
             const Icon = stepIcons[index];
             return (
               <li key={title}>
-                {redesigned && <span className="dox-icon"><Icon aria-hidden="true" strokeWidth={1.5} /></span>}
+                {redesigned && !featured && <span className="dox-icon"><Icon aria-hidden="true" strokeWidth={1.5} /></span>}
                 <strong>{redesigned ? <><span>{title.slice(0, 2)}</span>{" "}{title.slice(3)}</> : title}</strong>
                 <p>{text}</p>
               </li>
@@ -693,16 +728,15 @@ export function HowCellution({ redesigned = false }: { redesigned?: boolean }) {
             })}
           </ul>
           <p className="fine-print">Every patient is assessed, gives informed consent and is followed up. We never promise a cure. And CELLUTION isn’t right for everyone.</p>
+          {featured && assessment}
         </Areas>
       </Columns>
-      <EnquireButton interest="CELLUTION" className={redesigned ? "discover-consultation cellution-consultation" : undefined}>
-        REQUEST A CELLUTION ASSESSMENT <ArrowIcon />
-      </EnquireButton>
+      {!featured && assessment}
     </section>
   );
 }
 
-export function Continuum({ canvasRef, redesigned = false }: { canvasRef: CanvasRef; redesigned?: boolean }) {
+export function Continuum({ canvasRef, redesigned = false, featured = false }: { canvasRef: CanvasRef; redesigned?: boolean; featured?: boolean }) {
   const introduction = (
     <>
       <SectionHead>STEP 05 · THOP CONTINUUM</SectionHead>
@@ -739,19 +773,25 @@ export function Continuum({ canvasRef, redesigned = false }: { canvasRef: Canvas
       <p className="fine-print">What’s included depends on your membership level.</p>
     </>
   );
+  const enquiry = (
+    <EnquireButton interest="CONTINUUM" className={redesigned ? "discover-consultation continuum-consultation" : undefined}>
+      ENQUIRE ABOUT CONTINUUM <ArrowIcon />
+    </EnquireButton>
+  );
 
   return (
-    <section className={`section dark section-pad${redesigned ? " continuum-showcase" : ""}`} id="continuum">
+    <section className={`section dark section-pad${redesigned ? " continuum-showcase" : ""}${featured ? " continuum-featured" : ""}`} id="continuum">
       {redesigned ? (
         <div className="continuum-layout">
           <div className="continuum-intro">{introduction}</div>
           {sculpture}
-          <div className="continuum-membership">{membership}</div>
+          <div className="continuum-membership">
+            {membership}
+            {featured && enquiry}
+          </div>
         </div>
       ) : <>{introduction}{sculpture}{membership}</>}
-      <EnquireButton interest="CONTINUUM" className={redesigned ? "discover-consultation continuum-consultation" : undefined}>
-        ENQUIRE ABOUT CONTINUUM <ArrowIcon />
-      </EnquireButton>
+      {!featured && enquiry}
     </section>
   );
 }
@@ -784,10 +824,10 @@ const discoverBenefits = [
   { icon: MessageCircle, text: "Answers to your questions" },
 ];
 
-export function Discover({ redesigned = false }: { redesigned?: boolean }) {
+export function Discover({ redesigned = false, featured = false }: { redesigned?: boolean; featured?: boolean }) {
   if (redesigned) {
     return (
-      <section className="section discover-showcase" id="discover" aria-labelledby="discover-heading">
+      <section className={`section discover-showcase${featured ? " discover-featured" : ""}`} id="discover" aria-labelledby="discover-heading">
         <div className="discover-showcase-inner reveal">
           <p className="discover-step-label">STEP 01 · DISCOVER</p>
           <h2 id="discover-heading" className="discover-heading">We get to know you.</h2>
@@ -839,9 +879,9 @@ const twinSnapshots = [
   { label: "At a later check-up", icon: CalendarDays },
 ];
 
-export function TwinFollowUp({ redesigned = false }: { redesigned?: boolean }) {
+export function TwinFollowUp({ redesigned = false, featured = false }: { redesigned?: boolean; featured?: boolean }) {
   return (
-    <section className={`section section-pad${redesigned ? " biology-showcase" : ""}`} id="biology">
+    <section className={`section section-pad${redesigned ? " biology-showcase" : ""}${featured ? " biology-comparison" : ""}`} id="biology">
       <SectionHead>SAMPLE DATA</SectionHead>
       <Display lines={["Watch your biology change."]} />
       <p className="body">One test is a snapshot. Repeat tests tell the story. Your dashboard shows your Twin at the start, and at every check-up after. We report what we measure. We never promise outcomes.</p>
@@ -856,7 +896,7 @@ export function TwinFollowUp({ redesigned = false }: { redesigned?: boolean }) {
               {twinAreas.map(({ label: area, icon: AreaIcon }) => (
                 <li key={area}>
                   {redesigned && <span className="dox-icon"><AreaIcon aria-hidden="true" strokeWidth={1.55} /></span>}
-                  {area} <small>· Sample</small>
+                  {area} {!featured && <small>· Sample</small>}
                 </li>
               ))}
             </ul>
@@ -918,9 +958,9 @@ const homeQuestions = [
   { question: "Where are you?", answer: "The BIOVITY Centre, Mumbai.", icon: MapPin },
 ];
 
-export function HomeFaq({ redesigned = false }: { redesigned?: boolean }) {
+export function HomeFaq({ redesigned = false, featured = false }: { redesigned?: boolean; featured?: boolean }) {
   return (
-    <section className={`section section-pad${redesigned ? " faq-showcase" : ""}`} id="faq">
+    <section className={`section section-pad${redesigned ? " faq-showcase" : ""}${featured ? " faq-featured" : ""}`} id="faq">
       <span className="content-anchor" id="questions" />
       <SectionHead>THE BIOVITY CENTRE · MUMBAI</SectionHead>
       <Display lines={["Questions people ask."]} />

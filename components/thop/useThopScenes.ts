@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type RefObject } from "react";
 import * as THREE from "three";
+import { createContinuumInfographic } from "./continuumInfographic";
 import { HERO_COPY_SWAP, type Variant } from "./types";
 
 export type HeroSceneControl = {
@@ -199,6 +200,8 @@ export function useThopScenes(
     let heroEnv: THREE.Texture | null = null;
 
     const heroCanvas = refs.scene.current;
+    const infographicRoot = heroCanvas?.parentElement?.querySelector<HTMLElement>(".continuum-infographic");
+    let infographic: ReturnType<typeof createContinuumInfographic> | undefined;
     const journeyCanvas = refs.journey.current;
     let hero: SceneEnv | null = null;
     let journey: SceneEnv | null = null;
@@ -234,6 +237,7 @@ export function useThopScenes(
       discover.material.roughness = 0.24;
       discover.material.metalness = 0.82;
       discover.group.add(scene);
+      if (infographicRoot && heroCanvas) infographic = createContinuumInfographic(infographicRoot, scene, heroCanvas);
     };
 
     const compact = window.innerWidth < 900;
@@ -586,6 +590,8 @@ export function useThopScenes(
       const delta = previousFrame ? Math.min(t - previousFrame, 0.05) : 0;
       previousFrame = t;
       const mobile = window.innerWidth < 900;
+      const showInfographic = heroControl?.current.storyVisible && heroControl.current.index === 5;
+      if (!showInfographic) infographic?.hide();
       if (hero && (!humanStory || heroControl?.current.storyVisible) && !hero.renderer.getContext().isContextLost()) {
         const aspect = window.innerWidth / Math.max(1, window.innerHeight);
         const visibleWidth = 2 * Math.tan((36 * Math.PI) / 360) * 9 * aspect;
@@ -650,6 +656,9 @@ export function useThopScenes(
         }
         hero.resize();
         hero.renderer.render(hero.scene, hero.camera);
+        if (showInfographic) infographic?.render(hero.camera, hero.group.rotation.y);
+      } else {
+        infographic?.hide();
       }
       if (journey && !journey.renderer.getContext().isContextLost()) {
         const narrow = window.innerWidth < 700;
@@ -699,6 +708,7 @@ export function useThopScenes(
 
     return () => {
       disposed = true;
+      infographic?.dispose();
       if (pendingDiscoverModel) disposeTree(pendingDiscoverModel);
       heroCanvas?.style.removeProperty("--hero-scene-fade");
       window.cancelAnimationFrame(frame);

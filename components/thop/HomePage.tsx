@@ -211,18 +211,18 @@ function HomeContent({ variant, interactiveHero, naturalStepNavigation = false }
         <WhyBiovity />
         <JourneyIntro redesigned={redesignedSections} />
         {!redesignedSections && <ScrollJourney canvasRef={journey} step={step} phase={phase} />}
-        <Discover redesigned={redesignedSections} />
+        <Discover redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
         <Blueprint testOne={testOne} testTwo={testTwo} testThree={testThree} />
         <Twin canvasRef={twin} />
-        <Dox redesigned={redesignedSections} />
-        <Cellution canvasRef={cell} />
-        <HowCellution redesigned={redesignedSections} />
-        <Continuum canvasRef={continuum} redesigned={redesignedSections} />
-        <TwinFollowUp redesigned={redesignedSections} />
+        <Dox redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
+        <Cellution canvasRef={cell} featured={redesignedSections && !naturalStepNavigation} />
+        <HowCellution redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
+        <Continuum canvasRef={continuum} redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
+        <TwinFollowUp redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
         <FounderIntro />
         <TeamIntro />
         <Centre canvasRef={centre} />
-        <HomeFaq redesigned={redesignedSections} />
+        <HomeFaq redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
         <Contact />
       </main>
       {status ? <p className="scene-status">{status}</p> : null}
