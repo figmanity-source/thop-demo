@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight, ChevronDown, Layers, Mail, MapPin, MessageCircle, Pencil, Phone, UserRound } from "lucide-react";
 import { useLenis } from "lenis/react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useEnquiry } from "./EnquiryContext";
@@ -67,7 +68,7 @@ export function EnquiryModal() {
         return;
       }
       if (event.key !== "Tab" || !dialogRef.current) return;
-      const nodes = [...dialogRef.current.querySelectorAll<HTMLElement>("button, textarea, input, select")].filter(
+      const nodes = [...dialogRef.current.querySelectorAll<HTMLElement>("button, textarea, input, select, a[href]")].filter(
         (node) => !node.hasAttribute("disabled") && node.tabIndex !== -1,
       );
       const first = nodes[0];
@@ -100,7 +101,7 @@ export function EnquiryModal() {
 
   useEffect(() => {
     if (!visible) return;
-    const frame = requestAnimationFrame(() => nameRef.current?.focus());
+    const frame = requestAnimationFrame(() => nameRef.current?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(frame);
   }, [visible]);
 
@@ -154,12 +155,12 @@ export function EnquiryModal() {
   return (
     <div className={visible ? "enquiry-backdrop is-open" : "enquiry-backdrop"} onClick={closeEnquiry}>
       <div
-        className="enquiry-dialog"
+        className="enquiry-dialog enquiry-dialog-glass"
         data-lenis-prevent=""
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        aria-describedby={noteId}
+        aria-describedby={status === "sent" ? undefined : noteId}
         ref={dialogRef}
         onClick={(event) => event.stopPropagation()}
       >
@@ -176,77 +177,104 @@ export function EnquiryModal() {
             <p className="enquiry-demo" id={noteId}>
               Wireframe demonstration only. No information will be submitted.
             </p>
-            <label>
-              Full name
-              <input
-                ref={nameRef}
-                name="name"
-                autoComplete="name"
-                value={values.name}
-                aria-invalid={errors.name ? true : undefined}
-                onChange={(event) => update("name", event.target.value)}
-              />
-              {errors.name ? <span className="field-error">{errors.name}</span> : null}
-            </label>
-            <label>
-              Mobile number (with country code)
-              <input
-                name="mobile"
-                autoComplete="tel"
-                inputMode="tel"
-                value={values.mobile}
-                aria-invalid={errors.mobile ? true : undefined}
-                onChange={(event) => update("mobile", event.target.value)}
-              />
-              {errors.mobile ? <span className="field-error">{errors.mobile}</span> : null}
-            </label>
-            <label>
-              Email
-              <input
-                name="email"
-                type="email"
-                autoComplete="email"
-                value={values.email}
-                aria-invalid={errors.email ? true : undefined}
-                onChange={(event) => update("email", event.target.value)}
-              />
-              {errors.email ? <span className="field-error">{errors.email}</span> : null}
-            </label>
+            <div className="enquiry-field-row">
+              <label>
+                Full name
+                <span className="enquiry-field">
+                  <UserRound className="enquiry-field-icon" aria-hidden="true" size={19} />
+                  <input
+                    ref={nameRef}
+                    name="name" placeholder="Enter your full name"
+                    autoComplete="name"
+                    value={values.name}
+                    aria-invalid={errors.name ? true : undefined}
+                    onChange={(event) => update("name", event.target.value)}
+                  />
+                </span>
+                {errors.name ? <span className="field-error">{errors.name}</span> : null}
+              </label>
+              <label>
+                Mobile number (with country code)
+                <span className="enquiry-field">
+                  <Phone className="enquiry-field-icon" aria-hidden="true" size={19} />
+                  <input
+                    name="mobile" placeholder="e.g. +91 98765 43210"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    value={values.mobile}
+                    aria-invalid={errors.mobile ? true : undefined}
+                    onChange={(event) => update("mobile", event.target.value)}
+                  />
+                </span>
+                {errors.mobile ? <span className="field-error">{errors.mobile}</span> : null}
+              </label>
+            </div>
+            <div className="enquiry-field-row">
+              <label>
+                Email
+                <span className="enquiry-field">
+                  <Mail className="enquiry-field-icon" aria-hidden="true" size={19} />
+                  <input
+                    name="email" placeholder="Enter your email"
+                    type="email"
+                    autoComplete="email"
+                    value={values.email}
+                    aria-invalid={errors.email ? true : undefined}
+                    onChange={(event) => update("email", event.target.value)}
+                  />
+                </span>
+                {errors.email ? <span className="field-error">{errors.email}</span> : null}
+              </label>
+              <label>
+                City
+                <span className="enquiry-field">
+                  <MapPin className="enquiry-field-icon" aria-hidden="true" size={19} />
+                  <input name="city" placeholder="Enter your city" autoComplete="address-level2" value={values.city} onChange={(event) => update("city", event.target.value)} />
+                </span>
+              </label>
+            </div>
             <label>
               I’m interested in
-              <select
-                name="interest"
-                value={values.interest}
-                aria-invalid={errors.interest ? true : undefined}
-                onChange={(event) => update("interest", event.target.value as EnquiryValues["interest"])}
-              >
-                {INTERESTS.map((item) => (
-                  <option key={item}>{item}</option>
-                ))}
-              </select>
+              <span className="enquiry-field">
+                <Layers className="enquiry-field-icon" aria-hidden="true" size={19} />
+                <select
+                  name="interest"
+                  value={values.interest}
+                  aria-invalid={errors.interest ? true : undefined}
+                  onChange={(event) => update("interest", event.target.value as EnquiryValues["interest"])}
+                >
+                  {INTERESTS.map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
+                </select>
+                <ChevronDown className="enquiry-select-arrow" aria-hidden="true" size={17} />
+              </span>
               {errors.interest ? <span className="field-error">{errors.interest}</span> : null}
             </label>
             <label>
-              City
-              <input name="city" autoComplete="address-level2" value={values.city} onChange={(event) => update("city", event.target.value)} />
-            </label>
-            <label>
               Best way to reach you
-              <select
-                name="contact"
-                value={values.contact}
-                aria-invalid={errors.contact ? true : undefined}
-                onChange={(event) => update("contact", event.target.value as EnquiryValues["contact"])}
-              >
-                {CONTACT_METHODS.map((item) => (
-                  <option key={item}>{item}</option>
-                ))}
-              </select>
+              <span className="enquiry-field">
+                <MessageCircle className="enquiry-field-icon" aria-hidden="true" size={19} />
+                <select
+                  name="contact"
+                  value={values.contact}
+                  aria-invalid={errors.contact ? true : undefined}
+                  onChange={(event) => update("contact", event.target.value as EnquiryValues["contact"])}
+                >
+                  {CONTACT_METHODS.map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
+                </select>
+                <ChevronDown className="enquiry-select-arrow" aria-hidden="true" size={17} />
+              </span>
               {errors.contact ? <span className="field-error">{errors.contact}</span> : null}
             </label>
             <label>
               Anything you’d like us to know (optional)
-              <textarea name="message" rows={3} value={values.message} onChange={(event) => update("message", event.target.value)} />
+              <span className="enquiry-field enquiry-field-message">
+                <Pencil className="enquiry-field-icon" aria-hidden="true" size={19} />
+                <textarea name="message" placeholder="Share a few details (optional)" rows={3} value={values.message} onChange={(event) => update("message", event.target.value)} />
+              </span>
               {errors.message ? <span className="field-error">{errors.message}</span> : null}
             </label>
             <label className="enquiry-consent">
@@ -257,7 +285,7 @@ export function EnquiryModal() {
                 aria-invalid={errors.consent ? true : undefined}
                 onChange={(event) => update("consent", event.target.checked)}
               />
-              <span>I agree to be contacted and to the privacy policy.</span>
+              <span>I agree to be contacted and to the <a href="/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</span>
             </label>
             {errors.consent ? <p className="enquiry-error">{errors.consent}</p> : null}
             <p className="enquiry-privacy">Privacy wording and CRM integration to be approved before launch.</p>
@@ -276,7 +304,7 @@ export function EnquiryModal() {
             {status === "held" ? <p className="enquiry-status">Nothing was submitted. Your details stayed in this browser.</p> : null}
             {status === "failed" ? <p className="enquiry-status">This enquiry could not be sent. Please try again.</p> : null}
             <button className="enquiry-submit" type="submit" disabled={status === "sending"}>
-              {status === "sending" ? "SENDING…" : "SUBMIT ENQUIRY"}
+              {status === "sending" ? "SENDING…" : "SUBMIT ENQUIRY"} <ArrowRight aria-hidden="true" size={21} />
             </button>
           </form>
         )}
