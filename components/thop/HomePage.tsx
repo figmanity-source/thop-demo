@@ -3,21 +3,23 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { SiteFrame } from "./SiteFrame";
-import { Blueprint, Cellution, Centre, Contact, Continuum, Discover, Dox, FounderIntro, Healthspan, Hero, HeroV2, HERO_STAGE_COUNT, HomeFaq, HowCellution, JourneyIntro, ScrollJourney, TeamIntro, Twin, TwinFollowUp, WhyBiovity } from "./sections";
+import { Blueprint, Cellution, Centre, Contact, Continuum, Discover, Dox, FounderIntro, Healthspan, Hero, HeroV2, HERO_STAGE_COUNT, LandingHero, ThopSteps, HomeFaq, HowCellution, JourneyIntro, ScrollJourney, TeamIntro, Twin, TwinFollowUp, WhyBiovity } from "./sections";
 import { HERO_COPY_SWAP, type Variant } from "./types";
 import { useThopScenes, type HeroSceneControl } from "./useThopScenes";
 
-function useHeroSelection() {
+function useHeroSelection(split: boolean, naturalStepNavigation: boolean) {
   const lenis = useLenis();
+  const lenisRef = useRef(lenis);
+  lenisRef.current = lenis;
   const spacer = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLElement>(null);
-  const sceneControl = useRef<HeroSceneControl>({ index: 0, targetIndex: 0, progress: 0, rotation: 0 });
+  const sceneControl = useRef<HeroSceneControl>({ index: split ? 1 : 0, targetIndex: split ? 1 : 0, progress: 0, rotation: 0, storyVisible: false });
   const manual = useRef<number | null>(null);
   const preview = useRef<number | null>(null);
   const wheelStep = useRef<number | null>(null);
   const hoverTimer = useRef(0);
   const sync = useRef(() => {});
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(split ? 1 : 0);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -28,10 +30,13 @@ function useHeroSelection() {
     const control = sceneControl.current;
     let target = control.index;
     let transition = 0;
+    let landingFrame = 0;
+    let landingAdvanceUsed = false;
 
     const update = () => {
       const bounds = wrapper.getBoundingClientRect();
       const distance = Math.max(1, wrapper.offsetHeight - window.innerHeight);
+      control.storyVisible = bounds.top < window.innerHeight * .76 && bounds.bottom > 0;
       const nextProgress = Math.min(1, Math.max(0, -bounds.top / distance));
       if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) {
         manual.current = preview.current = wheelStep.current = null;
@@ -41,10 +46,10 @@ function useHeroSelection() {
       if (control.progress !== nextProgress) {
         hero.style.setProperty("--hero-scroll-progress", `${nextProgress * 100}%`);
       }
-      const scaled = nextProgress * HERO_STAGE_COUNT;
+      const scaled = nextProgress * (split ? HERO_STAGE_COUNT - 1 : HERO_STAGE_COUNT);
       const base = Math.min(HERO_STAGE_COUNT - 1, Math.floor(scaled));
       const advance = !motion.matches && scaled - base >= HERO_COPY_SWAP;
-      const storyIndex = Math.min(HERO_STAGE_COUNT - 1, base + Number(advance));
+      const storyIndex = Math.min(HERO_STAGE_COUNT - 1, base + (split ? 1 : Number(advance)));
       const override = preview.current ?? manual.current ?? wheelStep.current;
       control.progress = nextProgress;
       const next = override ?? storyIndex;
@@ -73,6 +78,18 @@ function useHeroSelection() {
     };
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (split) {
+        const landing = wrapper.previousElementSibling;
+        if (naturalStepNavigation || landingAdvanceUsed || motion.matches || window.innerWidth <= 850 || window.scrollY > 16 || event.deltaY < 0 ||
+          !(event.target instanceof Node) || !landing?.contains(event.target)) return;
+        landingAdvanceUsed = true;
+        landingFrame = window.requestAnimationFrame(() => {
+          const top = wrapper.getBoundingClientRect().top + window.scrollY;
+          if (lenisRef.current) lenisRef.current.scrollTo(top, { duration: .68 });
+          else window.scrollTo({ top, behavior: "smooth" });
+        });
+        return;
+      }
       const target = event.target;
       const bounds = hero.getBoundingClientRect();
       if (
@@ -109,9 +126,10 @@ function useHeroSelection() {
       window.removeEventListener("touchstart", releaseWheelStep);
       window.removeEventListener("keydown", onKey);
       window.clearTimeout(transition);
+      window.cancelAnimationFrame(landingFrame);
       window.clearTimeout(hoverTimer.current);
     };
-  }, []);
+  }, [split, naturalStepNavigation]);
 
   const previewStep = (next: number) => {
     window.clearTimeout(hoverTimer.current);
@@ -131,12 +149,13 @@ function useHeroSelection() {
   const selectStep = (next: number, jump = false) => {
     window.clearTimeout(hoverTimer.current);
     preview.current = wheelStep.current = null;
-    manual.current = next;
+    manual.current = split ? null : next;
     sync.current();
     const wrapper = spacer.current;
     if (!jump || !wrapper) return;
     const top = wrapper.getBoundingClientRect().top + window.scrollY;
-    const target = top + (next / HERO_STAGE_COUNT) * Math.max(0, wrapper.offsetHeight - window.innerHeight);
+    const fraction = split ? (next - 1 + (next === 1 ? 0 : .12)) / (HERO_STAGE_COUNT - 1) : next / HERO_STAGE_COUNT;
+    const target = top + fraction * Math.max(0, wrapper.offsetHeight - window.innerHeight);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (lenis) lenis.scrollTo(target, { immediate: reduced });
     else window.scrollTo({ top: target, behavior: reduced ? "instant" : "smooth" });
@@ -145,22 +164,23 @@ function useHeroSelection() {
   return { spacer, stage, sceneControl, index, visible, previewStep, clearPreview, selectStep };
 }
 
-export function HomePage({ variant, interactive = false }: { variant: Variant; interactive?: boolean }) {
+export function HomePage({ variant, interactive = false, naturalStepNavigation = false }: { variant: Variant; interactive?: boolean; naturalStepNavigation?: boolean }) {
   return (
     <SiteFrame variant={variant} loader>
-      {interactive ? <InteractiveHomeContent variant={variant} /> : <HomeContent variant={variant} />}
+      {interactive ? <InteractiveHomeContent variant={variant} naturalStepNavigation={naturalStepNavigation} /> : <HomeContent variant={variant} />}
     </SiteFrame>
   );
 }
 
-function InteractiveHomeContent({ variant }: { variant: Variant }) {
-  const hero = useHeroSelection();
-  return <HomeContent variant={variant} interactiveHero={hero} />;
+function InteractiveHomeContent({ variant, naturalStepNavigation }: { variant: Variant; naturalStepNavigation: boolean }) {
+  const hero = useHeroSelection(variant === "dark", naturalStepNavigation);
+  return <HomeContent variant={variant} interactiveHero={hero} naturalStepNavigation={naturalStepNavigation} />;
 }
 
-function HomeContent({ variant, interactiveHero }: {
+function HomeContent({ variant, interactiveHero, naturalStepNavigation = false }: {
   variant: Variant;
   interactiveHero?: ReturnType<typeof useHeroSelection>;
+  naturalStepNavigation?: boolean;
 }) {
   const redesignedSections = Boolean(interactiveHero) && variant === "dark";
   const scene = useRef<HTMLCanvasElement>(null);
@@ -176,16 +196,21 @@ function HomeContent({ variant, interactiveHero }: {
     () => ({ scene, journey, testOne, testTwo, testThree, twin, cell, continuum, centre }),
     [],
   );
-  const { step, phase, status } = useThopScenes(refs, variant, interactiveHero?.sceneControl);
+  const { step, phase, status } = useThopScenes(refs, variant, interactiveHero?.sceneControl, redesignedSections);
 
   return (
     <>
       <main id="home-content">
-        {interactiveHero ? <HeroV2 canvasRef={scene} premiumCards={variant === "dark"} {...interactiveHero} /> : <Hero canvasRef={scene} />}
+        {interactiveHero ? (redesignedSections ? (
+          <>
+            <LandingHero selectStep={interactiveHero.selectStep} />
+            <ThopSteps canvasRef={scene} glassNavigation={naturalStepNavigation} {...interactiveHero} />
+          </>
+        ) : <HeroV2 canvasRef={scene} premiumCards={false} {...interactiveHero} />) : <Hero canvasRef={scene} />}
         <Healthspan />
         <WhyBiovity />
         <JourneyIntro redesigned={redesignedSections} />
-        <ScrollJourney canvasRef={journey} step={step} phase={phase} />
+        {!redesignedSections && <ScrollJourney canvasRef={journey} step={step} phase={phase} />}
         <Discover redesigned={redesignedSections} />
         <Blueprint testOne={testOne} testTwo={testTwo} testThree={testThree} />
         <Twin canvasRef={twin} />

@@ -204,6 +204,98 @@ export function Hero({ canvasRef }: { canvasRef: CanvasRef }) {
   );
 }
 
+function PremiumStepLabel({ step, index }: { step: (typeof SELECTABLE_HERO_STEPS)[number]; index: number }) {
+  return (
+    <>
+      <span className="hero-card-number">{String(index).padStart(2, "0")}</span>
+      <span className="hero-card-art" aria-hidden="true" />
+      <span className="hero-card-title">{step.cardLabel}</span>
+      <span className="hero-card-description">{step.cardDescription}</span>
+      <span className="hero-card-arrow" aria-hidden="true"><ArrowIcon /></span>
+    </>
+  );
+}
+
+export function LandingHero({ selectStep }: { selectStep: (index: number, jump: boolean) => void }) {
+  const intro = HERO_STEPS[0];
+  return (
+    <section id="top" className="hero-stage-v2 hero-premium-cards thop-landing">
+      <div className="thop-landing-main">
+        <div className="thop-landing-intro">
+          <div className="stage-eyebrow">{intro.tag}</div>
+          <h1>{intro.left}</h1>
+          <p>{intro.body}</p>
+        </div>
+        <div className="thop-landing-callout">
+          <div className="thop-landing-message">{intro.right.join(" ")}</div>
+          <strong>{intro.center}</strong>
+          <div className="thop-landing-protocol">{intro.sub}</div>
+          <EnquireButton className="pill fill">BEGIN YOUR JOURNEY <ArrowIcon /></EnquireButton>
+        </div>
+      </div>
+      <div className="hero-step-cards" role="group" aria-label="Explore the five THOP steps">
+        {SELECTABLE_HERO_STEPS.map((item, index) => (
+          <button key={item.center} type="button" onClick={() => selectStep(index + 1, true)}>
+            <PremiumStepLabel step={item} index={index + 1} />
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function ThopSteps({ canvasRef, spacer, stage, index, visible, selectStep, glassNavigation }: {
+  canvasRef: CanvasRef;
+  spacer: RefObject<HTMLDivElement | null>;
+  stage: RefObject<HTMLElement | null>;
+  index: number;
+  visible: boolean;
+  selectStep: (index: number, jump: boolean) => void;
+  glassNavigation: boolean;
+}) {
+  const step = HERO_STEPS[index] ?? HERO_STEPS[1];
+  const fade = visible ? "" : " is-out";
+  const cardsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = cardsRef.current;
+    const active = row?.querySelector<HTMLButtonElement>("button[aria-current]");
+    if (!row || !active) return;
+    const viewport = row.getBoundingClientRect();
+    const bounds = active.getBoundingClientRect();
+    if (bounds.left < viewport.left || bounds.right > viewport.right) {
+      row.scrollLeft += bounds.left - viewport.left - 12;
+    }
+  }, [index]);
+  return (
+    <div className="hero-scroll thop-steps-scroll" ref={spacer}>
+      <section id="thop-steps" className={`thop-steps-stage${glassNavigation ? " hero-stage-v2 hero-premium-cards thop-steps-with-cards" : ""}`} ref={stage} aria-label="The five THOP steps">
+        <div className={`thop-step-heading stage-copy${fade}`}>
+          <div className="stage-eyebrow">{step.tag}</div>
+          <h2>{step.left}</h2>
+        </div>
+        <div className="thop-step-figure">
+          <canvas ref={canvasRef} id="scene" aria-label="Rotating human figure" />
+        </div>
+        <div className={`thop-step-description stage-copy${fade}`}>
+          <h3>{step.right.join(" ")}</h3>
+          <p>{step.body}</p>
+        </div>
+        <div className={glassNavigation ? "hero-step-cards thop-step-cards" : "thop-step-control"} ref={cardsRef} role="group" aria-label="THOP steps">
+          {SELECTABLE_HERO_STEPS.map((item, i) => (
+            <button key={item.center} type="button" aria-label={item.cardLabel}
+              aria-current={index === i + 1 ? "step" : undefined} onClick={() => selectStep(i + 1, true)}>
+              {glassNavigation ? <PremiumStepLabel step={item} index={i + 1} /> : String(i + 1).padStart(2, "0")}
+            </button>
+          ))}
+        </div>
+        <div className="stage-progress" aria-hidden="true">
+          <i style={{ width: "var(--hero-scroll-progress, 0%)" }} />
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export function HeroV2({
   canvasRef,
   premiumCards,
@@ -294,13 +386,7 @@ export function HeroV2({
                 onClick={() => selectStep(stepIndex)}
               >
                 {premiumCards ? (
-                  <>
-                    <span className="hero-card-number">{String(stepIndex).padStart(2, "0")}</span>
-                    <span className="hero-card-art" aria-hidden="true" />
-                    <span className="hero-card-title">{item.cardLabel}</span>
-                    <span className="hero-card-description">{item.cardDescription}</span>
-                    <span className="hero-card-arrow" aria-hidden="true"><ArrowIcon /></span>
-                  </>
+                  <PremiumStepLabel step={item} index={stepIndex} />
                 ) : (
                   <>
                     <span>{String(stepIndex).padStart(2, "0")}</span>
@@ -346,7 +432,7 @@ export function JourneyIntro({ redesigned = false }: { redesigned?: boolean }) {
       </div>
       <div className={redesigned ? "journey-banner-copy" : undefined}>
         <p>THOP is how we work with every person. There are five steps. Each one builds on the one before. You always know where you are, and what comes next.</p>
-        <a className="pill" href="#scrollJourney">SEE THE FIVE STEPS <ArrowIcon /></a>
+        <a className="pill" href={redesigned ? "#thop-steps" : "#scrollJourney"}>SEE THE FIVE STEPS <ArrowIcon /></a>
       </div>
     </div>
   );

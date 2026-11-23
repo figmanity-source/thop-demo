@@ -9,6 +9,7 @@ export type HeroSceneControl = {
   targetIndex: number;
   progress: number;
   rotation: number;
+  storyVisible: boolean;
 };
 
 export type SceneRefs = {
@@ -178,6 +179,7 @@ export function useThopScenes(
   refs: SceneRefs,
   theme: Variant,
   heroControl?: RefObject<HeroSceneControl>,
+  humanStory = false,
 ) {
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState<"exit" | "enter">("enter");
@@ -206,6 +208,10 @@ export function useThopScenes(
     let previousFrame = 0;
     let wheelRotation = 0;
     let displayedStage = 0;
+    let turningStage = 0;
+    let turnProgress = 1;
+    let turnStart = 0;
+    let turnAngle = 0;
     let heroFade = 1;
     let renderedOpacity = 1;
     let pendingDiscoverModel: THREE.Group | null = null;
@@ -324,7 +330,7 @@ export function useThopScenes(
               }
 
               pendingDiscoverModel = scene;
-              if (displayedStage !== 1 || heroFade === 0) applyDiscoverModel();
+              if (humanStory || displayedStage !== 1 || heroFade === 0) applyDiscoverModel();
             })
             .catch((error: unknown) => {
               if (!disposed) console.warn("Discover model could not load; using the original sculpture.", error);
@@ -580,7 +586,7 @@ export function useThopScenes(
       const delta = previousFrame ? Math.min(t - previousFrame, 0.05) : 0;
       previousFrame = t;
       const mobile = window.innerWidth < 900;
-      if (hero && !hero.renderer.getContext().isContextLost()) {
+      if (hero && (!humanStory || heroControl?.current.storyVisible) && !hero.renderer.getContext().isContextLost()) {
         const aspect = window.innerWidth / Math.max(1, window.innerHeight);
         const visibleWidth = 2 * Math.tan((36 * Math.PI) / 360) * 9 * aspect;
         const fit = Math.max(0.32, (visibleWidth * (mobile ? 0.46 : 0.24)) / 4.9);
@@ -598,35 +604,50 @@ export function useThopScenes(
         const target = control?.targetIndex ?? storyTarget;
         const committed = control?.index ?? target;
 
-        // Keep one opaque sculpture in the depth buffer, and fade the composited canvas.
-        if (reduceHeroMotion) {
-          displayedStage = target;
-          heroFade = 1;
-          applyDiscoverModel();
-        } else if (target !== displayedStage || pendingDiscoverModel) {
-          heroFade = Math.max(0, heroFade - delta / 0.16);
-          if (heroFade === 0 && target === committed) {
-            applyDiscoverModel();
-            displayedStage = target;
+        if (humanStory) {
+          if (control?.storyVisible && committed !== turningStage) {
+            turningStage = committed;
+            turnStart = turnAngle % (2 * Math.PI);
+            turnProgress = 0;
           }
+          turnProgress = reduceHeroMotion ? 1 : Math.min(1, turnProgress + delta / .82);
+          const ease = turnProgress ** 2 * (3 - 2 * turnProgress);
+          turnAngle = turnStart + ease * 2 * Math.PI;
+          hero.group.position.set(0, 0, 0);
+          hero.group.scale.setScalar(mobile ? .91 : 1.21);
+          hero.group.rotation.set(.035, reduceHeroMotion ? 0 : turnAngle, 0);
+          heroStages.forEach(({ group }, index) => { group.visible = index === 1; });
         } else {
-          heroFade = Math.min(1, heroFade + delta / 0.28);
+          // Keep one opaque sculpture in the depth buffer, and fade the composited canvas.
+          if (reduceHeroMotion) {
+            displayedStage = target;
+            heroFade = 1;
+            applyDiscoverModel();
+          } else if (target !== displayedStage || pendingDiscoverModel) {
+            heroFade = Math.max(0, heroFade - delta / 0.16);
+            if (heroFade === 0 && target === committed) {
+              applyDiscoverModel();
+              displayedStage = target;
+            }
+          } else {
+            heroFade = Math.min(1, heroFade + delta / 0.28);
+          }
+          const opacity = heroFade * heroFade * (3 - 2 * heroFade);
+          if (opacity !== renderedOpacity) {
+            renderedOpacity = opacity;
+            heroCanvas?.style.setProperty("--hero-scene-fade", opacity.toFixed(4));
+          }
+          if (control) wheelRotation = THREE.MathUtils.damp(wheelRotation, control.rotation, 10, delta);
+          hero.group.position.set(0, mobile ? -0.42 : 0.06, 0);
+          hero.group.scale.setScalar(fit);
+          const scrollRotation = (control?.progress ?? 0) * Math.PI * 1.2;
+          hero.group.rotation.y = wheelRotation + (reduceHeroMotion ? 0.25 : t * 0.08 + mouseX * 0.35 + scrollRotation);
+          hero.group.rotation.x = reduceHeroMotion ? 0.1 : Math.sin(t * 0.15) * 0.1 - mouseY * 0.28;
+          heroStages.forEach((item, index) => {
+            item.group.visible = index === displayedStage;
+            if (!reduceHeroMotion && item.group.visible) item.group.rotation.y = t * (index % 2 ? 0.12 : -0.1);
+          });
         }
-        const opacity = heroFade * heroFade * (3 - 2 * heroFade);
-        if (opacity !== renderedOpacity) {
-          renderedOpacity = opacity;
-          heroCanvas?.style.setProperty("--hero-scene-fade", opacity.toFixed(4));
-        }
-        if (control) wheelRotation = THREE.MathUtils.damp(wheelRotation, control.rotation, 10, delta);
-        hero.group.position.set(0, mobile ? -0.42 : 0.06, 0);
-        hero.group.scale.setScalar(fit);
-        const scrollRotation = (control?.progress ?? 0) * Math.PI * 1.2;
-        hero.group.rotation.y = wheelRotation + (reduceHeroMotion ? 0.25 : t * 0.08 + mouseX * 0.35 + scrollRotation);
-        hero.group.rotation.x = reduceHeroMotion ? 0.1 : Math.sin(t * 0.15) * 0.1 - mouseY * 0.28;
-        heroStages.forEach((item, index) => {
-          item.group.visible = index === displayedStage;
-          if (!reduceHeroMotion && item.group.visible) item.group.rotation.y = t * (index % 2 ? 0.12 : -0.1);
-        });
         hero.resize();
         hero.renderer.render(hero.scene, hero.camera);
       }
@@ -689,7 +710,7 @@ export function useThopScenes(
       heroEnv?.dispose();
       environments.forEach((env) => env.dispose());
     };
-  }, [refs, theme, heroControl]);
+  }, [refs, theme, heroControl, humanStory]);
 
   return { step, phase, status };
 }
