@@ -1934,7 +1934,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   width: 100%;
   min-height: clamp(570px, 42.5vw, 900px);
   padding: clamp(64px, 5.5vw, 118px) 6.25% clamp(84px, 8vw, 165px);
-  background: #121212 !important;
   color: #f7f7f7;
   scroll-margin-top: 60px;
 }
@@ -2067,7 +2066,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   #home-content #discover.discover-showcase {
     min-height: 0;
     padding: 60px var(--site-inset) 76px;
-    background-position: 51% center !important;
   }
   .discover-showcase .discover-description { max-width: 100%; }
   .discover-benefits { grid-template-columns: minmax(0, 1fr); }
@@ -2080,11 +2078,9 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 
 /* Home V2 DOX treatment overview */
 #home-content #dox.dox-showcase {
-  --dox-art: url("/images/dox-luminous-curves.png");
   min-height: clamp(620px, 42.5vw, 880px);
   justify-content: flex-start;
   padding: clamp(44px, 3.1vw, 76px) 5.2% clamp(48px, 3.3vw, 82px) !important;
-  background: #121212 var(--dox-art) center / cover no-repeat !important;
 }
 #dox.dox-showcase::before { display: none; }
 #dox.dox-showcase > .section-head {
@@ -2128,16 +2124,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   background: linear-gradient(145deg, #ffffff13, #ffffff05 55%, #ffffff17), #181818a6;
   backdrop-filter: blur(14px);
   box-shadow: inset 0 1px #ffffff24, inset 0 0 24px #ffffff0d, 0 4px 26px #0004;
-}
-.dox-glass-card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 46%;
-  background: var(--dox-art) right center / auto 130%;
-  mask-image: linear-gradient(90deg, transparent, #000 75%);
-  opacity: .5;
-  pointer-events: none;
 }
 .dox-glass-card > div { min-width: 0; }
 #dox.dox-showcase .dox-glass-card .section-head { margin-bottom: 12px; }
@@ -2186,7 +2172,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   #home-content #dox.dox-showcase {
     min-height: 0;
     padding-inline: var(--site-inset) !important;
-    background-position: 48% center !important;
   }
   .dox-showcase-grid { grid-template-columns: minmax(0, 1fr); }
   .dox-detail { grid-template-columns: auto minmax(0, 1fr); align-items: start; margin-block-end: 14px; }
@@ -2198,7 +2183,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 #home-content #how-cellution.cellution-showcase {
   min-height: 0;
   padding: clamp(44px, 3vw, 72px) 5.7% clamp(44px, 3vw, 72px) !important;
-  background: #121212 url("/images/cellution-orbital-curves.png") center / cover no-repeat !important;
   scroll-margin-top: 78px;
 }
 #how-cellution.cellution-showcase::before { display: none; }
@@ -2292,7 +2276,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 @media (max-width: 780px) {
   #home-content #how-cellution.cellution-showcase {
     padding-inline: var(--site-inset) !important;
-    background-position: 54% center !important;
   }
   .cellution-showcase-columns { grid-template-columns: minmax(0, 1fr); }
   .cellution-showcase-areas { padding: 20px 0 0; border-inline-start: 0; border-top: 1px solid #ffffff42; }
@@ -2373,10 +2356,8 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 
 /* Home V2 Biological Twin comparison */
 #home-content #biology.biology-showcase {
-  --biology-art: url("/images/biology-luminous-curves.png");
   min-height: 0;
   padding: clamp(44px, 3vw, 70px) 5% clamp(48px, 4.25vw, 90px) !important;
-  background: #121212 var(--biology-art) center / cover no-repeat !important;
   scroll-margin-top: 78px;
 }
 #biology.biology-showcase::before { display: none; }
@@ -2420,17 +2401,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   backdrop-filter: blur(14px);
   box-shadow: inset 0 1px 2px #ffffff58, inset 0 0 24px #ffffff1c, 0 2px 16px #ffffff13;
 }
-.biology-snapshot::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto 38%;
-  height: 105px;
-  background: var(--biology-art) right bottom / cover no-repeat;
-  opacity: .58;
-  mask-image: linear-gradient(90deg, transparent, #000 50%);
-  pointer-events: none;
-}
 .biology-snapshot h3 {
   display: flex;
   align-items: center;
@@ -2473,7 +2443,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 @media (max-width: 600px) {
   #home-content #biology.biology-showcase {
     padding-inline: var(--site-inset) !important;
-    background-position: 52% center !important;
   }
   .biology-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .biology-areas li:nth-child(odd) { border-inline-start: 0; }
@@ -2482,12 +2451,10 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 
 /* Home V2 FAQ */
 #home-content #faq.faq-showcase {
-  --faq-art: url("/images/biology-luminous-curves.png");
   --faq-icon-size: clamp(38px, 3.25vw, 62px);
   --faq-row-inset: clamp(14px, 1.7vw, 34px);
   --faq-row-gap: clamp(12px, 1.35vw, 27px);
   padding: clamp(44px, 3vw, 72px) 5.85% clamp(62px, 5.4vw, 110px) !important;
-  background: #121212 var(--faq-art) center / cover no-repeat !important;
   scroll-margin-top: 78px;
 }
 #faq.faq-showcase::before { display: none; }
@@ -2526,17 +2493,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 #faq .faq-accordion details[open] {
   border-color: #ffffff70;
   box-shadow: inset 0 0 20px #ffffff2e, 0 0 15px #ffffff36;
-}
-.faq-accordion details[open]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto 45%;
-  height: 72px;
-  background: var(--faq-art) right bottom / cover no-repeat;
-  opacity: .5;
-  mask-image: linear-gradient(90deg, transparent, #000);
-  pointer-events: none;
 }
 .faq-accordion summary {
   display: grid;
@@ -2579,7 +2535,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 @media (max-width: 700px) {
   #home-content #faq.faq-showcase {
     padding-inline: var(--site-inset) !important;
-    background-position: 51% center !important;
   }
   #faq .faq-accordion .body { padding-inline: var(--faq-row-inset); }
 }
@@ -2597,7 +2552,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   min-height: clamp(440px, 33.33vw, 780px);
   gap: clamp(32px, 5vw, 105px);
   padding: clamp(66px, 8vw, 165px) 7.65% !important;
-  background: #12161b url("/images/thop-wave-ribbons.png") center / cover no-repeat !important;
 }
 .journey-banner-title, .journey-banner-copy { min-width: 0; }
 #journey.journey-banner .eyebrow {
@@ -2652,7 +2606,6 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
     min-height: 0;
     gap: 30px;
     padding: clamp(56px, 8vw, 84px) var(--site-inset) !important;
-    background-position: 49% center !important;
   }
   .journey-banner-copy { padding-inline-start: 18px; }
 }
@@ -2810,14 +2763,26 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 }
 
 /* Static landing and the dedicated THOP step sequence */
-#top.thop-landing {
+#top:is(.thop-landing, .page-hero) {
   min-height: 100svh;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
   padding: clamp(105px, 14vh, 160px) var(--site-inset) 66px;
   background: var(--grad-cinematic) !important;
 }
+#top.thop-landing { grid-template-rows: minmax(min-content, 1fr) auto; }
+#top.page-hero { align-items: stretch; }
+#top.page-hero .thop-landing-main { padding-bottom: 0; }
+#top.page-hero h1 { max-width: 100%; overflow-wrap: anywhere; }
+.page-hero-callout .thop-landing-message { max-width: 32ch; margin: 0 auto; line-height: 1.45; }
 #top.thop-landing::after { display: none; }
+
+#home-content:has(> #top.thop-landing) > :is(section, .journey-intro) {
+  background: var(--grad-cinematic) !important;
+}
+#home-content:has(> #top.thop-landing) > #centre > :is(.architecture, .centre-copy) {
+  background: transparent !important;
+}
+
 .thop-landing-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
@@ -2850,7 +2815,8 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   letter-spacing: -.08em;
 }
 .thop-landing-protocol { font-size: clamp(10px, 1vw, 15px); letter-spacing: .18em; color: var(--text-secondary); }
-.site #top.thop-landing .thop-landing-callout .pill {
+.site #top.thop-landing .thop-landing-intro .pill,
+.site #top.page-hero .thop-landing-callout .pill {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -2858,6 +2824,10 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   padding-inline: clamp(22px, 2.7vw, 42px);
   margin-top: 26px;
   box-shadow: 0 0 20px #ffffff35;
+}
+.site #top.thop-landing .thop-landing-intro .pill {
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 600;
 }
 #top.thop-landing .hero-step-cards {
   position: relative;
@@ -2929,7 +2899,7 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 }
 .thop-step-control button[aria-current] { color: var(--text-primary); border-color: var(--text-primary); }
 @media (max-width: 850px) {
-  #top.thop-landing { padding-top: 108px; }
+  #top:is(.thop-landing, .page-hero) { padding-top: 108px; }
   .thop-landing-main { gap: 24px; }
   .thop-landing-intro h1 { font-size: clamp(34px, 6vw, 54px); }
   .thop-landing-callout strong { font-size: clamp(68px, 16vw, 115px); }
@@ -2950,7 +2920,8 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   .thop-landing-main { text-align: center; }
   .thop-landing-intro h1 { margin: 10px 0 12px; }
   .thop-landing-intro p { margin: 0; }
-  .site #top.thop-landing .thop-landing-callout .pill { min-height: 44px; margin-top: 14px; }
+  .site #top.thop-landing .thop-landing-intro .pill,
+  .site #top.page-hero .thop-landing-callout .pill { min-height: 44px; margin-top: 14px; }
   .thop-step-description p { font-size: 13px; }
 }
 

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { EnquireButton } from "./EnquireButton";
+import { ArrowIcon } from "./icons";
 import { hrefFor } from "./paths";
 import type { Variant } from "./types";
 
@@ -39,12 +41,15 @@ export function PageHero({
 }) {
   return (
     <section className="page-hero" id="top">
-      <div className="page-hero-copy">
-        <div className="eyebrow motion-eyebrow">{eyebrow}</div>
-        <h1 className="display motion-heading">
-          <Lines lines={title} />
-        </h1>
-        {lede ? <p className="body">{lede}</p> : null}
+      <div className="thop-landing-main">
+        <div className="thop-landing-intro">
+          {eyebrow ? <div className="stage-eyebrow">{eyebrow}</div> : null}
+          <h1>{title.join(" ")}</h1>
+        </div>
+        <div className="thop-landing-callout page-hero-callout">
+          {lede ? <p className="thop-landing-message">{lede}</p> : null}
+          <EnquireButton className="pill fill">BEGIN YOUR JOURNEY <ArrowIcon /></EnquireButton>
+        </div>
       </div>
     </section>
   );

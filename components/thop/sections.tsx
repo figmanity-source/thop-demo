@@ -225,12 +225,12 @@ export function LandingHero({ selectStep }: { selectStep: (index: number, jump: 
           <div className="stage-eyebrow">{intro.tag}</div>
           <h1>{intro.left}</h1>
           <p>{intro.body}</p>
+          <EnquireButton className="pill fill">BEGIN YOUR JOURNEY <ArrowIcon /></EnquireButton>
         </div>
         <div className="thop-landing-callout">
           <div className="thop-landing-message">{intro.right.join(" ")}</div>
           <strong>{intro.center}</strong>
           <div className="thop-landing-protocol">{intro.sub}</div>
-          <EnquireButton className="pill fill">BEGIN YOUR JOURNEY <ArrowIcon /></EnquireButton>
         </div>
       </div>
       <div className="hero-step-cards" role="group" aria-label="Explore the five THOP steps" data-lenis-prevent-horizontal="">
