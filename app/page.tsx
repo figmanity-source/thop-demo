@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HomePage variant="dark" />;
+  return <HomePage variant="dark" interactive />;
 }

@@ -13,9 +13,9 @@ export function Header({ variant }: { variant: Variant }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const canonical = canonicalPath(pathname);
-  const current = canonical === "/members" ? "/member-login" : canonical === "/bioblueprint" ? "/pathways" : canonical;
+  const current = canonical === "/home-v2" ? "/" : canonical === "/members" ? "/member-login" : canonical === "/bioblueprint" ? "/pathways" : canonical;
   const home = hrefFor("/", variant);
-  const onHome = current === "/" || current === "/home-v2";
+  const onHome = current === "/";
   const toggleRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const highlightRef = useRef<HTMLSpanElement>(null);

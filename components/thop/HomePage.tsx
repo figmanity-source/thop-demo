@@ -11,7 +11,7 @@ function useHeroSelection() {
   const lenis = useLenis();
   const spacer = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLElement>(null);
-  const sceneControl = useRef<HeroSceneControl>({ index: 0, storyIndex: 0, progress: 0, rotation: 0, interactive: false });
+  const sceneControl = useRef<HeroSceneControl>({ index: 0, targetIndex: 0, progress: 0, rotation: 0 });
   const manual = useRef<number | null>(null);
   const preview = useRef<number | null>(null);
   const wheelStep = useRef<number | null>(null);
@@ -47,11 +47,10 @@ function useHeroSelection() {
       const storyIndex = Math.min(HERO_STAGE_COUNT - 1, base + Number(advance));
       const override = preview.current ?? manual.current ?? wheelStep.current;
       control.progress = nextProgress;
-      control.storyIndex = storyIndex;
-      control.interactive = override !== null;
       const next = override ?? storyIndex;
       if (next === target) return;
       target = next;
+      control.targetIndex = next;
       window.clearTimeout(transition);
       const commit = () => {
         control.index = next;

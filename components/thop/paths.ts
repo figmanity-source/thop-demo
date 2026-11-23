@@ -2,7 +2,6 @@ import type { Variant } from "./types";
 
 export const MENU = [
   { path: "/", label: "THOP" },
-  { path: "/home-v2", label: "Home V2" },
   { path: "/pathways", label: "Pathways" },
   { path: "/science", label: "Science" },
   { path: "/your-journey", label: "Your Journey" },

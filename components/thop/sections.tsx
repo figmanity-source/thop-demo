@@ -241,7 +241,7 @@ export function HeroV2({
   }, [index]);
 
   return (
-    <div className="hero-scroll" ref={spacer}>
+    <div className="hero-scroll hero-scroll-interactive" ref={spacer}>
       <section className={`hero hero-stage hero-stage-v2${premiumCards ? " hero-premium-cards" : ""}`} id="top" ref={stage}>
         <canvas ref={canvasRef} id="scene" aria-label="Metallic biological sculpture" />
         <div className={`stage-copy stage-left${fadeClass}`}>

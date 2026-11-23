@@ -1,7 +1,5 @@
 export type Variant = "dark" | "light";
 
-/** Local progress inside a hero step where the center sculpture starts scaling off-screen. */
-export const HERO_EXIT_START = 0.5;
 /** Local progress where the copy swaps to the sculpture that is arriving in the center. */
 export const HERO_COPY_SWAP = 0.76;
 

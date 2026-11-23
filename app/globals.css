@@ -477,12 +477,12 @@ footer{padding-left:var(--site-inset)!important;padding-right:var(--site-inset)!
 
 /* Hero sculpture stays inside the hero. It does not travel between sections. */
 #top{position:relative!important;isolation:isolate!important;overflow:hidden!important}
-#top #scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;opacity:1!important;display:block!important;mix-blend-mode:normal!important;pointer-events:none!important;background:transparent!important}
+#top #scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;opacity:var(--hero-scene-fade,1)!important;display:block!important;mix-blend-mode:normal!important;pointer-events:none!important;background:transparent!important}
 #top:after{z-index:2!important;pointer-events:none!important;background:linear-gradient(90deg,#111112 0%,#111112e8 25%,#11111222 75%,transparent)!important}
 #top .hero-inner{position:relative!important;z-index:3!important}
 #top .hero-rail{position:absolute!important;z-index:3!important;bottom:35px}
 @media(max-width:700px){
- #top #scene{opacity:.85!important}
+ #top #scene{opacity:calc(.85 * var(--hero-scene-fade,1))!important}
  #top:after{background:linear-gradient(90deg,#111112f5 0%,#111112d9 32%,#11111222 95%)!important}
 }
 
@@ -767,6 +767,7 @@ html.enquiry-open,html.enquiry-open body{overflow:hidden;overscroll-behavior:non
 
 /* Full-viewport THOP stage. Each step keeps its sculpture in the center, then scales it off-screen. */
 .hero-scroll{height:680vh;position:relative}
+.hero-scroll.hero-scroll-interactive{height:calc(100svh + clamp(540px,85svh,740px))}
 #top.hero-stage{
   position:sticky!important;
   top:0!important;
@@ -782,8 +783,8 @@ html.enquiry-open,html.enquiry-open body{overflow:hidden;overscroll-behavior:non
 }
 #top.hero-stage:after{display:none!important;background:transparent!important}
 #top.hero-stage #scene{z-index:1!important}
-.stage-copy{position:absolute;z-index:5;top:30%;width:26%;transition:opacity .45s ease,transform .45s ease}
-.stage-copy.is-out{opacity:0;transform:translateY(16px)}
+.stage-copy{position:absolute;z-index:5;top:30%;width:26%;transition:opacity .36s ease,transform .36s ease}
+.stage-copy.is-out{opacity:0;transform:translateY(6px);transition-duration:.18s}
 .stage-left{left:4%}
 .stage-right{right:8%;text-align:right}
 .stage-eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent-primary);text-transform:uppercase;margin-bottom:20px}
@@ -1500,7 +1501,7 @@ footer strong,.footer-links a{color:var(--text-primary)!important}
   bottom: max(6%, var(--hero-card-clearance));
   transition: opacity .45s ease;
 }
-#top.hero-stage-v2 .stage-center.is-out { opacity: 0; }
+#top.hero-stage-v2 .stage-center.is-out { opacity: 0; transition-duration: .18s; }
 #top.hero-stage-v2 .stage-hint {
   bottom: var(--hero-card-clearance);
   left: max(3%, 76px);

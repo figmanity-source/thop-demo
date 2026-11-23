@@ -2,14 +2,13 @@
 
 import { useEffect, useState, type RefObject } from "react";
 import * as THREE from "three";
-import { HERO_EXIT_START, type Variant } from "./types";
+import { HERO_COPY_SWAP, type Variant } from "./types";
 
 export type HeroSceneControl = {
   index: number;
-  storyIndex: number;
+  targetIndex: number;
   progress: number;
   rotation: number;
-  interactive: boolean;
 };
 
 export type SceneRefs = {
@@ -77,11 +76,6 @@ function studioEnvironment(renderer: THREE.WebGLRenderer, theme: Variant) {
   });
   pmrem.dispose();
   return target.texture;
-}
-
-function smoothstep(edge0: number, edge1: number, value: number) {
-  const t = Math.min(1, Math.max(0, (value - edge0) / Math.max(0.0001, edge1 - edge0)));
-  return t * t * (3 - 2 * t);
 }
 
 function disposeTree(root: THREE.Object3D) {
@@ -211,7 +205,30 @@ export function useThopScenes(
     const heroSpacer = heroCanvas?.closest<HTMLElement>(".hero-scroll");
     let previousFrame = 0;
     let wheelRotation = 0;
-    let interactiveUntil = 0;
+    let displayedStage = 0;
+    let heroFade = 1;
+    let renderedOpacity = 1;
+    let pendingDiscoverModel: THREE.Group | null = null;
+
+    const applyDiscoverModel = () => {
+      const scene = pendingDiscoverModel;
+      if (!scene) return;
+      pendingDiscoverModel = null;
+      const discover = heroStages[1];
+      scene.traverse((object) => {
+        if (object instanceof THREE.Mesh) {
+          object.material.dispose();
+          object.material = discover.material;
+        }
+      });
+      for (const child of [...discover.group.children]) {
+        if (child instanceof THREE.Mesh) child.geometry.dispose();
+        discover.group.remove(child);
+      }
+      discover.material.roughness = 0.24;
+      discover.material.metalness = 0.82;
+      discover.group.add(scene);
+    };
 
     const compact = window.innerWidth < 900;
     try {
@@ -225,7 +242,7 @@ export function useThopScenes(
         hero.mat.clearcoat = 0.45;
         hero.mat.clearcoatRoughness = 0.08;
         hero.mat.envMapIntensity = theme === "light" ? 0.42 : 1.65;
-        hero.mat.transparent = true;
+        hero.mat.transparent = false;
         hero.mat.opacity = 1;
         hero.mat.depthWrite = true;
         hero.renderer.toneMappingExposure = theme === "light" ? 0.98 : 1.32;
@@ -238,8 +255,6 @@ export function useThopScenes(
             return hero!.mat;
           }
           const material = hero!.mat.clone();
-          material.opacity = 0;
-          material.depthWrite = false;
           return material;
         };
         const addStage = (build: (add: (geometry: THREE.BufferGeometry, x?: number, y?: number, z?: number) => THREE.Mesh) => void) => {
@@ -252,7 +267,7 @@ export function useThopScenes(
             return mesh;
           };
           build(add);
-          group.visible = material.opacity > 0;
+          group.visible = heroStages.length === 0;
           hero!.group.add(group);
           heroStages.push({ group, material });
         };
@@ -300,7 +315,6 @@ export function useThopScenes(
         environments.push(hero);
 
         if (heroControl && theme === "dark") {
-          const discover = heroStages[1];
           void import("three/addons/loaders/GLTFLoader.js")
             .then(({ GLTFLoader }) => new GLTFLoader().loadAsync("/models/tesla-bot.glb"))
             .then(({ scene }) => {
@@ -309,19 +323,8 @@ export function useThopScenes(
                 return;
               }
 
-              scene.traverse((object) => {
-                if (object instanceof THREE.Mesh) {
-                  object.material.dispose();
-                  object.material = discover.material;
-                }
-              });
-              for (const child of [...discover.group.children]) {
-                if (child instanceof THREE.Mesh) child.geometry.dispose();
-                discover.group.remove(child);
-              }
-              discover.material.roughness = 0.24;
-              discover.material.metalness = 0.82;
-              discover.group.add(scene);
+              pendingDiscoverModel = scene;
+              if (displayedStage !== 1 || heroFade === 0) applyDiscoverModel();
             })
             .catch((error: unknown) => {
               if (!disposed) console.warn("Discover model could not load; using the original sculpture.", error);
@@ -591,45 +594,37 @@ export function useThopScenes(
         const count = Math.max(heroStages.length, 1);
         const scaled = heroProgress * count;
         const active = Math.min(count - 1, Math.floor(Math.min(scaled, count - 0.0001)));
-        const local = scaled - active;
-        const override = control && (control.interactive || control.index !== control.storyIndex) ? control.index : null;
-        if (override !== null) interactiveUntil = t + 0.35;
-        const blend = !reduceHeroMotion && t < interactiveUntil;
-        const exiting = override === null && !reduceHeroMotion && active < count - 1 ? smoothstep(HERO_EXIT_START, 1, local) : 0;
+        const storyTarget = Math.min(count - 1, active + Number(!reduceHeroMotion && scaled - active >= HERO_COPY_SWAP));
+        const target = control?.targetIndex ?? storyTarget;
+        const committed = control?.index ?? target;
+
+        // Keep one opaque sculpture in the depth buffer, and fade the composited canvas.
+        if (reduceHeroMotion) {
+          displayedStage = target;
+          heroFade = 1;
+          applyDiscoverModel();
+        } else if (target !== displayedStage || pendingDiscoverModel) {
+          heroFade = Math.max(0, heroFade - delta / 0.16);
+          if (heroFade === 0 && target === committed) {
+            applyDiscoverModel();
+            displayedStage = target;
+          }
+        } else {
+          heroFade = Math.min(1, heroFade + delta / 0.28);
+        }
+        const opacity = heroFade * heroFade * (3 - 2 * heroFade);
+        if (opacity !== renderedOpacity) {
+          renderedOpacity = opacity;
+          heroCanvas?.style.setProperty("--hero-scene-fade", opacity.toFixed(4));
+        }
         if (control) wheelRotation = THREE.MathUtils.damp(wheelRotation, control.rotation, 10, delta);
         hero.group.position.set(0, mobile ? -0.42 : 0.06, 0);
         hero.group.scale.setScalar(fit);
-        hero.group.rotation.y = wheelRotation + (reduceHeroMotion ? 0.25 : t * 0.08 + mouseX * 0.35);
+        const scrollRotation = (control?.progress ?? 0) * Math.PI * 1.2;
+        hero.group.rotation.y = wheelRotation + (reduceHeroMotion ? 0.25 : t * 0.08 + mouseX * 0.35 + scrollRotation);
         hero.group.rotation.x = reduceHeroMotion ? 0.1 : Math.sin(t * 0.15) * 0.1 - mouseY * 0.28;
         heroStages.forEach((item, index) => {
-          let weight = 0;
-          let objectScale = 0.14;
-          if (override !== null) {
-            weight = Number(index === override);
-            objectScale = 1;
-          } else if (index === active) {
-            weight = 1 - smoothstep(0.28, 0.72, exiting);
-            objectScale = 1 + exiting * exiting * 8.4;
-          } else if (index === active + 1 && exiting > 0) {
-            weight = smoothstep(0.08, 0.72, exiting);
-            objectScale = 0.14 + 0.86 * (1 - (1 - exiting) ** 3);
-          }
-          if (blend) {
-            weight = THREE.MathUtils.damp(item.material.opacity, weight, 15, delta);
-            objectScale = THREE.MathUtils.damp(item.group.scale.x, objectScale, 22, delta);
-          }
-          const arriving = override === null
-            ? index === active + 1 && weight > 0.02
-            : index === override && weight < 0.98;
-          item.material.opacity = weight;
-          item.material.depthTest = !arriving;
-          item.material.depthWrite = !arriving && weight > 0.92;
-          item.group.scale.setScalar(objectScale);
-          item.group.visible = weight > 0.02;
-          const order = arriving ? 2 : 1;
-          item.group.traverse((object) => {
-            object.renderOrder = order;
-          });
+          item.group.visible = index === displayedStage;
           if (!reduceHeroMotion && item.group.visible) item.group.rotation.y = t * (index % 2 ? 0.12 : -0.1);
         });
         hero.resize();
@@ -683,6 +678,8 @@ export function useThopScenes(
 
     return () => {
       disposed = true;
+      if (pendingDiscoverModel) disposeTree(pendingDiscoverModel);
+      heroCanvas?.style.removeProperty("--hero-scene-fade");
       window.cancelAnimationFrame(frame);
       window.clearTimeout(copyTimer);
       window.removeEventListener("scroll", updateJourney);
