@@ -74,8 +74,8 @@ export function HealthspanSection({ pill }: {
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: root,
-          start: mobile ? "top 80%" : "top top",
-          end: mobile ? (pillProgress ? "top 15%" : "bottom 70%") : (pillProgress ? "+=95%" : "+=130%"),
+          start: mobile ? (pillProgress ? "top 90%" : "top 80%") : "top top",
+          end: mobile ? (pillProgress ? "top top" : "bottom 70%") : (pillProgress ? "+=165%" : "+=130%"),
           pin: !mobile,
           scrub: pillProgress ? .35 : 1,
           anticipatePin: 1,
@@ -98,9 +98,9 @@ export function HealthspanSection({ pill }: {
         timeline.to(solids, { opacity: 1, duration: 0.35 }, 0.5);
       }
       timeline.to(marks, { opacity: 0.8, duration: 0.2 }, 0.72);
-      timeline.to(life, { scaleX: 1, duration: pillProgress ? .22 : .28 }, pillProgress ? .55 : .62);
-      timeline.to(health, { scaleX: 1, duration: pillProgress ? .18 : .28 }, pillProgress ? .61 : .74);
-      timeline.to(gap, { opacity: 1, duration: pillProgress ? .09 : .16 }, pillProgress ? .71 : .88);
+      timeline.to(life, { scaleX: 1, duration: pillProgress ? .19 : .28 }, pillProgress ? .60 : .62);
+      timeline.to(health, { scaleX: 1, duration: pillProgress ? .16 : .28 }, pillProgress ? .65 : .74);
+      timeline.to(gap, { opacity: 1, duration: pillProgress ? .08 : .16 }, pillProgress ? .73 : .88);
     };
 
     let alive = true;

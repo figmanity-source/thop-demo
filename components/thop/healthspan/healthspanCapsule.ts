@@ -48,6 +48,10 @@ export function createHealthspanCapsule(root: THREE.Group, material: THREE.MeshP
     emissive: 0xbcc0c7, emissiveIntensity: .12,
   });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.11, .011, 8, 96), ringMaterial);
+  const orbitMaterial = new THREE.MeshBasicMaterial({
+    color: 0xe8eaec, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide,
+  });
+  ring.add(new THREE.Mesh(new THREE.RingGeometry(.97, 1.108, 96), orbitMaterial));
   const particles = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), material, 20);
   particles.frustumCulled = false;
   particles.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -62,10 +66,10 @@ export function createHealthspanCapsule(root: THREE.Group, material: THREE.MeshP
     pointerX: number; pointerY: number;
   }) => {
     const phase = (start: number, end: number) => smootherstep(progress, start, end);
-    const focus = phase(.15, .3);
-    const open = phase(.3, .55);
-    const reveal = phase(.35, .55);
-    const settle = phase(.75, 1);
+    const focus = phase(.17, .37);
+    const open = phase(.37, .62);
+    const reveal = phase(.42, .65);
+    const settle = phase(.66, .86);
     const entrance = phase(0, .15);
     const separation = open * (compact ? .48 : .62);
     const ambient = reduced ? 0 : time;
@@ -84,8 +88,9 @@ export function createHealthspanCapsule(root: THREE.Group, material: THREE.MeshP
     // Keep the open shell tips in frame without changing the camera or section layout.
     root.scale.setScalar(Math.min(1.30 - .18 * open, aspect * (1.4 - .12 * open)) * (.89 + .11 * entrance));
 
-    ring.visible = progress > .19;
-    ringMaterial.opacity = .45 * phase(.19, .31);
+    ring.visible = progress > .21;
+    ringMaterial.opacity = .45 * phase(.21, .37);
+    orbitMaterial.opacity = .13 * phase(.25, .55);
     ring.scale.setScalar(compact ? .8 : 1);
     ring.rotation.set(1.05 + Math.sin(ambient * .42) * .22, .21 + progress * .8, ambient * .21);
     glow.intensity = reveal * .52;
