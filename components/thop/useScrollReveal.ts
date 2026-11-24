@@ -8,8 +8,10 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>) {
     if (!scope) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const elements = [...scope.querySelectorAll<HTMLElement>(".motion-heading,.motion-eyebrow")];
-    const reveals = [...scope.querySelectorAll<HTMLElement>(".reveal")];
+    const elements = [...scope.querySelectorAll<HTMLElement>(".motion-heading,.motion-eyebrow")]
+      .filter((element) => !element.closest(".cinematic-chapters"));
+    const reveals = [...scope.querySelectorAll<HTMLElement>(".reveal")]
+      .filter((element) => !element.closest(".cinematic-chapters"));
     let raf = 0;
 
     const clamp = (value: number) => Math.min(1, Math.max(0, value));

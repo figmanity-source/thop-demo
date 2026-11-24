@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type RefObject } from "react";
 import * as THREE from "three";
+import { makeChapterSculpture, type ChapterSculpture } from "./chapterSculptures";
+import type { ChapterProgress } from "./useCinematicChapters";
 import { createContinuumInfographic } from "./continuumInfographic";
 import { createHealthspanCapsule } from "./healthspan/healthspanCapsule";
 import { HERO_COPY_SWAP, type Variant } from "./types";
@@ -25,6 +27,9 @@ export type SceneRefs = {
   cell: RefObject<HTMLCanvasElement | null>;
   continuum: RefObject<HTMLCanvasElement | null>;
   centre: RefObject<HTMLCanvasElement | null>;
+  opening: RefObject<HTMLCanvasElement | null>;
+  assessment: RefObject<HTMLCanvasElement | null>;
+  preparation: RefObject<HTMLCanvasElement | null>;
 };
 
 type SceneEnv = {
@@ -37,7 +42,7 @@ type SceneEnv = {
   dispose: () => void;
 };
 
-type ExtraKind = "testOne" | "testTwo" | "testThree" | "twin" | "cell" | "continuum" | "centre" | "healthspan";
+type ExtraKind = ChapterSculpture | "testOne" | "testTwo" | "testThree" | "twin" | "cell" | "continuum" | "healthspan";
 
 const HUMAN_TILT = .035;
 const HUMAN_FRONT_ANGLE = THREE.MathUtils.degToRad(36);
@@ -190,6 +195,7 @@ export function useThopScenes(
   heroControl?: RefObject<HeroSceneControl>,
   humanStory = false,
   healthspanProgress?: RefObject<number>,
+  chapterProgress?: RefObject<ChapterProgress>,
 ) {
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState<"exit" | "enter">("enter");
@@ -441,13 +447,21 @@ export function useThopScenes(
       }
     }
 
-    const extras: Array<{ env: SceneEnv; kind: ExtraKind; canvas: HTMLCanvasElement }> = [];
+    const extras: Array<{
+      env: SceneEnv; kind: ExtraKind; canvas: HTMLCanvasElement;
+      lighting?: THREE.WebGLRenderTarget; animate?: ReturnType<typeof makeChapterSculpture>;
+      chapter?: string; stillSize?: string;
+    }> = [];
     const visible = new Set<HTMLCanvasElement>();
 
     const addExtra = (canvas: HTMLCanvasElement | null, kind: ExtraKind) => {
       if (!canvas) return;
+      let pending: SceneEnv | undefined;
+      let lighting: THREE.WebGLRenderTarget | undefined;
+      const chapter = kind === "opening" ? "why" : canvas.closest("section")?.id;
       try {
         const env = makeScene(canvas, window.innerWidth < 900, theme);
+        pending = env;
         if (kind === "healthspan") {
           pillEnvironment = studioEnvironment(env.renderer, theme);
           env.scene.environment = pillEnvironment.texture;
@@ -456,8 +470,17 @@ export function useThopScenes(
           extras.push({ env, kind, canvas });
           return;
         }
-        if (heroEnv) env.scene.environment = heroEnv.texture;
-        environments.push(env);
+        if (chapterProgress) {
+          lighting = studioEnvironment(env.renderer, theme);
+          env.scene.environment = lighting.texture;
+          if (kind === "opening" || kind === "assessment" || kind === "preparation" || kind === "centre") {
+            const animate = makeChapterSculpture(kind, env.group, env.mat);
+            if (kind === "opening") env.renderer.toneMappingExposure = 1.07;
+            extras.push({ env, kind, canvas, lighting, animate, chapter });
+            environments.push(env);
+            return;
+          }
+        } else if (heroEnv) env.scene.environment = heroEnv.texture;
         const chrome = env.mat;
         const darkMetal = new THREE.MeshPhysicalMaterial({
           color: theme === "light" ? 0x2c2e32 : 0x3a3c40,
@@ -554,20 +577,26 @@ export function useThopScenes(
           }
           mesh(new THREE.IcosahedronGeometry(0.75, 3), glass);
         }
-        extras.push({ env, kind, canvas });
+        extras.push({ env, kind, canvas, lighting, chapter });
+        environments.push(env);
       } catch (error) {
+        pending?.dispose();
+        lighting?.dispose();
+        if (kind === "opening" || kind === "assessment" || kind === "preparation") canvas.hidden = true;
         console.warn("Section 3D fallback:", kind, error);
       }
     };
 
     const queued = new Map<HTMLCanvasElement, ExtraKind>();
     const mounted = new Set<HTMLCanvasElement>();
+    const onScreen = new Set<HTMLCanvasElement>();
     const releaseExtra = (canvas: HTMLCanvasElement) => {
       const index = extras.findIndex((item) => item.canvas === canvas);
       if (index < 0) return;
       const [item] = extras.splice(index, 1);
       const envIndex = environments.indexOf(item.env);
       if (envIndex >= 0) environments.splice(envIndex, 1);
+      item.lighting?.dispose();
       if (item.kind === "healthspan") {
         pillEnvironment?.dispose();
         pillEnvironment = undefined;
@@ -585,7 +614,8 @@ export function useThopScenes(
       const kind = queued.get(canvas);
       if (!kind) return;
       while (mounted.size >= capacity) {
-        const victim = extras.find((item) => item.canvas !== canvas && !visible.has(item.canvas));
+        const protectedCanvases = chapterProgress && onScreen.has(canvas) ? onScreen : visible;
+        const victim = extras.find((item) => item.canvas !== canvas && !protectedCanvases.has(item.canvas));
         if (!victim) break;
         releaseExtra(victim.canvas);
       }
@@ -595,6 +625,22 @@ export function useThopScenes(
       if (extras.length > before) mounted.add(canvas);
     };
 
+    const reconcileChapterScenes = () => {
+      // Visible artwork takes precedence over canvases merely inside the preload margin.
+      const capacity = Math.max(2, Math.min(4, onScreen.size));
+      onScreen.forEach((canvas) => ensureExtra(canvas, capacity));
+      visible.forEach((canvas) => {
+        if (mounted.size < capacity) ensureExtra(canvas, capacity);
+      });
+    };
+    const viewportObserver = chapterProgress ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const canvas = entry.target as HTMLCanvasElement;
+        if (entry.isIntersecting) onScreen.add(canvas);
+        else onScreen.delete(canvas);
+      });
+      reconcileChapterScenes();
+    }) : undefined;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -602,6 +648,10 @@ export function useThopScenes(
           if (entry.isIntersecting) visible.add(canvas);
           else visible.delete(canvas);
         });
+        if (chapterProgress) {
+          reconcileChapterScenes();
+          return;
+        }
         // The three BIOBLUEPRINT canvases can enter the viewport together.
         const visibleTests = [...visible].filter((canvas) => queued.get(canvas)?.startsWith("test")).length;
         const capacity = Math.max(2, visibleTests);
@@ -618,12 +668,16 @@ export function useThopScenes(
         [refs.cell.current, "cell"],
         [refs.continuum.current, "continuum"],
         [refs.centre.current, "centre"],
+        [refs.opening.current, "opening"],
+        [refs.assessment.current, "assessment"],
+        [refs.preparation.current, "preparation"],
         [pillCanvas, "healthspan"],
       ] as const
     ).forEach(([canvas, kind]) => {
       if (!canvas) return;
       queued.set(canvas, kind);
       observer.observe(canvas);
+      viewportObserver?.observe(canvas);
     });
 
     const updateJourney = () => {
@@ -766,7 +820,7 @@ export function useThopScenes(
         journey.renderer.render(journey.scene, journey.camera);
       }
       extras.forEach((item) => {
-        if (!visible.has(item.canvas) || item.env.renderer.getContext().isContextLost()) return;
+        if ((!visible.has(item.canvas) && !onScreen.has(item.canvas)) || item.env.renderer.getContext().isContextLost()) return;
         const env = item.env;
         const rect = item.canvas.getBoundingClientRect();
         if (item.kind === "healthspan") {
@@ -787,6 +841,32 @@ export function useThopScenes(
             progress, time: t, delta, aspect: env.camera.aspect, compact, reduced: calm,
             pointerX: compact ? 0 : pillPointerX, pointerY: compact ? 0 : pillPointerY,
           });
+          env.renderer.render(env.scene, env.camera);
+          return;
+        }
+        if (chapterProgress) {
+          if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+          const calm = motion.matches;
+          const wide = window.innerWidth > 850;
+          const id = item.chapter;
+          const progress = calm || !id ? 1 : chapterProgress.current[id] ?? 0;
+          const transition = item.kind === "opening" && wide && !calm ? chapterProgress.current.journey ?? 0 : 0;
+          const time = calm ? 0 : t;
+          env.resize();
+          const size = calm ? `${item.canvas.width}x${item.canvas.height}` : "";
+          if (calm && item.stillSize === size) return;
+          item.stillSize = size;
+          if (item.animate) {
+            item.animate(progress, transition, time);
+            const dolly = item.kind === "opening" ? THREE.MathUtils.smoothstep(progress, 0, .25) * .54 : .18 * progress;
+            env.camera.position.z = 9 - dolly;
+            env.group.scale.setScalar(Math.min(1, env.camera.aspect) * (.85 + .15 * progress));
+          } else {
+            const angle = item.kind === "continuum" ? .45 : item.kind === "cell" ? .78 : 1.09;
+            env.group.rotation.set(.2 + (1 - progress) * .22, angle * progress + time * .11, -.1);
+            env.group.position.y = -.13 * (1 - progress) + Math.sin(time * .6) * .05;
+            env.group.scale.setScalar(Math.min(1, env.camera.aspect) * (item.kind.startsWith("test") ? .75 : .94));
+          }
           env.renderer.render(env.scene, env.camera);
           return;
         }
@@ -825,13 +905,15 @@ export function useThopScenes(
       pillSection?.removeEventListener("pointermove", onPillPointerMove as EventListener);
       pillSection?.removeEventListener("pointerleave", onPillPointerLeave);
       observer.disconnect();
+      viewportObserver?.disconnect();
+      extras.forEach(({ lighting }) => lighting?.dispose());
       heroEnv?.dispose();
       pillEnvironment?.dispose();
       pillCanvas?.style.removeProperty("opacity");
       pillGrid?.style.removeProperty("translate");
       environments.forEach((env) => env.dispose());
     };
-  }, [refs, theme, heroControl, humanStory, healthspanProgress]);
+  }, [refs, theme, heroControl, humanStory, healthspanProgress, chapterProgress]);
 
   return { step, phase, status };
 }

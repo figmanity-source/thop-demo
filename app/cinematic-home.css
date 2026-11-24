@@ -1,0 +1,183 @@
+.cinematic-chapters {
+  --chapter-space: clamp(66px, 7vw, 132px);
+  --chapter-gap: clamp(24px, 5vw, 100px);
+  background: var(--bg-tertiary);
+}
+#home-content .cinematic-chapters > section {
+  min-height: 0;
+  padding: var(--chapter-space) var(--site-inset) !important;
+}
+.site #home-content .cinematic-chapters section,
+.site #home-content .cinematic-chapters #journey {
+  border-top-color: transparent !important;
+  background: transparent !important;
+}
+.cinematic-chapters > section::before { display: none; }
+.site #home-content .cinematic-chapters > :is(#twin, #continuum, #centre, #contact) {
+  background-image: radial-gradient(ellipse at 78% 48%, rgb(92 93 101 / calc(.12 + var(--chapter-light, 1) * .14)), transparent 65%) !important;
+}
+.cinematic-opening {
+  position: relative;
+  display: grid;
+  grid-template-areas: "why" "visual" "journey";
+  padding-inline: var(--site-inset);
+  background: radial-gradient(ellipse at 75% 30%, #37373b, transparent 54%);
+}
+#home-content .cinematic-opening #why {
+  grid-area: why;
+  min-height: 0;
+  padding: var(--chapter-space) 0 0 !important;
+}
+#home-content .cinematic-opening #why .body { max-width: 52ch; }
+#home-content .cinematic-opening #why .display { max-width: none; }
+#home-content .cinematic-opening .why-statement {
+  max-width: 25ch;
+  margin-bottom: 0;
+  font-size: clamp(23px, 2.65vw, 41px);
+  text-wrap: balance;
+  opacity: calc(.68 + var(--chapter-light, 1) * .32);
+}
+#home-content .cinematic-opening #journey {
+  grid-area: journey;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 0;
+  gap: 20px;
+  padding: var(--chapter-space) 0 !important;
+}
+#home-content .cinematic-opening .journey-banner-copy { border: 0; padding: 0; max-width: 53ch; }
+.cinematic-opening-visual { grid-area: visual; min-width: 0; position: relative; }
+.cinematic-opening-visual canvas,
+.chapter-sculpture canvas { display: block; width: 100%; height: 100%; }
+.cinematic-opening-visual canvas { height: clamp(260px, 55vw, 390px); }
+.chapter-sculpture { height: clamp(260px, 36vw, 620px); min-width: 0; }
+:is(.cinematic-opening-visual, .chapter-sculpture):has(canvas[hidden]) { display: none; }
+.cinematic-chapters :is(.motion-line, .discover-heading) {
+  clip-path: inset(0 0 calc(100% * (1 - clamp(0, var(--chapter-light, 1) * 5, 1))) 0);
+}
+.cinematic-chapters .motion-heading .motion-word { opacity: 1; }
+.cinematic-chapters .motion-eyebrow {
+  opacity: calc(.78 + var(--chapter-light, 1) * .22);
+  transform: none;
+}
+.cinematic-chapters .reveal {
+  opacity: 1;
+  transform: translateY(calc((1 - clamp(0, var(--chapter-light, 1) * 3, 1)) * 9px));
+  transition: none;
+}
+.cinematic-chapters .motion-line:nth-child(2) {
+  clip-path: inset(0 0 calc(100% * (1 - clamp(0, (var(--chapter-light, 1) - .045) * 5, 1))) 0);
+}
+.cinematic-chapters :is(.pill, .discover-consultation) svg { transition: translate .22s ease; }
+.cinematic-chapters :is(.pill, .discover-consultation):hover svg { translate: 3px -2px; }
+
+#home-content .cinematic-chapters #blueprint .test {
+  min-height: clamp(205px, 23vw, 345px);
+  padding: 12px 10px;
+  background: transparent !important;
+  border: 0;
+  border-bottom: 1px solid var(--border-primary);
+  box-shadow: none !important;
+  transform: none;
+}
+#home-content .cinematic-chapters #blueprint .test::before { display: none; }
+#home-content .cinematic-chapters #blueprint .blueprint-test-details li {
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border-primary);
+  border-radius: 0;
+  background: transparent;
+}
+#home-content .cinematic-chapters #twin {
+  display: grid;
+  grid-template: "copy" "visual" "metrics" / minmax(0, 1fr);
+  gap: 24px;
+}
+.cinematic-chapters #twin .twin-copy { grid-area: copy; }
+.cinematic-chapters #twin .twin-visual { grid-area: visual; }
+.cinematic-chapters #twin .metrics {
+  grid-area: metrics;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.cinematic-chapters #twin .metric { border: 0; border-top: 1px solid var(--border-primary); padding: 10px 0 0; }
+.cinematic-chapters #twin .sample-note { grid-column: 1 / -1; }
+#home-content .cinematic-chapters :is(.dox-glass-card, .cellution-part, .cellution-showcase-areas, .biology-snapshot, #team .plain-card) {
+  background: transparent !important;
+  border: 0;
+  border-top: 1px solid var(--border-primary);
+  border-radius: 0;
+  padding-inline: 0;
+  box-shadow: none !important;
+}
+#home-content .cinematic-chapters :is(#science .lab-scene, #continuum .continuum-stage, #centre .architecture, #centre .centre-copy) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#home-content .cinematic-chapters #continuum .continuum-tags { background: transparent; padding-inline: 0; }
+#home-content .cinematic-chapters #founder .home-founder-layout { gap: var(--chapter-gap); }
+#home-content .cinematic-chapters #team .card-grid { gap: clamp(16px, 4vw, 64px); }
+.cinematic-chapters #biology .biology-areas li {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-primary);
+  border-radius: 0;
+}
+#home-content .cinematic-chapters #centre {
+  display: grid;
+  grid-template: "copy" "visual" / minmax(0, 1fr);
+  gap: var(--chapter-gap);
+  align-items: center;
+}
+#home-content .cinematic-chapters #centre .centre-copy { grid-area: copy; padding: 0 !important; }
+#home-content .cinematic-chapters #centre .architecture {
+  grid-area: visual;
+  min-height: 0;
+  height: clamp(300px, 43vw, 650px);
+}
+#home-content .cinematic-chapters #faq { gap: 16px var(--chapter-gap); }
+#home-content .cinematic-chapters #contact { gap: var(--chapter-gap); }
+
+@media (min-width: 851px) {
+  .cinematic-opening {
+    grid-template: "why visual" "journey visual" / minmax(0, 1fr) minmax(0, 1.12fr);
+    column-gap: var(--chapter-gap);
+  }
+  #home-content .cinematic-opening :is(#why, #journey) {
+    min-height: 86svh;
+    padding: var(--chapter-space) 0 !important;
+  }
+  .cinematic-opening-visual canvas {
+    position: sticky;
+    top: 8svh;
+    height: 84svh;
+    max-height: 820px;
+  }
+  #home-content .cinematic-chapters #discover .discover-showcase-inner {
+    grid-template-areas: "step art" "title art" "description art" "benefits-heading art" "benefits art" "action art";
+    gap: 20px var(--chapter-gap);
+  }
+  .cinematic-chapters #discover .chapter-sculpture { grid-area: art; align-self: center; }
+  #home-content .cinematic-chapters #twin {
+    grid-template: "copy visual metrics" / minmax(0, .86fr) minmax(0, 1.4fr) minmax(0, .43fr);
+    min-height: 86svh;
+    gap: clamp(14px, 2.2vw, 38px);
+  }
+  .cinematic-chapters #twin .metrics { grid-template-columns: minmax(0, 1fr); }
+  .cinematic-chapters #dox .chapter-sculpture { grid-area: 1 / 2 / 5; align-self: center; }
+  .cinematic-chapters #dox .dox-showcase-grid { grid-area: 4 / 1; }
+  #home-content .cinematic-chapters #centre { grid-template: "copy visual" / minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 850px) {
+  #home-content .cinematic-chapters #dox { grid-template-columns: minmax(0, 1fr); }
+  #home-content .cinematic-opening #journey { padding-top: 32px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-chapters :is(.motion-line, .discover-heading) { clip-path: none; }
+  .cinematic-chapters .reveal { transform: none; }
+  .cinematic-chapters :is(.pill, .discover-consultation) svg { transition: none; }
+}

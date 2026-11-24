@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { SiteFrame } from "./SiteFrame";
 import { Blueprint, Cellution, Centre, Contact, Continuum, Discover, Dox, FounderIntro, Healthspan, Hero, HeroV2, HERO_STAGE_COUNT, LandingHero, ThopSteps, HomeFaq, HowCellution, JourneyIntro, ScrollJourney, TeamIntro, Twin, TwinFollowUp, WhyBiovity } from "./sections";
 import { HERO_COPY_SWAP, type Variant } from "./types";
 import { useThopScenes, type HeroSceneControl } from "./useThopScenes";
+import { useCinematicChapters, type ChapterProgress } from "./useCinematicChapters";
 
 function useHeroSelection(split: boolean, naturalStepNavigation: boolean) {
   const lenis = useLenis();
@@ -195,15 +196,22 @@ function HomeContent({ variant, interactiveHero, naturalStepNavigation = false }
   const cell = useRef<HTMLCanvasElement>(null);
   const continuum = useRef<HTMLCanvasElement>(null);
   const centre = useRef<HTMLCanvasElement>(null);
+  const main = useRef<HTMLElement>(null);
+  const chapterProgress = useRef<ChapterProgress>({});
+  const opening = useRef<HTMLCanvasElement>(null);
+  const assessment = useRef<HTMLCanvasElement>(null);
+  const preparation = useRef<HTMLCanvasElement>(null);
+  useCinematicChapters(main, chapterProgress, mainHomepage);
   const refs = useMemo(
-    () => ({ scene, healthspanPill, journey, testOne, testTwo, testThree, twin, cell, continuum, centre }),
+    () => ({ scene, healthspanPill, journey, testOne, testTwo, testThree, twin, cell, continuum, centre, opening, assessment, preparation }),
     [],
   );
-  const { step, phase, status } = useThopScenes(refs, variant, interactiveHero?.sceneControl, redesignedSections, mainHomepage ? healthspanProgress : undefined);
+  const { step, phase, status } = useThopScenes(refs, variant, interactiveHero?.sceneControl, redesignedSections, mainHomepage ? healthspanProgress : undefined, mainHomepage ? chapterProgress : undefined);
+  const Chapters = mainHomepage ? "div" : Fragment;
 
   return (
     <>
-      <main id="home-content">
+      <main id="home-content" ref={main}>
         {interactiveHero ? (redesignedSections ? (
           <>
             <LandingHero selectStep={interactiveHero.selectStep} />
@@ -211,13 +219,19 @@ function HomeContent({ variant, interactiveHero, naturalStepNavigation = false }
           </>
         ) : <HeroV2 canvasRef={scene} premiumCards={false} {...interactiveHero} />) : <Hero canvasRef={scene} />}
         <Healthspan pill={mainHomepage ? { canvas: healthspanPill, progress: healthspanProgress } : undefined} />
-        <WhyBiovity />
-        <JourneyIntro redesigned={redesignedSections} />
+        <Chapters {...(mainHomepage ? { className: "cinematic-chapters" } : {})}>
+        {mainHomepage ? (
+          <div className="cinematic-opening">
+            <WhyBiovity />
+            <JourneyIntro redesigned />
+            <div className="cinematic-opening-visual" aria-hidden="true"><canvas ref={opening} /></div>
+          </div>
+        ) : <><WhyBiovity /><JourneyIntro redesigned={redesignedSections} /></>}
         {!redesignedSections && <ScrollJourney canvasRef={journey} step={step} phase={phase} />}
-        <Discover redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
+        <Discover redesigned={redesignedSections} featured={mainHomepage} sculpture={mainHomepage ? assessment : undefined} />
         <Blueprint testOne={testOne} testTwo={testTwo} testThree={testThree} />
         <Twin canvasRef={twin} />
-        <Dox redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
+        <Dox redesigned={redesignedSections} featured={mainHomepage} sculpture={mainHomepage ? preparation : undefined} />
         <Cellution canvasRef={cell} featured={redesignedSections && !naturalStepNavigation} />
         <HowCellution redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
         <Continuum canvasRef={continuum} redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
@@ -227,6 +241,7 @@ function HomeContent({ variant, interactiveHero, naturalStepNavigation = false }
         <Centre canvasRef={centre} />
         <HomeFaq redesigned={redesignedSections} featured={redesignedSections && !naturalStepNavigation} />
         <Contact />
+        </Chapters>
       </main>
       {status ? <p className="scene-status">{status}</p> : null}
     </>

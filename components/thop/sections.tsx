@@ -585,7 +585,11 @@ function LiverGlyph() {
   );
 }
 
-export function Dox({ redesigned = false, featured = false }: { redesigned?: boolean; featured?: boolean }) {
+function ChapterSculpture({ canvasRef }: { canvasRef: CanvasRef }) {
+  return <div className="chapter-sculpture" aria-hidden="true"><canvas ref={canvasRef} /></div>;
+}
+
+export function Dox({ redesigned = false, featured = false, sculpture }: { redesigned?: boolean; featured?: boolean; sculpture?: CanvasRef }) {
   const CardCopy = redesigned ? "div" : Fragment;
   const Detail = redesigned ? "div" : Fragment;
   return (
@@ -595,6 +599,7 @@ export function Dox({ redesigned = false, featured = false }: { redesigned?: boo
       <p className="body">
         Think of your stem cells as seeds. Seeds grow best in healthy soil. DOX gets that soil ready. It has two parts, and both are built from your BIOBLUEPRINT results.
       </p>
+      {sculpture && <ChapterSculpture canvasRef={sculpture} />}
       <div className={redesigned ? "dox-showcase-grid" : "dox-grid"}>
         <div className={redesigned ? "dox-glass-card" : "dox-card"}>
           {redesigned && <span className="dox-icon"><Leaf aria-hidden="true" strokeWidth={1.55} /></span>}
@@ -824,7 +829,7 @@ const discoverBenefits = [
   { icon: MessageCircle, text: "Answers to your questions" },
 ];
 
-export function Discover({ redesigned = false, featured = false }: { redesigned?: boolean; featured?: boolean }) {
+export function Discover({ redesigned = false, featured = false, sculpture }: { redesigned?: boolean; featured?: boolean; sculpture?: CanvasRef }) {
   if (redesigned) {
     return (
       <section className={`section discover-showcase${featured ? " discover-featured" : ""}`} id="discover" aria-labelledby="discover-heading">
@@ -832,6 +837,7 @@ export function Discover({ redesigned = false, featured = false }: { redesigned?
           <p className="discover-step-label">STEP 01 · DISCOVER</p>
           <h2 id="discover-heading" className="discover-heading">We get to know you.</h2>
           <p className="discover-description">{discoverDescription}</p>
+          {sculpture && <ChapterSculpture canvasRef={sculpture} />}
           <h3 className="discover-benefits-heading">You leave with</h3>
           <ul className="discover-benefits">
             {discoverBenefits.map(({ icon: Icon, text }) => (
