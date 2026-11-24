@@ -954,13 +954,26 @@ body:has(.variant-dark){background:var(--bg-primary);color:var(--text-primary)}
 #healthspan .healthspan-grid{z-index:1}
 #healthspan .healthspan-figure{z-index:2}
 #healthspan .healthspan-pill {
-  inset: 5% 4% 23% 49%;
-  width: 47%;
-  height: 72%;
   opacity: 0;
 }
-@media (max-width: 980px) {
-  #healthspan .healthspan-figure.healthspan-pill { inset: auto; width: 100%; }
+@media (min-width: 981px) {
+  #healthspan .healthspan-pill {
+    /* Match (860, 390) in the centered 1200 × 800 grid viewBox. */
+    inset: calc(50% - min(.833333vw, 1.25vh)) auto auto calc(50% + min(21.666667%, 32.5vh));
+    translate: -50% -50%;
+    width: 47%;
+    height: 72%;
+  }
+  #healthspan.healthspan-with-pill .healthspan-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(48%, 860px);
+    min-height: 100%;
+    padding-block-start: 0;
+  }
+  #healthspan.healthspan-with-pill .healthspan-title { max-width: 12em; }
+  #healthspan.healthspan-with-pill .healthspan-body { max-width: 52ch; }
 }
 #healthspan .hs-draw,
 #healthspan .hs-mark{

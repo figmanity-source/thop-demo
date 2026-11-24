@@ -33,6 +33,7 @@ export function HealthspanSection({ pill }: {
     const root = rootRef.current;
     if (!root) return;
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const compactQuery = window.matchMedia("(max-width: 980px)");
     let timeline: gsap.core.Timeline | null = null;
 
     const build = () => {
@@ -41,7 +42,7 @@ export function HealthspanSection({ pill }: {
       timeline = null;
       const reduced = reducedQuery.matches;
       if (pillProgress) pillProgress.current = 0;
-      const mobile = window.matchMedia("(max-width: 980px)").matches;
+      const mobile = compactQuery.matches;
       const prepare = (nodes: SVGGeometryElement[]) => {
         nodes.forEach((shape) => {
           const length = shape.getTotalLength();
@@ -74,22 +75,22 @@ export function HealthspanSection({ pill }: {
         scrollTrigger: {
           trigger: root,
           start: mobile ? "top 80%" : "top top",
-          end: mobile ? "bottom 70%" : "+=130%",
+          end: mobile ? (pillProgress ? "top 15%" : "bottom 70%") : (pillProgress ? "+=95%" : "+=130%"),
           pin: !mobile,
-          scrub: 1,
+          scrub: pillProgress ? .35 : 1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           pinType: "fixed",
         },
       });
-      timeline.to(rings, { strokeDashoffset: 0, stagger: 0.12, duration: 0.45 }, 0);
-      timeline.to(guides, { strokeDashoffset: 0, stagger: 0.08, duration: 0.4 }, 0.2);
-      timeline.to(rays, { strokeDashoffset: 0, stagger: 0.035, duration: 0.55 }, 0.35);
+      timeline.to(rings, { strokeDashoffset: 0, stagger: pillProgress ? .08 : .12, duration: pillProgress ? .28 : .45 }, 0);
+      timeline.to(guides, { strokeDashoffset: 0, stagger: pillProgress ? .065 : .08, duration: pillProgress ? .28 : .4 }, 0.2);
+      timeline.to(rays, { strokeDashoffset: 0, stagger: pillProgress ? .018 : .035, duration: pillProgress ? .38 : .55 }, 0.35);
       if (pillProgress) {
         const pillMotion = { progress: 0 };
         timeline.to(pillMotion, {
           progress: 1,
-          duration: 1.04,
+          duration: 1,
           onUpdate: () => { pillProgress.current = pillMotion.progress; },
         }, 0);
       } else {
@@ -97,9 +98,9 @@ export function HealthspanSection({ pill }: {
         timeline.to(solids, { opacity: 1, duration: 0.35 }, 0.5);
       }
       timeline.to(marks, { opacity: 0.8, duration: 0.2 }, 0.72);
-      timeline.to(life, { scaleX: 1, duration: 0.28 }, 0.62);
-      timeline.to(health, { scaleX: 1, duration: 0.28 }, 0.74);
-      timeline.to(gap, { opacity: 1, duration: 0.16 }, 0.88);
+      timeline.to(life, { scaleX: 1, duration: pillProgress ? .22 : .28 }, pillProgress ? .55 : .62);
+      timeline.to(health, { scaleX: 1, duration: pillProgress ? .18 : .28 }, pillProgress ? .61 : .74);
+      timeline.to(gap, { opacity: 1, duration: pillProgress ? .09 : .16 }, pillProgress ? .71 : .88);
     };
 
     let alive = true;
@@ -109,11 +110,13 @@ export function HealthspanSection({ pill }: {
     };
     document.fonts?.ready.then(refresh).catch(() => undefined);
     reducedQuery.addEventListener("change", build);
+    if (pillProgress) compactQuery.addEventListener("change", build);
     window.addEventListener("load", refresh);
 
     return () => {
       alive = false;
       reducedQuery.removeEventListener("change", build);
+      if (pillProgress) compactQuery.removeEventListener("change", build);
       window.removeEventListener("load", refresh);
       timeline?.scrollTrigger?.kill();
       timeline?.kill();
@@ -122,7 +125,7 @@ export function HealthspanSection({ pill }: {
   }, [pillProgress]);
 
   return (
-    <section className="healthspan-stage" id="healthspan" ref={rootRef}>
+    <section className={`healthspan-stage${pill ? " healthspan-with-pill" : ""}`} id="healthspan" ref={rootRef}>
       <HealthspanTechnicalGrid />
       {pill ? <canvas className="healthspan-figure healthspan-pill" ref={pill.canvas} aria-hidden="true" /> : <HealthspanFigure />}
       <div className="healthspan-layout">

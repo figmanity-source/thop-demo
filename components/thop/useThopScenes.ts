@@ -3,6 +3,7 @@
 import { useEffect, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { createContinuumInfographic } from "./continuumInfographic";
+import { createHealthspanCapsule } from "./healthspan/healthspanCapsule";
 import { HERO_COPY_SWAP, type Variant } from "./types";
 
 export type HeroSceneControl = {
@@ -89,6 +90,7 @@ function studioEnvironment(renderer: THREE.WebGLRenderer, theme: Variant) {
 function disposeTree(root: THREE.Object3D) {
   const seen = new Set<THREE.BufferGeometry | THREE.Material>();
   root.traverse((object) => {
+    if (object instanceof THREE.InstancedMesh) object.dispose();
     const mesh = object as THREE.Mesh;
     if (mesh.geometry && !seen.has(mesh.geometry)) {
       seen.add(mesh.geometry);
@@ -211,6 +213,19 @@ export function useThopScenes(
     const pillCanvas = refs.healthspanPill.current;
     let pillEnvironment: THREE.WebGLRenderTarget | undefined;
     let pillEntrance = 0;
+    let renderPill: ReturnType<typeof createHealthspanCapsule> | undefined;
+    let stillFrameSize = "";
+    const pillSection = pillCanvas?.closest("#healthspan");
+    const pillGrid = pillSection?.querySelector<SVGGElement>(".healthspan-grid-rings");
+    let pillPointerX = 0;
+    let pillPointerY = 0;
+    const onPillPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || window.innerWidth <= 980 || !pillSection) return;
+      const rect = pillSection.getBoundingClientRect();
+      pillPointerX = THREE.MathUtils.clamp((event.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
+      pillPointerY = THREE.MathUtils.clamp((event.clientY - rect.top) / rect.height * 2 - 1, -1, 1);
+    };
+    const onPillPointerLeave = () => { pillPointerX = pillPointerY = 0; };
     const infographicRoot = heroCanvas?.parentElement?.querySelector<HTMLElement>(".continuum-infographic");
     let infographic: ReturnType<typeof createContinuumInfographic> | undefined;
     const journeyCanvas = refs.journey.current;
@@ -436,15 +451,7 @@ export function useThopScenes(
         if (kind === "healthspan") {
           pillEnvironment = studioEnvironment(env.renderer, theme);
           env.scene.environment = pillEnvironment.texture;
-          env.mat.roughness = .22;
-          env.mat.envMapIntensity = 1.28;
-          const capsule = new THREE.Mesh(new THREE.CapsuleGeometry(.64, 1.86, 20, 48), env.mat);
-          const seamMaterial = env.mat.clone();
-          seamMaterial.color.setHex(0xa7aaae);
-          seamMaterial.roughness = .34;
-          const seam = new THREE.Mesh(new THREE.TorusGeometry(.638, .017, 10, 80), seamMaterial);
-          seam.rotation.x = Math.PI / 2;
-          env.group.add(capsule, seam);
+          renderPill = createHealthspanCapsule(env.group, env.mat, pillGrid);
           environments.push(env);
           extras.push({ env, kind, canvas });
           return;
@@ -565,6 +572,9 @@ export function useThopScenes(
         pillEnvironment?.dispose();
         pillEnvironment = undefined;
         pillEntrance = 0;
+        renderPill = undefined;
+        stillFrameSize = "";
+        pillGrid?.style.removeProperty("translate");
         canvas.style.removeProperty("opacity");
       }
       item.env.dispose();
@@ -765,13 +775,18 @@ export function useThopScenes(
           const calm = motion.matches;
           pillEntrance = calm ? 1 : Math.min(1, pillEntrance + delta / .65);
           const entrance = THREE.MathUtils.smoothstep(pillEntrance, 0, 1);
-          if (pillEntrance < 1 || item.canvas.style.opacity !== "1") item.canvas.style.opacity = String(entrance);
-          const scroll = calm ? 0 : healthspanProgress?.current ?? 0;
-          const float = calm ? 0 : Math.sin(t * 1.1) * .09;
+          const progress = calm ? 1 : healthspanProgress?.current ?? 0;
+          const opacity = entrance * (.74 + .26 * THREE.MathUtils.smoothstep(progress, 0, .15));
+          if (item.canvas.style.opacity !== String(opacity)) item.canvas.style.opacity = String(opacity);
           env.resize();
-          env.group.position.y = (entrance - 1) * .3 + float + scroll * .17;
-          env.group.rotation.set(.12 + scroll * .18, -.3 + scroll * .85 + (calm ? 0 : Math.sin(t * .65) * .2), -.87 + scroll * .28);
-          env.group.scale.setScalar(Math.min(1.03, env.camera.aspect * 1.25) * (.92 + entrance * .08));
+          const compact = window.innerWidth <= 980;
+          const size = calm ? `${item.canvas.width}x${item.canvas.height}:${compact}` : "";
+          if (calm && size === stillFrameSize) return;
+          stillFrameSize = size;
+          renderPill?.({
+            progress, time: t, delta, aspect: env.camera.aspect, compact, reduced: calm,
+            pointerX: compact ? 0 : pillPointerX, pointerY: compact ? 0 : pillPointerY,
+          });
           env.renderer.render(env.scene, env.camera);
           return;
         }
@@ -793,6 +808,8 @@ export function useThopScenes(
     window.addEventListener("scroll", updateJourney, { passive: true });
     window.addEventListener("resize", updateJourney, { passive: true });
     window.addEventListener("pointermove", onPointer, { passive: true });
+    pillSection?.addEventListener("pointermove", onPillPointerMove as EventListener, { passive: true });
+    pillSection?.addEventListener("pointerleave", onPillPointerLeave);
     frame = window.requestAnimationFrame(render);
 
     return () => {
@@ -805,10 +822,13 @@ export function useThopScenes(
       window.removeEventListener("scroll", updateJourney);
       window.removeEventListener("resize", updateJourney);
       window.removeEventListener("pointermove", onPointer);
+      pillSection?.removeEventListener("pointermove", onPillPointerMove as EventListener);
+      pillSection?.removeEventListener("pointerleave", onPillPointerLeave);
       observer.disconnect();
       heroEnv?.dispose();
       pillEnvironment?.dispose();
       pillCanvas?.style.removeProperty("opacity");
+      pillGrid?.style.removeProperty("translate");
       environments.forEach((env) => env.dispose());
     };
   }, [refs, theme, heroControl, humanStory, healthspanProgress]);
