@@ -34,10 +34,12 @@ export function PageHero({
   eyebrow,
   title,
   lede,
+  ctaLabel = "BEGIN YOUR JOURNEY",
 }: {
   eyebrow: string;
   title: string[];
   lede: string;
+  ctaLabel?: string;
 }) {
   return (
     <section className="page-hero" id="top">
@@ -48,7 +50,7 @@ export function PageHero({
         </div>
         <div className="thop-landing-callout page-hero-callout">
           {lede ? <p className="thop-landing-message">{lede}</p> : null}
-          <EnquireButton className="pill fill">BEGIN YOUR JOURNEY <ArrowIcon /></EnquireButton>
+          <EnquireButton className="pill fill">{ctaLabel} <ArrowIcon /></EnquireButton>
         </div>
       </div>
     </section>

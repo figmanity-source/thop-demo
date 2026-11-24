@@ -183,7 +183,10 @@ function HomeContent({ variant, interactiveHero, naturalStepNavigation = false }
   naturalStepNavigation?: boolean;
 }) {
   const redesignedSections = Boolean(interactiveHero) && variant === "dark";
+  const mainHomepage = redesignedSections && !naturalStepNavigation;
   const scene = useRef<HTMLCanvasElement>(null);
+  const healthspanPill = useRef<HTMLCanvasElement>(null);
+  const healthspanProgress = useRef(0);
   const journey = useRef<HTMLCanvasElement>(null);
   const testOne = useRef<HTMLCanvasElement>(null);
   const testTwo = useRef<HTMLCanvasElement>(null);
@@ -193,10 +196,10 @@ function HomeContent({ variant, interactiveHero, naturalStepNavigation = false }
   const continuum = useRef<HTMLCanvasElement>(null);
   const centre = useRef<HTMLCanvasElement>(null);
   const refs = useMemo(
-    () => ({ scene, journey, testOne, testTwo, testThree, twin, cell, continuum, centre }),
+    () => ({ scene, healthspanPill, journey, testOne, testTwo, testThree, twin, cell, continuum, centre }),
     [],
   );
-  const { step, phase, status } = useThopScenes(refs, variant, interactiveHero?.sceneControl, redesignedSections);
+  const { step, phase, status } = useThopScenes(refs, variant, interactiveHero?.sceneControl, redesignedSections, mainHomepage ? healthspanProgress : undefined);
 
   return (
     <>
@@ -207,7 +210,7 @@ function HomeContent({ variant, interactiveHero, naturalStepNavigation = false }
             <ThopSteps canvasRef={scene} glassNavigation={naturalStepNavigation} {...interactiveHero} />
           </>
         ) : <HeroV2 canvasRef={scene} premiumCards={false} {...interactiveHero} />) : <Hero canvasRef={scene} />}
-        <Healthspan />
+        <Healthspan pill={mainHomepage ? { canvas: healthspanPill, progress: healthspanProgress } : undefined} />
         <WhyBiovity />
         <JourneyIntro redesigned={redesignedSections} />
         {!redesignedSections && <ScrollJourney canvasRef={journey} step={step} phase={phase} />}

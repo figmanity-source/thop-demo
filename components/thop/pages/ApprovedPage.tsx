@@ -106,7 +106,12 @@ export function ApprovedPage({ path, variant }: { path: string; variant: Variant
   return (
     <SiteFrame variant={variant}>
       <main className={`approved-page page-${path.replaceAll("/", "-")}`}>
-        <PageHero eyebrow={page.eyebrow} title={[page.title]} lede={page.lede} />
+        <PageHero
+          eyebrow={page.eyebrow}
+          title={[page.title]}
+          lede={page.lede}
+          ctaLabel={path === "your-journey" ? "BOOK A VIDEO CONSULTATION" : undefined}
+        />
         {page.sections.map(({ id, dark, blocks }, index) => {
           const top = blocks[0];
           const hasHeading = top?.kind === "h2" || top?.kind === "h3";

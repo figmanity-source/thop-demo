@@ -953,6 +953,15 @@ body:has(.variant-dark){background:var(--bg-primary);color:var(--text-primary)}
 }
 #healthspan .healthspan-grid{z-index:1}
 #healthspan .healthspan-figure{z-index:2}
+#healthspan .healthspan-pill {
+  inset: 5% 4% 23% 49%;
+  width: 47%;
+  height: 72%;
+  opacity: 0;
+}
+@media (max-width: 980px) {
+  #healthspan .healthspan-figure.healthspan-pill { inset: auto; width: 100%; }
+}
 #healthspan .hs-draw,
 #healthspan .hs-mark{
   fill:none;
@@ -3335,6 +3344,12 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 }
 .thop-step-description p { margin: 0; }
 .thop-step-figure { position: relative; height: min(60svh, 590px); min-width: 0; }
+@media (min-width: 851px) {
+  .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure {
+    /* Use the column gutters to give the outstretched arms room to turn. */
+    margin-inline: calc(-.85 * clamp(16px, 2vw, 38px));
+  }
+}
 #thop-steps #scene {
   position: absolute !important;
   inset: 0 !important;

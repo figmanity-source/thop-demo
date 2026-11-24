@@ -1,7 +1,7 @@
 "use client";
 
 import { useLenis } from "lenis/react";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HealthspanComparison } from "./HealthspanComparison";
@@ -13,9 +13,12 @@ gsap.registerPlugin(ScrollTrigger);
 const COPY =
   "Many people live long lives. But too many spend their later years managing illness instead of enjoying life. The gap between the two is what longevity medicine is about. Find out what’s happening inside your body early. Act before small changes become big problems.";
 
-export function HealthspanSection() {
+export function HealthspanSection({ pill }: {
+  pill?: { canvas: RefObject<HTMLCanvasElement | null>; progress: RefObject<number> };
+}) {
   const rootRef = useRef<HTMLElement>(null);
   const lenis = useLenis();
+  const pillProgress = pill?.progress;
 
   useLayoutEffect(() => {
     if (!lenis) return;
@@ -37,6 +40,7 @@ export function HealthspanSection() {
       timeline?.kill();
       timeline = null;
       const reduced = reducedQuery.matches;
+      if (pillProgress) pillProgress.current = 0;
       const mobile = window.matchMedia("(max-width: 980px)").matches;
       const prepare = (nodes: SVGGeometryElement[]) => {
         nodes.forEach((shape) => {
@@ -81,8 +85,17 @@ export function HealthspanSection() {
       timeline.to(rings, { strokeDashoffset: 0, stagger: 0.12, duration: 0.45 }, 0);
       timeline.to(guides, { strokeDashoffset: 0, stagger: 0.08, duration: 0.4 }, 0.2);
       timeline.to(rays, { strokeDashoffset: 0, stagger: 0.035, duration: 0.55 }, 0.35);
-      timeline.to(edges, { strokeDashoffset: 0, duration: 0.3 }, 0.55);
-      timeline.to(solids, { opacity: 1, duration: 0.35 }, 0.5);
+      if (pillProgress) {
+        const pillMotion = { progress: 0 };
+        timeline.to(pillMotion, {
+          progress: 1,
+          duration: 1.04,
+          onUpdate: () => { pillProgress.current = pillMotion.progress; },
+        }, 0);
+      } else {
+        timeline.to(edges, { strokeDashoffset: 0, duration: 0.3 }, 0.55);
+        timeline.to(solids, { opacity: 1, duration: 0.35 }, 0.5);
+      }
       timeline.to(marks, { opacity: 0.8, duration: 0.2 }, 0.72);
       timeline.to(life, { scaleX: 1, duration: 0.28 }, 0.62);
       timeline.to(health, { scaleX: 1, duration: 0.28 }, 0.74);
@@ -106,12 +119,12 @@ export function HealthspanSection() {
       timeline?.kill();
       ScrollTrigger.refresh();
     };
-  }, []);
+  }, [pillProgress]);
 
   return (
     <section className="healthspan-stage" id="healthspan" ref={rootRef}>
       <HealthspanTechnicalGrid />
-      <HealthspanFigure />
+      {pill ? <canvas className="healthspan-figure healthspan-pill" ref={pill.canvas} aria-hidden="true" /> : <HealthspanFigure />}
       <div className="healthspan-layout">
         <div className="healthspan-copy">
           <p className="healthspan-eyebrow">HEALTHSPAN</p>

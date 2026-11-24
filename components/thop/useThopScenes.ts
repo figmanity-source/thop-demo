@@ -15,6 +15,7 @@ export type HeroSceneControl = {
 
 export type SceneRefs = {
   scene: RefObject<HTMLCanvasElement | null>;
+  healthspanPill: RefObject<HTMLCanvasElement | null>;
   journey: RefObject<HTMLCanvasElement | null>;
   testOne: RefObject<HTMLCanvasElement | null>;
   testTwo: RefObject<HTMLCanvasElement | null>;
@@ -35,7 +36,12 @@ type SceneEnv = {
   dispose: () => void;
 };
 
-type ExtraKind = "testOne" | "testTwo" | "testThree" | "twin" | "cell" | "continuum" | "centre";
+type ExtraKind = "testOne" | "testTwo" | "testThree" | "twin" | "cell" | "continuum" | "centre" | "healthspan";
+
+const HUMAN_TILT = .035;
+const HUMAN_FRONT_ANGLE = THREE.MathUtils.degToRad(36);
+const FULL_TURN = 2 * Math.PI;
+const CAMERA_FRAME_MARGIN = .94;
 
 function studioEnvironment(renderer: THREE.WebGLRenderer, theme: Variant) {
   const light = theme === "light";
@@ -77,7 +83,7 @@ function studioEnvironment(renderer: THREE.WebGLRenderer, theme: Variant) {
     }
   });
   pmrem.dispose();
-  return target.texture;
+  return target;
 }
 
 function disposeTree(root: THREE.Object3D) {
@@ -181,6 +187,7 @@ export function useThopScenes(
   theme: Variant,
   heroControl?: RefObject<HeroSceneControl>,
   humanStory = false,
+  healthspanProgress?: RefObject<number>,
 ) {
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState<"exit" | "enter">("enter");
@@ -197,9 +204,13 @@ export function useThopScenes(
     let visualProgress = 0;
     let mouseX = 0;
     let mouseY = 0;
-    let heroEnv: THREE.Texture | null = null;
+    let heroEnv: THREE.WebGLRenderTarget | null = null;
 
     const heroCanvas = refs.scene.current;
+    const mainHomepage = Boolean(healthspanProgress);
+    const pillCanvas = refs.healthspanPill.current;
+    let pillEnvironment: THREE.WebGLRenderTarget | undefined;
+    let pillEntrance = 0;
     const infographicRoot = heroCanvas?.parentElement?.querySelector<HTMLElement>(".continuum-infographic");
     let infographic: ReturnType<typeof createContinuumInfographic> | undefined;
     const journeyCanvas = refs.journey.current;
@@ -215,6 +226,9 @@ export function useThopScenes(
     let turnProgress = 1;
     let turnStart = 0;
     let turnAngle = 0;
+    let humanRadius = 1.86;
+    let humanHalfHeight = 1.83;
+    let humanVerticalSupport = 2.05;
     let heroFade = 1;
     let renderedOpacity = 1;
     let pendingDiscoverModel: THREE.Group | null = null;
@@ -237,6 +251,28 @@ export function useThopScenes(
       discover.material.roughness = 0.24;
       discover.material.metalness = 0.82;
       discover.group.add(scene);
+      if (mainHomepage && hero) {
+        // Bound the full turn using the original mesh, before applying the hero scale.
+        const positions = scene.getObjectByProperty("isMesh", true);
+        if (positions instanceof THREE.Mesh) {
+          const vertices = positions.geometry.getAttribute("position");
+          const slope = Math.tan(THREE.MathUtils.degToRad(hero.camera.fov / 2)) * CAMERA_FRAME_MARGIN;
+          const sin = Math.sin(HUMAN_TILT);
+          const cos = Math.cos(HUMAN_TILT);
+          humanRadius = humanHalfHeight = humanVerticalSupport = 0;
+          for (let i = 0; i < vertices.count; i++) {
+            const y = vertices.getY(i);
+            const radius = Math.hypot(vertices.getX(i), vertices.getZ(i));
+            humanRadius = Math.max(humanRadius, radius);
+            humanHalfHeight = Math.max(humanHalfHeight, Math.abs(y));
+            humanVerticalSupport = Math.max(
+              humanVerticalSupport,
+              y * (cos + slope * sin) + radius * Math.abs(slope * cos - sin),
+              y * (-cos + slope * sin) + radius * Math.abs(slope * cos + sin),
+            );
+          }
+        }
+      }
       if (infographicRoot && heroCanvas) infographic = createContinuumInfographic(infographicRoot, scene, heroCanvas);
     };
 
@@ -245,7 +281,7 @@ export function useThopScenes(
       if (heroCanvas) {
         hero = makeScene(heroCanvas, compact, theme);
         heroEnv = studioEnvironment(hero.renderer, theme);
-        hero.scene.environment = heroEnv;
+        hero.scene.environment = heroEnv.texture;
         hero.mat.color.set(theme === "light" ? 0x3e4248 : 0xe4e6e8);
         hero.mat.metalness = 1;
         hero.mat.roughness = theme === "light" ? 0.22 : 0.08;
@@ -343,7 +379,7 @@ export function useThopScenes(
       }
       if (journeyCanvas) {
         journey = makeScene(journeyCanvas, compact, theme);
-        if (heroEnv) journey.scene.environment = heroEnv;
+        if (heroEnv) journey.scene.environment = heroEnv.texture;
         environments.push(journey);
       }
     } catch (error) {
@@ -397,7 +433,23 @@ export function useThopScenes(
       if (!canvas) return;
       try {
         const env = makeScene(canvas, window.innerWidth < 900, theme);
-        if (heroEnv) env.scene.environment = heroEnv;
+        if (kind === "healthspan") {
+          pillEnvironment = studioEnvironment(env.renderer, theme);
+          env.scene.environment = pillEnvironment.texture;
+          env.mat.roughness = .22;
+          env.mat.envMapIntensity = 1.28;
+          const capsule = new THREE.Mesh(new THREE.CapsuleGeometry(.64, 1.86, 20, 48), env.mat);
+          const seamMaterial = env.mat.clone();
+          seamMaterial.color.setHex(0xa7aaae);
+          seamMaterial.roughness = .34;
+          const seam = new THREE.Mesh(new THREE.TorusGeometry(.638, .017, 10, 80), seamMaterial);
+          seam.rotation.x = Math.PI / 2;
+          env.group.add(capsule, seam);
+          environments.push(env);
+          extras.push({ env, kind, canvas });
+          return;
+        }
+        if (heroEnv) env.scene.environment = heroEnv.texture;
         environments.push(env);
         const chrome = env.mat;
         const darkMetal = new THREE.MeshPhysicalMaterial({
@@ -509,6 +561,12 @@ export function useThopScenes(
       const [item] = extras.splice(index, 1);
       const envIndex = environments.indexOf(item.env);
       if (envIndex >= 0) environments.splice(envIndex, 1);
+      if (item.kind === "healthspan") {
+        pillEnvironment?.dispose();
+        pillEnvironment = undefined;
+        pillEntrance = 0;
+        canvas.style.removeProperty("opacity");
+      }
       item.env.dispose();
       mounted.delete(canvas);
     };
@@ -550,6 +608,7 @@ export function useThopScenes(
         [refs.cell.current, "cell"],
         [refs.continuum.current, "continuum"],
         [refs.centre.current, "centre"],
+        [pillCanvas, "healthspan"],
       ] as const
     ).forEach(([canvas, kind]) => {
       if (!canvas) return;
@@ -613,15 +672,29 @@ export function useThopScenes(
         if (humanStory) {
           if (control?.storyVisible && committed !== turningStage) {
             turningStage = committed;
-            turnStart = turnAngle % (2 * Math.PI);
-            turnProgress = 0;
+            if (mainHomepage) {
+              // Rapid changes share the current turn so the model never jumps or drifts.
+              if (turnProgress === 1) turnProgress = 0;
+            } else {
+              turnStart = turnAngle % FULL_TURN;
+              turnProgress = 0;
+            }
           }
           turnProgress = reduceHeroMotion ? 1 : Math.min(1, turnProgress + delta / .82);
           const ease = turnProgress ** 2 * (3 - 2 * turnProgress);
-          turnAngle = turnStart + ease * 2 * Math.PI;
+          turnAngle = (mainHomepage ? HUMAN_FRONT_ANGLE : turnStart) + ease * FULL_TURN;
           hero.group.position.set(0, 0, 0);
-          hero.group.scale.setScalar(mobile ? .91 : 1.21);
-          hero.group.rotation.set(.035, reduceHeroMotion ? 0 : turnAngle, 0);
+          const baseScale = mobile ? .91 : 1.21;
+          if (mainHomepage) {
+            hero.resize();
+            const vertical = Math.tan(THREE.MathUtils.degToRad(hero.camera.fov / 2)) * CAMERA_FRAME_MARGIN;
+            const horizontal = vertical * hero.camera.aspect;
+            const distance = hero.camera.position.z;
+            const horizontalSupport = humanRadius * Math.hypot(1, horizontal * Math.cos(HUMAN_TILT))
+              + humanHalfHeight * horizontal * Math.sin(HUMAN_TILT);
+            hero.group.scale.setScalar(Math.min(baseScale * 1.18, distance * vertical / humanVerticalSupport, distance * horizontal / horizontalSupport));
+          } else hero.group.scale.setScalar(baseScale);
+          hero.group.rotation.set(HUMAN_TILT, reduceHeroMotion ? (mainHomepage ? HUMAN_FRONT_ANGLE : 0) : turnAngle, 0);
           heroStages.forEach(({ group }, index) => { group.visible = index === 1; });
         } else {
           // Keep one opaque sculpture in the depth buffer, and fade the composited canvas.
@@ -686,6 +759,22 @@ export function useThopScenes(
         if (!visible.has(item.canvas) || item.env.renderer.getContext().isContextLost()) return;
         const env = item.env;
         const rect = item.canvas.getBoundingClientRect();
+        if (item.kind === "healthspan") {
+          const inViewport = rect.bottom > 0 && rect.top < window.innerHeight;
+          if (!inViewport) return;
+          const calm = motion.matches;
+          pillEntrance = calm ? 1 : Math.min(1, pillEntrance + delta / .65);
+          const entrance = THREE.MathUtils.smoothstep(pillEntrance, 0, 1);
+          if (pillEntrance < 1 || item.canvas.style.opacity !== "1") item.canvas.style.opacity = String(entrance);
+          const scroll = calm ? 0 : healthspanProgress?.current ?? 0;
+          const float = calm ? 0 : Math.sin(t * 1.1) * .09;
+          env.resize();
+          env.group.position.y = (entrance - 1) * .3 + float + scroll * .17;
+          env.group.rotation.set(.12 + scroll * .18, -.3 + scroll * .85 + (calm ? 0 : Math.sin(t * .65) * .2), -.87 + scroll * .28);
+          env.group.scale.setScalar(Math.min(1.03, env.camera.aspect * 1.25) * (.92 + entrance * .08));
+          env.renderer.render(env.scene, env.camera);
+          return;
+        }
         const scrollPhase = (window.innerHeight / 2 - (rect.top + rect.height / 2)) / Math.max(1, window.innerHeight);
         env.group.rotation.y = reduced ? 0.25 : t * 0.13 + scrollPhase * 0.9 + mouseX * 0.4;
         env.group.rotation.x = reduced ? 0.15 : Math.sin(t * 0.17) * 0.17 + scrollPhase * 0.25;
@@ -718,9 +807,11 @@ export function useThopScenes(
       window.removeEventListener("pointermove", onPointer);
       observer.disconnect();
       heroEnv?.dispose();
+      pillEnvironment?.dispose();
+      pillCanvas?.style.removeProperty("opacity");
       environments.forEach((env) => env.dispose());
     };
-  }, [refs, theme, heroControl, humanStory]);
+  }, [refs, theme, heroControl, humanStory, healthspanProgress]);
 
   return { step, phase, status };
 }

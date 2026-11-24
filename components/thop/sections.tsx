@@ -423,8 +423,8 @@ export function HeroV2({
   );
 }
 
-export function Healthspan() {
-  return <HealthspanSection />;
+export function Healthspan({ pill }: Parameters<typeof HealthspanSection>[0]) {
+  return <HealthspanSection pill={pill} />;
 }
 
 export function WhyBiovity() {
