@@ -3290,6 +3290,15 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   margin-inline: -12px;
   padding-inline-start: max(12px, calc(88px - 4vw));
 }
+#top.thop-landing .hero-step-cards button {
+  height: auto;
+  min-height: var(--hero-card-height);
+}
+#top.thop-landing .hero-step-cards .hero-card-description {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
 #top.thop-landing .hero-step-cards button:is(:hover, :focus-visible) {
   border-color: #ffffffe0;
   box-shadow: 0 0 12px #ffffff52, inset 0 1px 7px #ffffff4f;
