@@ -277,6 +277,32 @@ export function useThopScenes(
         const positions = scene.getObjectByProperty("isMesh", true);
         if (positions instanceof THREE.Mesh) {
           const vertices = positions.geometry.getAttribute("position");
+          const normals = positions.geometry.getAttribute("normal");
+          // The source GLB is a single mesh with its arms extended along the X axis.
+          for (let i = 0; i < vertices.count; i++) {
+            const x = vertices.getX(i);
+            const y = vertices.getY(i);
+            const weight = THREE.MathUtils.smoothstep(Math.abs(x), .29, .62) * THREE.MathUtils.smoothstep(y, .79, .92);
+            if (!weight) continue;
+            const side = Math.sign(x);
+            const angle = -side * THREE.MathUtils.degToRad(48) * weight;
+            const sin = Math.sin(angle);
+            const cos = Math.cos(angle);
+            const shoulderX = .34 * side;
+            const shoulderY = 1.10;
+            const dx = x - shoulderX;
+            const dy = y - shoulderY;
+            vertices.setXY(i, shoulderX + dx * cos - dy * sin, shoulderY + dx * sin + dy * cos);
+            if (normals) {
+              const nx = normals.getX(i);
+              const ny = normals.getY(i);
+              normals.setXY(i, nx * cos - ny * sin, nx * sin + ny * cos);
+            }
+          }
+          vertices.needsUpdate = true;
+          if (normals) normals.needsUpdate = true;
+          positions.geometry.computeBoundingBox();
+          positions.geometry.computeBoundingSphere();
           const slope = Math.tan(THREE.MathUtils.degToRad(hero.camera.fov / 2)) * CAMERA_FRAME_MARGIN;
           const sin = Math.sin(HUMAN_TILT);
           const cos = Math.cos(HUMAN_TILT);
@@ -756,7 +782,7 @@ export function useThopScenes(
             const distance = hero.camera.position.z;
             const horizontalSupport = humanRadius * Math.hypot(1, horizontal * Math.cos(HUMAN_TILT))
               + humanHalfHeight * horizontal * Math.sin(HUMAN_TILT);
-            hero.group.scale.setScalar(Math.min(baseScale * 1.18, distance * vertical / humanVerticalSupport, distance * horizontal / horizontalSupport));
+            hero.group.scale.setScalar(Math.min(baseScale * 1.34, distance * vertical / humanVerticalSupport, distance * horizontal / horizontalSupport));
           } else hero.group.scale.setScalar(baseScale);
           hero.group.rotation.set(HUMAN_TILT, reduceHeroMotion ? (mainHomepage ? HUMAN_FRONT_ANGLE : 0) : turnAngle, 0);
           heroStages.forEach(({ group }, index) => { group.visible = index === 1; });

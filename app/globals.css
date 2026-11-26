@@ -1218,6 +1218,20 @@ header .header-enquire:hover{
   color:var(--button-text)!important;
   border-color:var(--button-bg)!important;
 }
+.page-pathways .content-card-link { position: relative; }
+.page-pathways .pathway-card-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--accent-primary);
+}
+.page-pathways .content-card-link:is(:hover, :focus-visible) .pathway-card-icon {
+  color: var(--text-primary);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 25%, transparent));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-pathways .pathway-card-icon { transition: color 250ms, filter 250ms; }
+}
 .pill{border-radius:999px!important}
 .pill.fill,
 button.pill.fill,
@@ -1240,6 +1254,43 @@ button.pill.fill:hover,
 #centre .pill.fill:hover,
 .sheet-light .pill.fill:hover,
 .enquiry-submit:hover{background:var(--metal-highlight)!important;color:var(--button-text)!important}
+
+.site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled) {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+  background: linear-gradient(160deg, #ffffff30, #ffffff04 52%, #ffffff18),
+    color-mix(in srgb, var(--bg-secondary) 62%, transparent) !important;
+  border-color: color-mix(in srgb, var(--text-primary) 32%, transparent) !important;
+  color: var(--text-primary) !important;
+  backdrop-filter: blur(20px) saturate(135%);
+  box-shadow: inset 0 1px 1px #ffffff45, inset 0 -1px 3px #ffffff17, 0 4px 14px #0002;
+  transition: border-color 250ms, box-shadow 250ms;
+}
+.site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 24% 0%, #ffffff44, transparent 68%);
+  opacity: .65;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 250ms;
+}
+.site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled):is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--text-primary) 58%, transparent) !important;
+  box-shadow: inset 0 1px 2px #ffffff65, inset 0 -1px 3px #ffffff25, 0 6px 16px #0003;
+}
+.site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled):is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled),
+  .site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled)::before {
+    transition: none;
+  }
+}
 footer{
   background:var(--bg-primary)!important;
   color:var(--text-muted)!important;
@@ -3357,6 +3408,10 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 }
 .thop-step-description p { margin: 0; }
 .thop-step-figure { position: relative; height: min(60svh, 590px); min-width: 0; }
+.thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure { height: min(69svh, 660px); }
+@media (max-width: 850px) {
+  .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure { height: 100%; }
+}
 @media (min-width: 851px) {
   .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure {
     /* Use the column gutters to give the outstretched arms room to turn. */

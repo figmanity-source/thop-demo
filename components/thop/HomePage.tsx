@@ -211,7 +211,7 @@ function HomeContent({ variant, interactiveHero, naturalStepNavigation = false }
 
   return (
     <>
-      <main id="home-content" ref={main}>
+      <main id="home-content" className={mainHomepage ? "main-homepage" : undefined} ref={main}>
         {interactiveHero ? (redesignedSections ? (
           <>
             <LandingHero selectStep={interactiveHero.selectStep} />

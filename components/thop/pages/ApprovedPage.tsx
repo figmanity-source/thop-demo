@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Activity, Atom, Bone, BriefcaseBusiness, Infinity, Sprout, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { EnquireButton } from "../EnquireButton";
 import { ArrowIcon } from "../icons";
@@ -27,6 +28,14 @@ type ApprovedContent = {
 
 const pages: Record<string, ApprovedContent> = content;
 const existingRoutes = new Set(["about", "founder", "science", "team", "your-journey"]);
+const pathwayIcons: Record<string, LucideIcon> = {
+  "/pathways/longevity": Infinity,
+  "/pathways/performance": Activity,
+  "/pathways/metabolic": Atom,
+  "/pathways/fertility": Sprout,
+  "/pathways/joints": Bone,
+  "/pathways/executive": BriefcaseBusiness,
+};
 
 export function approvedRouteParams() {
   return Object.keys(pages)
@@ -43,7 +52,7 @@ export function getApprovedContent(path: string) {
   return Object.hasOwn(pages, path) ? pages[path] : undefined;
 }
 
-function renderBlocks(blocks: Block[], variant: Variant): ReactNode {
+function renderBlocks(blocks: Block[], variant: Variant, showPathwayIcons = false): ReactNode {
   return blocks.map(({ kind, text, href, children }, index) => {
     const nested = children ? renderBlocks(children, variant) : null;
     switch (kind) {
@@ -65,7 +74,7 @@ function renderBlocks(blocks: Block[], variant: Variant): ReactNode {
         return <ul className="check-list" key={index}>{nested}</ul>;
       case "grid":
         return <ul className="card-grid content-card-list" key={index}>{children?.map((item, cardIndex) => (
-          <li className="plain-card" key={cardIndex}>{renderBlocks(item.children ?? [], variant)}</li>
+          <li className="plain-card" key={cardIndex}>{renderBlocks(item.children ?? [], variant, showPathwayIcons)}</li>
         ))}</ul>;
       case "item":
         return <li key={index}>{nested}</li>;
@@ -84,15 +93,17 @@ function renderBlocks(blocks: Block[], variant: Variant): ReactNode {
         return <EnquireButton key={index}>{text} <ArrowIcon /></EnquireButton>;
       case "self-check":
         return <button className="pill" type="button" disabled key={index}>{text}</button>;
-      case "link":
+      case "link": {
         if (!href) return null;
+        const Icon = showPathwayIcons && nested ? pathwayIcons[href] : undefined;
         if (href.startsWith("/")) return <Link
           className={nested ? "content-card-link" : "pill"}
           href={hrefFor(href, variant)}
           key={index}
-        >{nested ?? <>{text} <ArrowIcon /></>}</Link>;
+        >{Icon && <Icon aria-hidden="true" className="pathway-card-icon" size={24} strokeWidth={1.55} />}{nested ?? <>{text} <ArrowIcon /></>}</Link>;
         if (href.startsWith("https://wa.me/")) return <a className="pill" key={index} href={whatsAppHref()} target="_blank" rel="noopener noreferrer">{text} <ArrowIcon /></a>;
         return <a className="pill" href={href} key={index}>{text} <ArrowIcon /></a>;
+      }
       default:
         return <span key={index}>{text}</span>;
     }
@@ -132,7 +143,7 @@ export function ApprovedPage({ path, variant }: { path: string; variant: Variant
                     ) : null)}
                   </div>
                 </>
-              ) : renderBlocks(split ? blocks.slice(headingCount) : blocks, variant)}
+              ) : renderBlocks(split ? blocks.slice(headingCount) : blocks, variant, path === "pathways")}
             </PageSection>
           );
         })}
