@@ -218,18 +218,37 @@ export function useThopScenes(
     const heroCanvas = refs.scene.current;
     const mainHomepage = Boolean(healthspanProgress);
     const storyFigure = mainHomepage ? heroCanvas?.parentElement : undefined;
-    const storyPointer = new THREE.Vector2();
-    const storyTilt = new THREE.Vector2();
-    const onStoryPointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !storyFigure) return;
-      const bounds = storyFigure.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
-      storyPointer.set(
-        THREE.MathUtils.clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, -1, 1) * .14,
-        THREE.MathUtils.clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, -1, 1) * .08,
-      );
+    let pointerYaw = 0;
+    let storyYaw = 0;
+    let drag: { id: number; x: number; y: number; yaw: number; width: number; horizontal: boolean } | undefined;
+    const onStoryPointerDown = (event: PointerEvent) => {
+      if (!storyFigure || !event.isPrimary || event.button !== 0 || motion.matches || turnProgress < 1) return;
+      if (event.pointerType !== "mouse" && event.pointerType !== "touch") return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw: storyYaw, width: storyFigure.clientWidth, horizontal: false };
+      storyFigure.setPointerCapture(event.pointerId);
     };
-    const resetStoryPointer = () => { storyPointer.set(0, 0); };
+    const onStoryPointerMove = (event: PointerEvent) => {
+      if (!drag || drag.id !== event.pointerId || !drag.width) return;
+      const dx = event.clientX - drag.x;
+      if (!drag.horizontal) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(event.clientY - drag.y)) return;
+        drag.horizontal = true;
+        storyFigure?.setAttribute("data-dragging", "");
+      }
+      pointerYaw = drag.yaw - dx / drag.width * FULL_TURN;
+    };
+    const endStoryDrag = (event?: PointerEvent) => {
+      if (!drag || (event && drag.id !== event.pointerId)) return;
+      const { id } = drag;
+      drag = undefined;
+      storyFigure?.removeAttribute("data-dragging");
+      if (storyFigure?.hasPointerCapture(id)) storyFigure.releasePointerCapture(id);
+    };
+    const resetStoryPointer = () => {
+      endStoryDrag();
+      pointerYaw = 0;
+      storyYaw = 0;
+    };
     const pillCanvas = refs.healthspanPill.current;
     let pillEnvironment: THREE.WebGLRenderTarget | undefined;
     let pillEntrance = 0;
@@ -781,7 +800,13 @@ export function useThopScenes(
             turningStage = committed;
             if (mainHomepage) {
               // Rapid changes share the current turn so the model never jumps or drifts.
-              if (turnProgress === 1) turnProgress = 0;
+              if (turnProgress === 1) {
+                turnProgress = 0;
+                endStoryDrag();
+                pointerYaw = 0;
+                // Start the next turn from the closest equivalent of the manually selected view.
+                storyYaw = Math.atan2(Math.sin(storyYaw), Math.cos(storyYaw));
+              }
             } else {
               turnStart = turnAngle % FULL_TURN;
               turnProgress = 0;
@@ -799,15 +824,17 @@ export function useThopScenes(
             const distance = hero.camera.position.z;
             const horizontalSupport = humanRadius * Math.hypot(1, horizontal * Math.cos(HUMAN_TILT))
               + humanHalfHeight * horizontal * Math.sin(HUMAN_TILT);
-            hero.group.scale.setScalar(Math.min(baseScale * 1.34, distance * vertical / humanVerticalSupport, distance * horizontal / horizontalSupport));
+            hero.group.scale.setScalar(Math.min(baseScale * 1.57, distance * vertical / humanVerticalSupport, distance * horizontal / horizontalSupport));
           } else hero.group.scale.setScalar(baseScale);
-          if (reduceHeroMotion || turnProgress < 1) {
-            storyTilt.set(0, 0);
+          if (reduceHeroMotion) {
+            endStoryDrag();
+            pointerYaw = 0;
+            storyYaw = 0;
           } else {
-            storyTilt.lerp(storyPointer, 1 - Math.exp(-delta * 8));
-            if (storyTilt.distanceToSquared(storyPointer) < .00000001) storyTilt.copy(storyPointer);
+            storyYaw = THREE.MathUtils.damp(storyYaw, pointerYaw, turnProgress < 1 ? 16 : 18, delta);
+            if (Math.abs(storyYaw - pointerYaw) < .0001) storyYaw = pointerYaw;
           }
-          hero.group.rotation.set(HUMAN_TILT + storyTilt.y, reduceHeroMotion ? (mainHomepage ? HUMAN_FRONT_ANGLE : 0) : turnAngle + storyTilt.x, 0);
+          hero.group.rotation.set(HUMAN_TILT, reduceHeroMotion ? (mainHomepage ? HUMAN_FRONT_ANGLE : 0) : turnAngle + storyYaw, 0);
           heroStages.forEach(({ group }, index) => { group.visible = index === 1; });
         } else {
           // Keep one opaque sculpture in the depth buffer, and fade the composited canvas.
@@ -843,12 +870,11 @@ export function useThopScenes(
         hero.resize();
         hero.renderer.render(hero.scene, hero.camera);
         if (showInfographic) infographic?.render(hero.camera, hero.group.rotation.y);
-        if (control?.storyVisible) thopInfographic?.render(hero.camera, committed, target, turnProgress, storyTilt, delta, reduceHeroMotion);
+        if (control?.storyVisible) thopInfographic?.render(hero.camera, committed, target, turnProgress, storyYaw, delta, reduceHeroMotion);
       } else {
         infographic?.hide();
         thopInfographic?.hide();
         resetStoryPointer();
-        storyTilt.set(0, 0);
       }
       if (journey && !journey.renderer.getContext().isContextLost()) {
         const narrow = window.innerWidth < 700;
@@ -941,9 +967,11 @@ export function useThopScenes(
     window.addEventListener("scroll", updateJourney, { passive: true });
     window.addEventListener("resize", updateJourney, { passive: true });
     window.addEventListener("pointermove", onPointer, { passive: true });
+    storyFigure?.addEventListener("pointerdown", onStoryPointerDown);
     storyFigure?.addEventListener("pointermove", onStoryPointerMove, { passive: true });
-    storyFigure?.addEventListener("pointerleave", resetStoryPointer);
-    storyFigure?.addEventListener("pointercancel", resetStoryPointer);
+    storyFigure?.addEventListener("pointerup", endStoryDrag);
+    storyFigure?.addEventListener("pointercancel", endStoryDrag);
+    storyFigure?.addEventListener("lostpointercapture", endStoryDrag);
     pillSection?.addEventListener("pointermove", onPillPointerMove as EventListener, { passive: true });
     pillSection?.addEventListener("pointerleave", onPillPointerLeave);
     frame = window.requestAnimationFrame(render);
@@ -959,9 +987,12 @@ export function useThopScenes(
       window.removeEventListener("scroll", updateJourney);
       window.removeEventListener("resize", updateJourney);
       window.removeEventListener("pointermove", onPointer);
+      resetStoryPointer();
+      storyFigure?.removeEventListener("pointerdown", onStoryPointerDown);
       storyFigure?.removeEventListener("pointermove", onStoryPointerMove);
-      storyFigure?.removeEventListener("pointerleave", resetStoryPointer);
-      storyFigure?.removeEventListener("pointercancel", resetStoryPointer);
+      storyFigure?.removeEventListener("pointerup", endStoryDrag);
+      storyFigure?.removeEventListener("pointercancel", endStoryDrag);
+      storyFigure?.removeEventListener("lostpointercapture", endStoryDrag);
       pillSection?.removeEventListener("pointermove", onPillPointerMove as EventListener);
       pillSection?.removeEventListener("pointerleave", onPillPointerLeave);
       observer.disconnect();

@@ -3408,7 +3408,15 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 }
 .thop-step-description p { margin: 0; }
 .thop-step-figure { position: relative; height: min(60svh, 590px); min-width: 0; }
-.thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure { height: min(69svh, 660px); }
+.thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure {
+  height: min(76svh, 740px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+@media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure { cursor: grab; }
+  .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure[data-dragging] { cursor: grabbing; }
+}
 @media (max-width: 850px) {
   .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure { height: 100%; }
 }
@@ -3697,6 +3705,7 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
     gap: 10px;
   }
   .thop-step-figure { height: 100%; max-height: 44svh; }
+  .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure { max-height: 52svh; }
   .thop-step-control { bottom: calc(var(--thop-mobile-controls) + 4px); }
   .thop-steps-with-cards .hero-step-cards.thop-step-cards {
     position: relative;

@@ -72,7 +72,7 @@ export function createThopInfographic(root: SVGSVGElement, model: THREE.Group, c
     root.style.opacity = "0";
   }
 
-  function render(camera: THREE.Camera, step: number, target: number, turn: number, tilt: THREE.Vector2, delta: number, reduced: boolean) {
+  function render(camera: THREE.Camera, step: number, target: number, turn: number, yaw: number, delta: number, reduced: boolean) {
     if (!STEPS[step - 1]) { hide(); return; }
     // Keep the previous overlay attached during the opening fraction of the turn.
     const leaving = !reduced && Boolean(active && (active !== step || target !== step));
@@ -89,7 +89,7 @@ export function createThopInfographic(root: SVGSVGElement, model: THREE.Group, c
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
-    const frameKey = `${width}/${height}/${active}/${turn}/${tilt.x.toFixed(3)}/${tilt.y.toFixed(3)}/${reduced}`;
+    const frameKey = `${width}/${height}/${active}/${turn}/${yaw.toFixed(3)}/${reduced}`;
     if (reduced && frameKey === frame) return;
     const geometryChanged = frameKey !== frame;
     frame = frameKey;
