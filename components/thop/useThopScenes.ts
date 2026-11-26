@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { makeChapterSculpture, type ChapterSculpture } from "./chapterSculptures";
 import type { ChapterProgress } from "./useCinematicChapters";
 import { createContinuumInfographic } from "./continuumInfographic";
+import { createThopInfographic } from "./thopInfographicMotion";
 import { createHealthspanCapsule } from "./healthspan/healthspanCapsule";
 import { HERO_COPY_SWAP, type Variant } from "./types";
 
@@ -216,6 +217,19 @@ export function useThopScenes(
 
     const heroCanvas = refs.scene.current;
     const mainHomepage = Boolean(healthspanProgress);
+    const storyFigure = mainHomepage ? heroCanvas?.parentElement : undefined;
+    const storyPointer = new THREE.Vector2();
+    const storyTilt = new THREE.Vector2();
+    const onStoryPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !storyFigure) return;
+      const bounds = storyFigure.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      storyPointer.set(
+        THREE.MathUtils.clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, -1, 1) * .14,
+        THREE.MathUtils.clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, -1, 1) * .08,
+      );
+    };
+    const resetStoryPointer = () => { storyPointer.set(0, 0); };
     const pillCanvas = refs.healthspanPill.current;
     let pillEnvironment: THREE.WebGLRenderTarget | undefined;
     let pillEntrance = 0;
@@ -233,7 +247,9 @@ export function useThopScenes(
     };
     const onPillPointerLeave = () => { pillPointerX = pillPointerY = 0; };
     const infographicRoot = heroCanvas?.parentElement?.querySelector<HTMLElement>(".continuum-infographic");
+    const thopInfographicRoot = storyFigure?.querySelector<SVGSVGElement>(".thop-infographic");
     let infographic: ReturnType<typeof createContinuumInfographic> | undefined;
+    let thopInfographic: ReturnType<typeof createThopInfographic> | undefined;
     const journeyCanvas = refs.journey.current;
     let hero: SceneEnv | null = null;
     let journey: SceneEnv | null = null;
@@ -321,6 +337,7 @@ export function useThopScenes(
         }
       }
       if (infographicRoot && heroCanvas) infographic = createContinuumInfographic(infographicRoot, scene, heroCanvas);
+      if (thopInfographicRoot && heroCanvas) thopInfographic = createThopInfographic(thopInfographicRoot, scene, heroCanvas);
     };
 
     const compact = window.innerWidth < 900;
@@ -784,7 +801,13 @@ export function useThopScenes(
               + humanHalfHeight * horizontal * Math.sin(HUMAN_TILT);
             hero.group.scale.setScalar(Math.min(baseScale * 1.34, distance * vertical / humanVerticalSupport, distance * horizontal / horizontalSupport));
           } else hero.group.scale.setScalar(baseScale);
-          hero.group.rotation.set(HUMAN_TILT, reduceHeroMotion ? (mainHomepage ? HUMAN_FRONT_ANGLE : 0) : turnAngle, 0);
+          if (reduceHeroMotion || turnProgress < 1) {
+            storyTilt.set(0, 0);
+          } else {
+            storyTilt.lerp(storyPointer, 1 - Math.exp(-delta * 8));
+            if (storyTilt.distanceToSquared(storyPointer) < .00000001) storyTilt.copy(storyPointer);
+          }
+          hero.group.rotation.set(HUMAN_TILT + storyTilt.y, reduceHeroMotion ? (mainHomepage ? HUMAN_FRONT_ANGLE : 0) : turnAngle + storyTilt.x, 0);
           heroStages.forEach(({ group }, index) => { group.visible = index === 1; });
         } else {
           // Keep one opaque sculpture in the depth buffer, and fade the composited canvas.
@@ -820,8 +843,12 @@ export function useThopScenes(
         hero.resize();
         hero.renderer.render(hero.scene, hero.camera);
         if (showInfographic) infographic?.render(hero.camera, hero.group.rotation.y);
+        if (control?.storyVisible) thopInfographic?.render(hero.camera, committed, target, turnProgress, storyTilt, delta, reduceHeroMotion);
       } else {
         infographic?.hide();
+        thopInfographic?.hide();
+        resetStoryPointer();
+        storyTilt.set(0, 0);
       }
       if (journey && !journey.renderer.getContext().isContextLost()) {
         const narrow = window.innerWidth < 700;
@@ -914,6 +941,9 @@ export function useThopScenes(
     window.addEventListener("scroll", updateJourney, { passive: true });
     window.addEventListener("resize", updateJourney, { passive: true });
     window.addEventListener("pointermove", onPointer, { passive: true });
+    storyFigure?.addEventListener("pointermove", onStoryPointerMove, { passive: true });
+    storyFigure?.addEventListener("pointerleave", resetStoryPointer);
+    storyFigure?.addEventListener("pointercancel", resetStoryPointer);
     pillSection?.addEventListener("pointermove", onPillPointerMove as EventListener, { passive: true });
     pillSection?.addEventListener("pointerleave", onPillPointerLeave);
     frame = window.requestAnimationFrame(render);
@@ -921,6 +951,7 @@ export function useThopScenes(
     return () => {
       disposed = true;
       infographic?.dispose();
+      thopInfographic?.hide();
       if (pendingDiscoverModel) disposeTree(pendingDiscoverModel);
       heroCanvas?.style.removeProperty("--hero-scene-fade");
       window.cancelAnimationFrame(frame);
@@ -928,6 +959,9 @@ export function useThopScenes(
       window.removeEventListener("scroll", updateJourney);
       window.removeEventListener("resize", updateJourney);
       window.removeEventListener("pointermove", onPointer);
+      storyFigure?.removeEventListener("pointermove", onStoryPointerMove);
+      storyFigure?.removeEventListener("pointerleave", resetStoryPointer);
+      storyFigure?.removeEventListener("pointercancel", resetStoryPointer);
       pillSection?.removeEventListener("pointermove", onPillPointerMove as EventListener);
       pillSection?.removeEventListener("pointerleave", onPillPointerLeave);
       observer.disconnect();

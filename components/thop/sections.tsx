@@ -1,6 +1,7 @@
 "use client";
 
 import { CONTINUUM_MARKERS } from "./continuumInfographic";
+import { ThopInfographic } from "./ThopInfographic";
 
 import Image from "next/image";
 import { Bone, Brain, CalendarDays, ChartNoAxesColumnIncreasing, ChevronDown, ClipboardList, Clock, Dna, Droplet, HeartPulse, Hourglass, Layers, Leaf, MapPin, MessageCircle, Network, ShieldPlus, TestTube, TrendingUp, UserRound, Users, Waves } from "lucide-react";
@@ -278,7 +279,7 @@ export function ThopSteps({ canvasRef, spacer, stage, index, visible, selectStep
         </div>
         <div className="thop-step-figure">
           <canvas ref={canvasRef} id="scene" aria-label="Rotating human figure" />
-          {glassNavigation && (
+          {glassNavigation ? (
             <div className="continuum-infographic" role="group" aria-label="Anatomical indicators">
               {CONTINUUM_MARKERS.map(({ label, side }, index) => (
                 <div key={label} className="continuum-marker" data-side={side < 0 ? "left" : "right"} style={{ "--marker-delay": `${index * 45}ms` } as React.CSSProperties}>
@@ -290,7 +291,7 @@ export function ThopSteps({ canvasRef, spacer, stage, index, visible, selectStep
                 </div>
               ))}
             </div>
-          )}
+          ) : <ThopInfographic />}
         </div>
         <div className={`thop-step-description stage-copy${fade}`}>
           {discover && <MessageCircle className="thop-discover-icon" size={18} strokeWidth={1.4} aria-hidden="true" />}

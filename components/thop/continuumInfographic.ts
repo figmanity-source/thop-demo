@@ -10,7 +10,7 @@ export const CONTINUUM_MARKERS = [
   { label: "Back", x: .1, y: .55, side: -1, rear: true },
 ] as const;
 
-function indexModelSurface(mesh: THREE.Mesh) {
+export function indexModelSurface(mesh: THREE.Mesh) {
   const { geometry } = mesh;
   const positions = geometry.getAttribute("position");
   const indices = geometry.getIndex();
