@@ -4,11 +4,11 @@ const { lerp, smootherstep } = THREE.MathUtils;
 export type ChapterSculpture = "opening" | "assessment" | "preparation" | "centre";
 
 export function makeChapterSculpture(kind: ChapterSculpture, root: THREE.Group, chrome: THREE.MeshPhysicalMaterial) {
-  chrome.roughness = .19;
+  chrome.roughness = .1;
   chrome.envMapIntensity = 1.24;
   const steel = chrome.clone();
   steel.color.setHex(0xaeb2b7);
-  steel.roughness = .35;
+  steel.roughness = .24;
   const add = (shape: THREE.BufferGeometry, material = chrome) => {
     const mesh = new THREE.Mesh(shape, material);
     root.add(mesh);
