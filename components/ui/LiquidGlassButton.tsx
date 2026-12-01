@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import type { ButtonHTMLAttributes } from "react";
-import { createPillLensMap, supportsBackdropSvgFilter } from "./lensMap";
+import { createLensMap, createPillLensMap, supportsBackdropSvgFilter, SWITCH_LENS_BLUR } from "./lensMap";
 import "./liquid-glass-button.css";
 
 /** Elements that get the liquid glass button look. */
@@ -82,11 +82,11 @@ export function LiquidGlassEffects() {
     document.body.appendChild(svg);
     const made = new Map<string, string>();
 
-    const filterFor = (w: number, h: number) => {
-      const key = `${w}x${h}`;
+    const filterFor = (w: number, h: number, isNavPill: boolean) => {
+      const key = `${w}x${h}${isNavPill ? "-nav" : ""}`;
       const existing = made.get(key);
       if (existing) return existing;
-      const map = createPillLensMap(w, h, { band: 12, strength: 13 });
+      const map = isNavPill ? createPillLensMap(w, h, { band: 12, strength: 13 }) : createLensMap(w, h);
       if (!map) return null;
       const id = `lg-btn-${key}`;
       const filter = document.createElementNS(SVG_NS, "filter");
@@ -104,14 +104,22 @@ export function LiquidGlassEffects() {
       image.setAttribute("width", String(w));
       image.setAttribute("height", String(h));
       image.setAttribute("preserveAspectRatio", "none");
-      image.setAttribute("result", "map");
+      image.setAttribute("result", isNavPill ? "map" : "raw");
+      filter.appendChild(image);
+      if (!isNavPill) {
+        const blur = document.createElementNS(SVG_NS, "feGaussianBlur");
+        blur.setAttribute("in", "raw");
+        blur.setAttribute("stdDeviation", String(SWITCH_LENS_BLUR));
+        blur.setAttribute("result", "map");
+        filter.appendChild(blur);
+      }
       const disp = document.createElementNS(SVG_NS, "feDisplacementMap");
       disp.setAttribute("in", "SourceGraphic");
       disp.setAttribute("in2", "map");
       disp.setAttribute("scale", String(map.scale));
       disp.setAttribute("xChannelSelector", "R");
       disp.setAttribute("yChannelSelector", "G");
-      filter.append(image, disp);
+      filter.appendChild(disp);
       svg.appendChild(filter);
       made.set(key, id);
       return id;
@@ -127,7 +135,7 @@ export function LiquidGlassEffects() {
       const w = Math.round(width);
       const h = Math.round(parseFloat(lens.height));
       if (!w || !h) return;
-      const id = filterFor(w, h);
+      const id = filterFor(w, h, isNavPill);
       if (id) el.style.setProperty("--lg-filter", `url(#${id})`);
     };
 

@@ -1,3 +1,5 @@
+export const SWITCH_LENS_BLUR = 1.2;
+
 /**
  * Builds a displacement map (PNG data URL) for a rounded "lens" of the given size.
  * Centre is neutral (no shift); towards the rim the backdrop is sampled from further inside,
