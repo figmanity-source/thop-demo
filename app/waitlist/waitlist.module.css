@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
   font-family: "Hanken Grotesk";
   src: url("/waitlist/hanken-grotesk.ttf") format("truetype");
   font-weight: 100 900;
@@ -11,10 +11,9 @@
   --edge: calc(2.9 * var(--design-unit));
   min-height: 100svh;
   padding-bottom: calc(7 * var(--design-unit));
-  --lg-font: "Hanken Grotesk", Arial, sans-serif;
-  color-scheme: dark;
-  background: var(--bg-primary) var(--grad-cinematic);
-  color: var(--text-primary);
+  background: #f3f3f2;
+  color: #151515;
+  color-scheme: light;
   font-family: "Hanken Grotesk", Arial, sans-serif;
 }
 
@@ -26,7 +25,7 @@
   padding: calc(.52 * var(--design-unit)) var(--edge) 0;
 }
 
-.biovity, .thop { display: block; height: auto; filter: brightness(0) invert(.94); }
+.biovity, .thop { display: block; height: auto; }
 .thop { grid-area: thop; width: calc(14.5 * var(--design-unit)); }
 .biovity { grid-area: biovity; width: calc(11.3 * var(--design-unit)); }
 .copy {
@@ -42,19 +41,18 @@
   position: absolute;
   top: 0;
   inset-inline: calc(-2.25 * var(--design-unit));
-  border-top: 1px solid var(--border-secondary);
+  border-top: 1px solid #3b3b3b;
 }
 
 .copy h1 {
   margin: 0 0 calc(.8 * var(--design-unit));
   font-size: clamp(14px, calc(1.7 * var(--design-unit)), 35px);
-  font-weight: 500;
-  letter-spacing: -.025em;
+  font-weight: 650;
   line-height: 1.15;
 }
 
 .copy p { margin: 0; font-size: clamp(12px, calc(1.3 * var(--design-unit)), 27px); line-height: 1.25; }
-.copy p:last-child { color: var(--text-secondary); }
+.copy p:last-child { color: #464646; font-weight: 300; }
 
 .form {
   position: relative;
@@ -62,8 +60,8 @@
   margin: calc(2.5 * var(--design-unit)) auto 0;
   padding: calc(2 * var(--design-unit)) calc(5.8 * var(--design-unit)) calc(1.7 * var(--design-unit));
   border-radius: 30% / 42%;
-  background: linear-gradient(155deg, #ffffff13, transparent 62%), var(--surface-primary);
-  box-shadow: inset 0 0 0 1px var(--border-secondary), inset 0 1px 18px #ffffff09, 0 18px 52px var(--shadow-color);
+  background: #f2f2f1;
+  box-shadow: inset 5px 8px 16px #0002, inset -7px -8px 16px #fffc;
 }
 
 .form h2 {
@@ -75,16 +73,16 @@
 }
 
 .fields { display: grid; gap: calc(1.55 * var(--design-unit)); min-width: 0; margin: 0; padding: 0; border: 0; }
-.fields label { display: grid; text-align: center; text-transform: uppercase; color: var(--text-secondary); font-size: clamp(10px, calc(.95 * var(--design-unit)), 18px); }
+.fields label { display: grid; text-align: center; text-transform: uppercase; color: #343434; font-size: clamp(10px, calc(.95 * var(--design-unit)), 18px); }
 .fields input, .fields textarea {
   width: 100%;
   min-height: calc(2.05 * var(--design-unit));
   padding: 0 0 3px;
   border: 0;
-  border-bottom: 1px solid var(--border-secondary);
+  border-bottom: 1px solid #0002;
   border-radius: 0;
   background: transparent;
-  color: var(--text-primary);
+  color: #151515;
   font: inherit;
   font-size: 16px;
   text-align: center;
@@ -92,42 +90,44 @@
 }
 
 .fields textarea { height: calc(6.8 * var(--design-unit)); resize: none; }
-.fields :is(input, textarea):focus { outline: none; border-bottom-color: var(--metal-highlight); }
+.fields :is(input, textarea):focus { outline: none; border-bottom-color: #343434; }
 .fields button {
-  --lg-tracking: .08em;
+  --lg-button-background: #a6a6a6;
+  --lg-button-text: #151515;
+  --lg-font: "Hanken Grotesk", Arial, sans-serif;
   --lg-font-size: clamp(12px, calc(1.34 * var(--design-unit)), 27px);
+  --lg-tracking: .08em;
   justify-content: center;
   justify-self: center;
   width: min(calc(17.6 * var(--design-unit)), 100%);
   min-height: max(32px, calc(2.8 * var(--design-unit)));
   margin: calc(1.75 * var(--design-unit)) 0 0;
-  border: 1px solid var(--border-secondary);
+  border: 0;
   border-radius: 999px;
-  background: linear-gradient(160deg, #ffffff30, #ffffff04 52%, #ffffff18), var(--bg-secondary);
-  color: var(--text-primary);
-  box-shadow: inset 0 1px 1px #ffffff45, 0 4px 14px #0002;
+  background: #a6a6a6;
+  color: #151515;
   cursor: pointer;
   font: inherit;
   font-size: clamp(12px, calc(1.34 * var(--design-unit)), 27px);
   font-weight: 500;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: background-color 160ms ease;
 }
 
-.fields button:enabled:hover { border-color: var(--accent-primary); box-shadow: inset 0 1px 2px #ffffff65, 0 4px 14px #0003; }
-.fields button:focus-visible { outline: 2px solid var(--metal-highlight); outline-offset: 3px; }
+.fields button:enabled:hover { --lg-button-background: #969696; }
+.fields button:focus-visible { outline: 2px solid #343434; outline-offset: 3px; }
 .fields button:disabled { cursor: default; }
 .feedback { margin: 0; min-height: calc(1.15 * var(--design-unit)); font-size: 13px; line-height: 18px; text-align: center; }
 .feedback:not(:empty) { margin-top: 6px; }
-.feedback[data-error="true"] { color: #ffc3bb; }
+.feedback[data-error="true"] { color: #803630; }
 
 @media (max-width: 760px) {
-  .page { --design-unit: 1vw; --edge: 5.9vw; padding-bottom: 21vw; }
+  .page { --design-unit: 1vw; --edge: 5.9vw; padding-bottom: 36px; }
   .intro {
     grid-template-areas: "thop" "copy" "biovity";
     grid-template-columns: 1fr;
     padding-top: 8.5vw;
     padding-bottom: 2.3vw;
-    border-bottom: 1px solid var(--border-secondary);
+    border-bottom: 1px solid #6c6c6c;
   }
   .thop { width: 35vw; margin-left: -2.4vw; }
   .biovity { width: 20vw; justify-self: end; margin: 8.2vw -1.7vw 0 0; }
@@ -137,18 +137,18 @@
   .copy p { font-size: 3.25vw; }
   .copy p:last-child { font-size: 3vw; }
   .form {
-    width: 65vw;
-    margin-top: 7.9vw;
-    min-height: 95vw;
-    padding: 5.7vw 6.1vw 8vw;
-    border-radius: 36% / 30%;
+    width: min(84vw, 420px);
+    margin-top: clamp(22px, 6vw, 36px);
+    padding: 30px clamp(26px, 8vw, 54px) 26px;
+    border-radius: 32% / 24%;
+    box-shadow: inset -5px 6px 12px #0003, inset 5px -6px 12px #fffd;
   }
-  .form h2 { margin-bottom: 6.3vw; font-size: 4.45vw; }
-  .fields { gap: 3.4vw; }
-  .fields label { font-size: clamp(10px, 2.22vw, 17px); }
-  .fields input { min-height: 4vw; }
-  .fields textarea { height: 15.1vw; }
-  .fields button { width: 44vw; min-height: max(32px, 7vw); margin-top: 7vw; font-size: 3.25vw; }
+  .form h2 { margin-bottom: 18px; font-size: clamp(17px, 4.45vw, 24px); }
+  .fields { gap: 14px; }
+  .fields label { font-size: 12px; }
+  .fields input { min-height: 44px; }
+  .fields textarea { height: 78px; }
+  .fields button { --lg-font-size: 14px; width: min(100%, 200px); min-height: 44px; margin-top: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

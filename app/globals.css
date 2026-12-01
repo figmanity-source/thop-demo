@@ -1620,19 +1620,30 @@ footer strong,.footer-links a{color:var(--text-primary)!important}
   gap: 0;
   height: var(--hero-card-height);
   padding: clamp(12px, 1.25vw, 24px);
-  border: 1px solid #ffffff30;
+  border: 1px solid #cbd8ef40;
   border-radius: 16px;
-  background: linear-gradient(145deg, #ffffff10, #ffffff02 75%), #ffffff06;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 6px 12px #0004, inset 0 1px 0 #ffffff15;
+  background:
+    radial-gradient(95% 83% at 0% 0%, #ffffff28, transparent 67%),
+    radial-gradient(85% 98% at 100% 110%, #b7c5dc24, transparent 68%),
+    #1b1d2461;
+  -webkit-backdrop-filter: blur(7px) saturate(1.15);
+  backdrop-filter: var(--lg-filter, blur(6px)) blur(.65px) saturate(1.15);
+  box-shadow: inset 1px 1px 2px #ffffff65, inset -1px -1px 2px #c7d7f23b, 0 10px 25px #0006;
   color: #f6f6f6;
   text-align: left;
   white-space: normal;
   transition: transform .3s ease, background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
+@media (prefers-reduced-transparency: reduce) {
+  .hero-premium-cards .hero-step-cards button {
+    background-color: #25272c;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 .hero-premium-cards .hero-step-cards button[aria-current="step"] {
   border-color: #ffffffe0;
-  background: linear-gradient(145deg, #ffffff22, #ffffff04 75%), #ffffff10;
+  background-color: #44474d9c;
   box-shadow: 0 0 12px #ffffff52, inset 0 1px 7px #ffffff4f, 0 6px 12px #0005;
 }
 .hero-premium-cards .hero-step-cards button .hero-card-number {

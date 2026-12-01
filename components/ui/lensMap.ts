@@ -46,10 +46,10 @@ export function supportsBackdropSvgFilter() {
 }
 
 /**
- * Displacement map for a horizontal or vertical capsule: a band along the rim samples the
+ * Displacement map for a capsule or rounded rectangle: a band along the rim samples the
  * backdrop from further inside, so what's behind bends and bulges at the edge like a glass dome.
  */
-export function createPillLensMap(width: number, height: number, { band = 14, strength = 9 } = {}) {
+export function createPillLensMap(width: number, height: number, { band = 14, strength = 9, radius = Infinity } = {}) {
   const w = Math.max(2, Math.round(width));
   const h = Math.max(2, Math.round(height));
   const canvas = document.createElement("canvas");
@@ -58,14 +58,14 @@ export function createPillLensMap(width: number, height: number, { band = 14, st
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   const img = ctx.createImageData(w, h);
-  const r = Math.min(w, h) / 2;
+  const r = Math.min(radius, w / 2, h / 2);
   const scale = strength * 2.2;
   const b = Math.min(band, r);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const px = x + 0.5;
       const py = y + 0.5;
-      // Nearest point on the pill's centre segment.
+      // Nearest point on the inner rectangle, or centre segment for a capsule.
       const cx = Math.min(Math.max(px, r), w - r);
       const cy = Math.min(Math.max(py, r), h - r);
       const vx = px - cx;

@@ -10,6 +10,7 @@ export const LIQUID_GLASS_SELECTOR =
   ".liquid-glass-btn, .lg-site-scope :is(.pill, .discover-consultation, #home-content #enquiry, .header-enquire, .enquiry-submit)";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
+const HERO_CARD_SELECTOR = ".lg-site-scope .hero-premium-cards .hero-step-cards button";
 
 /**
  * Mount once per page. Builds a size-matched glass refraction filter for every liquid glass button
@@ -82,11 +83,12 @@ export function LiquidGlassEffects() {
     document.body.appendChild(svg);
     const made = new Map<string, string>();
 
-    const filterFor = (w: number, h: number, isNavPill: boolean) => {
-      const key = `${w}x${h}${isNavPill ? "-nav" : ""}`;
+    const filterFor = (w: number, h: number, radius?: number) => {
+      const key = `${w}x${h}${radius === undefined ? "" : radius === Infinity ? "-nav" : `-r${radius}`}`;
       const existing = made.get(key);
       if (existing) return existing;
-      const map = isNavPill ? createPillLensMap(w, h, { band: 12, strength: 13 }) : createLensMap(w, h);
+      const isSurface = radius !== undefined;
+      const map = isSurface ? createPillLensMap(w, h, { band: 12, strength: 13, radius }) : createLensMap(w, h);
       if (!map) return null;
       const id = `lg-btn-${key}`;
       const filter = document.createElementNS(SVG_NS, "filter");
@@ -104,9 +106,9 @@ export function LiquidGlassEffects() {
       image.setAttribute("width", String(w));
       image.setAttribute("height", String(h));
       image.setAttribute("preserveAspectRatio", "none");
-      image.setAttribute("result", isNavPill ? "map" : "raw");
+      image.setAttribute("result", isSurface ? "map" : "raw");
       filter.appendChild(image);
-      if (!isNavPill) {
+      if (!isSurface) {
         const blur = document.createElementNS(SVG_NS, "feGaussianBlur");
         blur.setAttribute("in", "raw");
         blur.setAttribute("stdDeviation", String(SWITCH_LENS_BLUR));
@@ -128,19 +130,21 @@ export function LiquidGlassEffects() {
     const apply = (el: HTMLElement) => {
       if (!el.offsetWidth || !el.offsetHeight) return;
       const isNavPill = el.matches("#primaryNav .nav-highlight");
-      const lens = getComputedStyle(el, isNavPill ? null : "::after");
+      const isHeroCard = el.matches(HERO_CARD_SELECTOR);
+      const lens = getComputedStyle(el, isNavPill || isHeroCard ? null : "::after");
       const width = isNavPill
         ? parseFloat(lens.getPropertyValue("--nav-highlight-width")) + 2 * parseFloat(lens.getPropertyValue("--nav-highlight-padding"))
         : parseFloat(lens.width);
-      const w = Math.round(width);
-      const h = Math.round(parseFloat(lens.height));
+      const w = isHeroCard ? el.offsetWidth : Math.round(width);
+      const h = isHeroCard ? el.offsetHeight : Math.round(parseFloat(lens.height));
       if (!w || !h) return;
-      const id = filterFor(w, h, isNavPill);
+      const radius = isHeroCard ? Math.round(parseFloat(lens.borderTopLeftRadius)) : isNavPill ? Infinity : undefined;
+      const id = filterFor(w, h, radius);
       if (id) el.style.setProperty("--lg-filter", `url(#${id})`);
     };
 
     const observer = new ResizeObserver((entries) => entries.forEach((entry) => apply(entry.target as HTMLElement)));
-    const observeAll = () => document.querySelectorAll<HTMLElement>(`${LIQUID_GLASS_SELECTOR}, #primaryNav .nav-highlight`).forEach((el) => observer.observe(el));
+    const observeAll = () => document.querySelectorAll<HTMLElement>(`${LIQUID_GLASS_SELECTOR}, #primaryNav .nav-highlight, ${HERO_CARD_SELECTOR}`).forEach((el) => observer.observe(el));
     observeAll();
     const mutations = new MutationObserver(observeAll);
     mutations.observe(document.body, { childList: true, subtree: true });
