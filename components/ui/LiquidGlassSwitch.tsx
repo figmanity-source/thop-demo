@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from "react";
-import { createLensMap, supportsBackdropSvgFilter } from "./lensMap";
+import { createLensMap, supportsBackdropSvgFilter, SWITCH_LENS_BLUR } from "./lensMap";
 import styles from "./LiquidGlassSwitch.module.css";
 
 type Size = "sm" | "md" | "lg" | "xl";
@@ -167,7 +167,7 @@ export function LiquidGlassSwitch({
         <svg className={styles.defs} aria-hidden="true" focusable="false" width="0" height="0">
           <filter id={filterId} x="0" y="0" width={kw} height={kh} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
             <feImage href={lens.url} x="0" y="0" width={kw} height={kh} preserveAspectRatio="none" result="raw" />
-            <feGaussianBlur in="raw" stdDeviation="1.2" result="map" />
+            <feGaussianBlur in="raw" stdDeviation={SWITCH_LENS_BLUR} result="map" />
             <feDisplacementMap in="SourceGraphic" in2="map" scale={lens.scale} xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </svg>

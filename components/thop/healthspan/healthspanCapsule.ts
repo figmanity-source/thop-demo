@@ -32,7 +32,7 @@ function shellGeometry() {
 }
 
 export function createHealthspanCapsule(root: THREE.Group, material: THREE.MeshPhysicalMaterial, grid?: SVGGElement | null) {
-  material.roughness = .17;
+  material.roughness = .1;
   material.envMapIntensity = 1.28;
   const shellMaterial = material.clone();
   shellMaterial.vertexColors = true;

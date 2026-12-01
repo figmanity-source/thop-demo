@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { LiquidGlassButton, LiquidGlassEffects } from "@/components/ui/LiquidGlassButton";
 import { parseWaitlistFields, waitlistLimits } from "./fields";
 import styles from "./waitlist.module.css";
 
@@ -70,9 +71,10 @@ export function WaitlistForm() {
           Message
           <textarea name="message" rows={2} maxLength={waitlistLimits.message} />
         </label>
-        <button type="submit">{status === "loading" ? "JOINING…" : "JOIN THE WAITLIST"}</button>
+        <LiquidGlassButton type="submit">{status === "loading" ? "JOINING…" : "JOIN THE WAITLIST"}</LiquidGlassButton>
       </fieldset>
       <p className={styles.feedback} data-error={status === "error"} role="status">{feedback}</p>
+      <LiquidGlassEffects />
     </form>
   );
 }

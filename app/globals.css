@@ -1255,42 +1255,6 @@ button.pill.fill:hover,
 .sheet-light .pill.fill:hover,
 .enquiry-submit:hover{background:var(--metal-highlight)!important;color:var(--button-text)!important}
 
-.site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled) {
-  position: relative;
-  isolation: isolate;
-  border-radius: 999px;
-  background: linear-gradient(160deg, #ffffff30, #ffffff04 52%, #ffffff18),
-    color-mix(in srgb, var(--bg-secondary) 62%, transparent) !important;
-  border-color: color-mix(in srgb, var(--text-primary) 32%, transparent) !important;
-  color: var(--text-primary) !important;
-  backdrop-filter: blur(20px) saturate(135%);
-  box-shadow: inset 0 1px 1px #ffffff45, inset 0 -1px 3px #ffffff17, 0 4px 14px #0002;
-  transition: border-color 250ms, box-shadow 250ms;
-}
-.site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(ellipse at 24% 0%, #ffffff44, transparent 68%);
-  opacity: .65;
-  pointer-events: none;
-  z-index: -1;
-  transition: opacity 250ms;
-}
-.site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled):is(:hover, :focus-visible) {
-  border-color: color-mix(in srgb, var(--text-primary) 58%, transparent) !important;
-  box-shadow: inset 0 1px 2px #ffffff65, inset 0 -1px 3px #ffffff25, 0 6px 16px #0003;
-}
-.site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled):is(:hover, :focus-visible)::before {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled),
-  .site :is(header .header-enquire, #home-content.main-homepage :is(.pill, .discover-consultation, #enquiry)):not(:disabled)::before {
-    transition: none;
-  }
-}
 footer{
   background:var(--bg-primary)!important;
   color:var(--text-muted)!important;
@@ -1656,19 +1620,30 @@ footer strong,.footer-links a{color:var(--text-primary)!important}
   gap: 0;
   height: var(--hero-card-height);
   padding: clamp(12px, 1.25vw, 24px);
-  border: 1px solid #ffffff30;
+  border: 1px solid #cbd8ef40;
   border-radius: 16px;
-  background: linear-gradient(145deg, #ffffff10, #ffffff02 75%), #ffffff06;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 6px 12px #0004, inset 0 1px 0 #ffffff15;
+  background:
+    radial-gradient(95% 83% at 0% 0%, #ffffff28, transparent 67%),
+    radial-gradient(85% 98% at 100% 110%, #b7c5dc24, transparent 68%),
+    #1b1d2461;
+  -webkit-backdrop-filter: blur(7px) saturate(1.15);
+  backdrop-filter: var(--lg-filter, blur(6px)) blur(.65px) saturate(1.15);
+  box-shadow: inset 1px 1px 2px #ffffff65, inset -1px -1px 2px #c7d7f23b, 0 10px 25px #0006;
   color: #f6f6f6;
   text-align: left;
   white-space: normal;
   transition: transform .3s ease, background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
+@media (prefers-reduced-transparency: reduce) {
+  .hero-premium-cards .hero-step-cards button {
+    background-color: #25272c;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 .hero-premium-cards .hero-step-cards button[aria-current="step"] {
   border-color: #ffffffe0;
-  background: linear-gradient(145deg, #ffffff22, #ffffff04 75%), #ffffff10;
+  background-color: #44474d9c;
   box-shadow: 0 0 12px #ffffff52, inset 0 1px 7px #ffffff4f, 0 6px 12px #0005;
 }
 .hero-premium-cards .hero-step-cards button .hero-card-number {
@@ -3230,47 +3205,42 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   .is-complete .loader-check > * { stroke-dashoffset: 0; }
 }
 
-/* Shared desktop navigation light */
+/* Shared desktop navigation pill */
 #primaryNav .nav-highlight { display: none; }
 @media (min-width: 901px) {
-  header #primaryNav { position: relative; }
+  header #primaryNav { position: relative; isolation: isolate; }
   header #primaryNav a[aria-current] { text-decoration: none; }
   header #primaryNav a:focus-visible { opacity: 1; }
   #primaryNav .nav-highlight {
+    --nav-highlight-padding: 14px;
     position: absolute;
     display: block;
+    top: 50%;
     left: 0;
-    bottom: -10px;
-    width: var(--nav-highlight-width, 0px);
-    height: 1px;
-    transform: translateX(var(--nav-highlight-x, 0px));
-    background: linear-gradient(90deg, transparent, #ffffff65 22%, #fff 50%, #ffffff65 78%, transparent);
-    box-shadow: 0 0 5px #ffffff56;
+    z-index: -1;
+    width: calc(var(--nav-highlight-width, 0px) + 2 * var(--nav-highlight-padding));
+    height: 32px;
+    transform: translate(calc(var(--nav-highlight-x, 0px) - var(--nav-highlight-padding)), -50%);
+    border-radius: 999px;
+    background: linear-gradient(145deg, #9398a16b, #63666da8);
+    -webkit-backdrop-filter: blur(5px) saturate(1.15);
+    backdrop-filter: var(--lg-filter, blur(3px)) blur(.65px) saturate(1.15);
+    box-shadow: inset 0 0 0 1px #ffffff21, inset 0 1px 2px #ffffff49, inset 0 -1px 2px #a9b9d22c;
     opacity: 0;
     pointer-events: none;
     transition: transform .38s cubic-bezier(.22,.8,.22,1), width .38s cubic-bezier(.22,.8,.22,1), opacity .24s ease;
   }
   #primaryNav .nav-highlight[data-visible] { opacity: 1; }
-  #primaryNav .nav-highlight::before,
-  #primaryNav .nav-highlight::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  #primaryNav .nav-highlight {
+    background: #53555a;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
-  #primaryNav .nav-highlight::before {
-    inset: -6px -35%;
-    background: radial-gradient(ellipse at center, #ffffff35, #ffffff0d 45%, transparent 72%);
-  }
-  #primaryNav .nav-highlight::after {
-    inset: -1px 31%;
-    background: radial-gradient(ellipse at center, #fff 0%, #fffffff0 25%, transparent 75%);
-    filter: drop-shadow(0 0 4px #fff7);
-    transition: filter .3s ease;
-  }
-  #primaryNav .nav-highlight[data-preview]::after { filter: drop-shadow(0 0 5px #fffc); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #primaryNav .nav-highlight, #primaryNav .nav-highlight::after { transition: none; }
+  #primaryNav .nav-highlight { transition: none; }
 }
 
 /* Static landing and the dedicated THOP step sequence */
@@ -3409,7 +3379,7 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
 .thop-step-description p { margin: 0; }
 .thop-step-figure { position: relative; height: min(60svh, 590px); min-width: 0; }
 .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure {
-  height: min(76svh, 740px);
+  height: min(84svh, 850px, calc(100svh - 136px));
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
@@ -3421,6 +3391,7 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
   .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure { height: 100%; }
 }
 @media (min-width: 851px) {
+  .thop-steps-stage:not(.thop-steps-with-cards) { padding-block: 76px 60px; }
   .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure {
     /* Use the column gutters to give the outstretched arms room to turn. */
     margin-inline: calc(-.85 * clamp(16px, 2vw, 38px));
@@ -3705,7 +3676,8 @@ main .page-block { padding-block: clamp(42px, 6vw, 96px); scroll-margin-top: 80p
     gap: 10px;
   }
   .thop-step-figure { height: 100%; max-height: 44svh; }
-  .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure { max-height: 52svh; }
+  .thop-steps-stage:not(.thop-steps-with-cards) { padding-bottom: calc(var(--thop-mobile-controls) + 36px); }
+  .thop-steps-stage:not(.thop-steps-with-cards) .thop-step-figure { max-height: 56svh; }
   .thop-step-control { bottom: calc(var(--thop-mobile-controls) + 4px); }
   .thop-steps-with-cards .hero-step-cards.thop-step-cards {
     position: relative;

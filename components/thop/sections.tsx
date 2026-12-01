@@ -307,9 +307,11 @@ export function ThopSteps({ canvasRef, spacer, stage, index, visible, selectStep
             </button>
           ))}
         </div>
-        <div className="stage-progress" aria-hidden="true">
-          <i style={{ width: "var(--hero-scroll-progress, 0%)" }} />
-        </div>
+        {glassNavigation && (
+          <div className="stage-progress" aria-hidden="true">
+            <i style={{ width: "var(--hero-scroll-progress, 0%)" }} />
+          </div>
+        )}
       </section>
     </div>
   );

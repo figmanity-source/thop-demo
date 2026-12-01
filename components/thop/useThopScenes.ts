@@ -7,6 +7,7 @@ import type { ChapterProgress } from "./useCinematicChapters";
 import { createContinuumInfographic } from "./continuumInfographic";
 import { createThopInfographic } from "./thopInfographicMotion";
 import { createHealthspanCapsule } from "./healthspan/healthspanCapsule";
+import { createStudioHdri } from "./studioHdri";
 import { HERO_COPY_SWAP, type Variant } from "./types";
 
 export type HeroSceneControl = {
@@ -48,50 +49,7 @@ type ExtraKind = ChapterSculpture | "testOne" | "testTwo" | "testThree" | "twin"
 const HUMAN_TILT = .035;
 const HUMAN_FRONT_ANGLE = THREE.MathUtils.degToRad(36);
 const FULL_TURN = 2 * Math.PI;
-const CAMERA_FRAME_MARGIN = .94;
-
-function studioEnvironment(renderer: THREE.WebGLRenderer, theme: Variant) {
-  const light = theme === "light";
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const room = new THREE.Scene();
-  room.add(new THREE.AmbientLight(light ? 0xf7f7f5 : 0xe8e8ea, light ? 0.35 : 0.18));
-  const shell = new THREE.Mesh(
-    new THREE.BoxGeometry(18, 18, 18),
-    new THREE.MeshStandardMaterial({ color: light ? 0xd5d7da : 0x141416, roughness: 0.72, metalness: 0.35, side: THREE.BackSide }),
-  );
-  room.add(shell);
-  const panel = (color: number, position: [number, number, number], scale: [number, number, number], intensity: number) => {
-    const mesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(1, 1),
-      new THREE.MeshStandardMaterial({
-        color,
-        emissive: color,
-        emissiveIntensity: intensity,
-        roughness: 0.45,
-        metalness: 0.2,
-        side: THREE.DoubleSide,
-      }),
-    );
-    mesh.position.set(...position);
-    mesh.scale.set(...scale);
-    mesh.lookAt(0, 0, 0);
-    room.add(mesh);
-  };
-  panel(light ? 0xf7f7f5 : 0xffffff, [-4.5, 4.2, 4], [8, 7, 1], light ? 0.55 : 6.4);
-  panel(light ? 0x111214 : 0xd5d7da, [5.2, 0.6, 3.2], [4, 9, 1], light ? 0.05 : 2.4);
-  panel(light ? 0x2a2c30 : 0xf5f5f5, [0.4, 2.4, -5.4], [10, 4, 1], light ? 0.08 : 3.2);
-  const target = pmrem.fromScene(room, 0.04);
-  room.traverse((obj) => {
-    if (obj instanceof THREE.Mesh) {
-      obj.geometry.dispose();
-      const material = obj.material;
-      if (Array.isArray(material)) material.forEach((item) => item.dispose());
-      else material.dispose();
-    }
-  });
-  pmrem.dispose();
-  return target;
-}
+const CAMERA_FRAME_MARGIN = .97;
 
 function disposeTree(root: THREE.Object3D) {
   const seen = new Set<THREE.BufferGeometry | THREE.Material>();
@@ -112,7 +70,7 @@ function disposeTree(root: THREE.Object3D) {
   });
 }
 
-function makeScene(canvas: HTMLCanvasElement, compact = false, theme: Variant = "dark"): SceneEnv {
+function makeScene(canvas: HTMLCanvasElement, compact: boolean, theme: Variant, environment: THREE.Texture): SceneEnv {
   const light = theme === "light";
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -129,6 +87,19 @@ function makeScene(canvas: HTMLCanvasElement, compact = false, theme: Variant = 
   renderer.toneMappingExposure = light ? 0.98 : 1.28;
 
   const scene = new THREE.Scene();
+  const source = environment.clone();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  let reflection: THREE.WebGLRenderTarget;
+  try {
+    reflection = pmrem.fromEquirectangular(source);
+  } catch (error) {
+    renderer.dispose();
+    throw error;
+  } finally {
+    source.dispose();
+    pmrem.dispose();
+  }
+  scene.environment = reflection.texture;
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
   camera.position.set(0, 0, 9);
   scene.add(new THREE.AmbientLight(light ? 0xf7f7f5 : 0xe8e8ea, light ? 0.7 : 0.42));
@@ -144,12 +115,12 @@ function makeScene(canvas: HTMLCanvasElement, compact = false, theme: Variant = 
   scene.add(rim);
 
   const mat = new THREE.MeshPhysicalMaterial({
-    color: light ? 0x3e4248 : 0xe4e6e8,
+    color: light ? 0x9ca1a7 : 0xe4e6e8,
     metalness: 1,
-    roughness: light ? 0.22 : 0.08,
+    roughness: light ? 0.12 : 0.085,
     clearcoat: 0.45,
     clearcoatRoughness: 0.08,
-    envMapIntensity: light ? 0.42 : 1.65,
+    envMapIntensity: light ? .92 : 1.26,
     side: THREE.DoubleSide,
   });
   const group = new THREE.Group();
@@ -185,6 +156,7 @@ function makeScene(canvas: HTMLCanvasElement, compact = false, theme: Variant = 
     dispose() {
       observer.disconnect();
       disposeTree(scene);
+      reflection.dispose();
       renderer.dispose();
     },
   };
@@ -213,7 +185,7 @@ export function useThopScenes(
     let visualProgress = 0;
     let mouseX = 0;
     let mouseY = 0;
-    let heroEnv: THREE.WebGLRenderTarget | null = null;
+    const studioHdri = createStudioHdri();
 
     const heroCanvas = refs.scene.current;
     const mainHomepage = Boolean(healthspanProgress);
@@ -250,7 +222,6 @@ export function useThopScenes(
       storyYaw = 0;
     };
     const pillCanvas = refs.healthspanPill.current;
-    let pillEnvironment: THREE.WebGLRenderTarget | undefined;
     let pillEntrance = 0;
     let renderPill: ReturnType<typeof createHealthspanCapsule> | undefined;
     let stillFrameSize = "";
@@ -304,8 +275,7 @@ export function useThopScenes(
         if (child instanceof THREE.Mesh) child.geometry.dispose();
         discover.group.remove(child);
       }
-      discover.material.roughness = 0.24;
-      discover.material.metalness = 0.82;
+      discover.material.roughness = 0.09;
       discover.group.add(scene);
       if (mainHomepage && hero) {
         // Bound the full turn using the original mesh, before applying the hero scale.
@@ -362,19 +332,7 @@ export function useThopScenes(
     const compact = window.innerWidth < 900;
     try {
       if (heroCanvas) {
-        hero = makeScene(heroCanvas, compact, theme);
-        heroEnv = studioEnvironment(hero.renderer, theme);
-        hero.scene.environment = heroEnv.texture;
-        hero.mat.color.set(theme === "light" ? 0x3e4248 : 0xe4e6e8);
-        hero.mat.metalness = 1;
-        hero.mat.roughness = theme === "light" ? 0.22 : 0.08;
-        hero.mat.clearcoat = 0.45;
-        hero.mat.clearcoatRoughness = 0.08;
-        hero.mat.envMapIntensity = theme === "light" ? 0.42 : 1.65;
-        hero.mat.transparent = false;
-        hero.mat.opacity = 1;
-        hero.mat.depthWrite = true;
-        hero.renderer.toneMappingExposure = theme === "light" ? 0.98 : 1.32;
+        hero = makeScene(heroCanvas, compact, theme, studioHdri);
         const tube = compact ? 10 : 18;
         const loop = compact ? 72 : 140;
         let usingTemplate = true;
@@ -461,8 +419,7 @@ export function useThopScenes(
         }
       }
       if (journeyCanvas) {
-        journey = makeScene(journeyCanvas, compact, theme);
-        if (heroEnv) journey.scene.environment = heroEnv.texture;
+        journey = makeScene(journeyCanvas, compact, theme, studioHdri);
         environments.push(journey);
       }
     } catch (error) {
@@ -511,7 +468,7 @@ export function useThopScenes(
 
     const extras: Array<{
       env: SceneEnv; kind: ExtraKind; canvas: HTMLCanvasElement;
-      lighting?: THREE.WebGLRenderTarget; animate?: ReturnType<typeof makeChapterSculpture>;
+      animate?: ReturnType<typeof makeChapterSculpture>;
       chapter?: string; stillSize?: string;
     }> = [];
     const visible = new Set<HTMLCanvasElement>();
@@ -519,42 +476,37 @@ export function useThopScenes(
     const addExtra = (canvas: HTMLCanvasElement | null, kind: ExtraKind) => {
       if (!canvas) return;
       let pending: SceneEnv | undefined;
-      let lighting: THREE.WebGLRenderTarget | undefined;
       const chapter = kind === "opening" ? "why" : canvas.closest("section")?.id;
       try {
-        const env = makeScene(canvas, window.innerWidth < 900, theme);
+        const env = makeScene(canvas, window.innerWidth < 900, theme, studioHdri);
         pending = env;
         if (kind === "healthspan") {
-          pillEnvironment = studioEnvironment(env.renderer, theme);
-          env.scene.environment = pillEnvironment.texture;
           renderPill = createHealthspanCapsule(env.group, env.mat, pillGrid);
           environments.push(env);
           extras.push({ env, kind, canvas });
           return;
         }
         if (chapterProgress) {
-          lighting = studioEnvironment(env.renderer, theme);
-          env.scene.environment = lighting.texture;
           if (kind === "opening" || kind === "assessment" || kind === "preparation" || kind === "centre") {
             const animate = makeChapterSculpture(kind, env.group, env.mat);
             if (kind === "opening") env.renderer.toneMappingExposure = 1.07;
-            extras.push({ env, kind, canvas, lighting, animate, chapter });
+            extras.push({ env, kind, canvas, animate, chapter });
             environments.push(env);
             return;
           }
-        } else if (heroEnv) env.scene.environment = heroEnv.texture;
+        }
         const chrome = env.mat;
         const darkMetal = new THREE.MeshPhysicalMaterial({
-          color: theme === "light" ? 0x2c2e32 : 0x3a3c40,
+          color: theme === "light" ? 0x82888e : 0x888e95,
           metalness: 1,
-          roughness: 0.22,
+          roughness: 0.16,
           clearcoat: 0.28,
           clearcoatRoughness: 0.16,
         });
         const glass = new THREE.MeshPhysicalMaterial({
           color: theme === "light" ? 0x6e7278 : 0xb7bcc2,
           metalness: 1,
-          roughness: 0.18,
+          roughness: 0.14,
           clearcoat: 0.4,
           clearcoatRoughness: 0.12,
           envMapIntensity: theme === "light" ? 0.8 : 1.05,
@@ -639,11 +591,10 @@ export function useThopScenes(
           }
           mesh(new THREE.IcosahedronGeometry(0.75, 3), glass);
         }
-        extras.push({ env, kind, canvas, lighting, chapter });
+        extras.push({ env, kind, canvas, chapter });
         environments.push(env);
       } catch (error) {
         pending?.dispose();
-        lighting?.dispose();
         if (kind === "opening" || kind === "assessment" || kind === "preparation") canvas.hidden = true;
         console.warn("Section 3D fallback:", kind, error);
       }
@@ -658,10 +609,7 @@ export function useThopScenes(
       const [item] = extras.splice(index, 1);
       const envIndex = environments.indexOf(item.env);
       if (envIndex >= 0) environments.splice(envIndex, 1);
-      item.lighting?.dispose();
       if (item.kind === "healthspan") {
-        pillEnvironment?.dispose();
-        pillEnvironment = undefined;
         pillEntrance = 0;
         renderPill = undefined;
         stillFrameSize = "";
@@ -824,7 +772,7 @@ export function useThopScenes(
             const distance = hero.camera.position.z;
             const horizontalSupport = humanRadius * Math.hypot(1, horizontal * Math.cos(HUMAN_TILT))
               + humanHalfHeight * horizontal * Math.sin(HUMAN_TILT);
-            hero.group.scale.setScalar(Math.min(baseScale * 1.57, distance * vertical / humanVerticalSupport, distance * horizontal / horizontalSupport));
+            hero.group.scale.setScalar(Math.min(baseScale * 1.7, distance * vertical / humanVerticalSupport, distance * horizontal / horizontalSupport));
           } else hero.group.scale.setScalar(baseScale);
           if (reduceHeroMotion) {
             endStoryDrag();
@@ -997,11 +945,9 @@ export function useThopScenes(
       pillSection?.removeEventListener("pointerleave", onPillPointerLeave);
       observer.disconnect();
       viewportObserver?.disconnect();
-      extras.forEach(({ lighting }) => lighting?.dispose());
-      heroEnv?.dispose();
-      pillEnvironment?.dispose();
       pillCanvas?.style.removeProperty("opacity");
       pillGrid?.style.removeProperty("translate");
+      studioHdri.dispose();
       environments.forEach((env) => env.dispose());
     };
   }, [refs, theme, heroControl, humanStory, healthspanProgress, chapterProgress]);

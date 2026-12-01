@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactLenis } from "lenis/react";
+import { LiquidGlassEffects } from "@/components/ui/LiquidGlassButton";
 import { useRef, type ReactNode } from "react";
 import { EnquiryProvider } from "./EnquiryContext";
 import { EnquiryModal } from "./EnquiryModal";
@@ -35,13 +36,14 @@ export function SiteFrame({
   return (
     <EnquiryProvider>
       <ReactLenis root options={lenisOptions}>
-        <div className={`site variant-${variant}`} data-theme={variant} ref={rootRef}>
+        <div className={`site variant-${variant} lg-site-scope`} data-theme={variant} ref={rootRef}>
           {loader ? <PageLoader /> : null}
           <Header variant={variant} />
           {children}
           <Footer variant={variant} />
           <WhatsAppButton />
           <EnquiryModal />
+          <LiquidGlassEffects />
         </div>
       </ReactLenis>
     </EnquiryProvider>

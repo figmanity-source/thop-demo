@@ -4,54 +4,46 @@ const { lerp, smootherstep } = THREE.MathUtils;
 export type ChapterSculpture = "opening" | "assessment" | "preparation" | "centre";
 
 export function makeChapterSculpture(kind: ChapterSculpture, root: THREE.Group, chrome: THREE.MeshPhysicalMaterial) {
-  chrome.roughness = .19;
+  chrome.roughness = .1;
   chrome.envMapIntensity = 1.24;
-  const steel = chrome.clone();
-  steel.color.setHex(0xaeb2b7);
-  steel.roughness = .35;
   const add = (shape: THREE.BufferGeometry, material = chrome) => {
     const mesh = new THREE.Mesh(shape, material);
     root.add(mesh);
     return mesh;
   };
   if (kind === "opening") {
-    const core = add(new THREE.SphereGeometry(.72, 36, 24));
-    const shell = new THREE.SphereGeometry(1, 36, 22);
-    const modules = Array.from({ length: 5 }, (_, index) => {
-      const angle = index * Math.PI * .4 + .31;
-      const vector = new THREE.Vector3(Math.cos(angle), Math.sin(angle), Math.sin(index * 1.9) * .38).normalize();
-      const piece = add(shell, index % 2 ? steel : chrome);
-      const satellite = add(new THREE.SphereGeometry(.12, 16, 12), steel);
-      const tube = add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
-        vector.clone().multiplyScalar(.45),
-        vector.clone().multiplyScalar(.91).add(new THREE.Vector3(0, 0, .35)),
-        vector.clone().multiplyScalar(1.53),
-      ]), 22, .025, 8));
-      return { angle, vector, piece, satellite, tube };
-    });
-    const lower = add(new THREE.TorusGeometry(1.88, .018, 8, 96), steel);
-    lower.rotation.set(.95, .22, -.48);
+    const geometry = new THREE.TorusGeometry(.65, .044, 20, 120);
+    const rings = Array.from({ length: 5 }, () => add(geometry));
     return (progress: number, transition: number, time: number) => {
       const join = smootherstep(progress, .17, .77);
       const settle = smootherstep(progress, .48, 1);
       const stack = smootherstep(transition, .27, .9);
-      core.scale.setScalar(Math.max(.02, 1 - stack));
-      lower.scale.setScalar(Math.max(.02, 1 - stack));
-      for (const [index, { angle, vector, piece, satellite, tube }] of modules.entries()) {
-        const distance = lerp(2.08, 1.4, join);
-        piece.position.set(vector.x * distance * (1 - stack), lerp(vector.y * distance, (index - 2) * .41, stack), vector.z * distance * (1 - stack));
-        piece.scale.set(lerp(.67, 1.62, stack), lerp(.46, .116, stack), lerp(.51, 1.23, stack));
-        piece.rotation.z = lerp(angle + .25, 0, stack);
-        piece.rotation.y = stack * (index - 2) * .11;
-        satellite.position.copy(vector).multiplyScalar(distance + .49);
-        satellite.position.z += .23;
-        satellite.scale.setScalar(Math.max(.02, 1 - stack));
-        tube.geometry.setDrawRange(0, Math.floor(tube.geometry.index!.count * join * (1 - stack) / 3) * 3);
-      }
-      root.rotation.set(lerp(.13, .43, stack), .32 + settle * .78 + stack * .29 + Math.sin(time * .4) * .13, lerp(-.13, -.29, stack));
+      const spacing = lerp(lerp(.89, .84, join), .24, stack);
+      rings.forEach((ring, index) => {
+        const offset = 2 - index;
+        ring.position.set(
+          Math.sin(offset) * .075 * (1 - join) * (1 - stack),
+          offset * spacing,
+          (index % 2 ? .06 : -.06) * (1 - stack),
+        );
+        ring.rotation.set(
+          stack * Math.PI / 2,
+          Math.sin(offset) * .12 * (1 - join) * (1 - stack),
+          0,
+        );
+        ring.scale.setScalar(lerp(1, 2.12, stack));
+      });
+      root.rotation.set(
+        lerp(.05, .48, stack),
+        -.16 + settle * .36 + stack * .61 + Math.sin(time * .4) * .09,
+        lerp(-.025, -.12, stack),
+      );
     };
   }
 
+  const steel = chrome.clone();
+  steel.color.setHex(0xaeb2b7);
+  steel.roughness = .24;
   if (kind === "assessment") {
     const collar = add(new THREE.TorusGeometry(1.42, .095, 16, 112));
     const casing = add(new THREE.TorusGeometry(1.73, .036, 10, 96, Math.PI * 1.78), steel);
