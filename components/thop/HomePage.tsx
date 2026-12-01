@@ -33,6 +33,37 @@ function useHeroSelection(split: boolean, naturalStepNavigation: boolean) {
     let transition = 0;
     let landingFrame = 0;
     let landingAdvanceUsed = false;
+    const snapSteps = split && !naturalStepNavigation;
+    const lastStep = HERO_STAGE_COUNT - 1;
+    let snapUntil = 0;
+    let lastWheel = -Infinity;
+    let touch: { x: number; y: number; handled: boolean } | undefined;
+
+    const snap = (direction: number, distance: number, consume: () => void, wheel = false) => {
+      if (lenisRef.current?.isStopped) return;
+      const { top, bottom } = wrapper.getBoundingClientRect();
+      const span = Math.max(1, wrapper.offsetHeight - window.innerHeight);
+      const position = -top;
+      const now = performance.now();
+      const wheelBurst = wheel && now - lastWheel < 170;
+      if (position < -distance || position > span + distance || bottom <= 0) return;
+      if (now < snapUntil || wheelBurst) {
+        if (wheel) lastWheel = now;
+        consume();
+        return;
+      }
+      const step = Math.round(position / span * (lastStep - 1)) + 1;
+      const next = position < -2 && direction > 0 ? 1
+        : position > span + 2 && direction < 0 ? lastStep : step + direction;
+      if (next < 1 || next > lastStep) return;
+      if (wheel) lastWheel = now;
+      consume();
+      snapUntil = now + (motion.matches ? 200 : 1050);
+      const destination = window.scrollY + top + span * (next - 1) / (lastStep - 1);
+      const scroll = lenisRef.current;
+      if (scroll) scroll.scrollTo(destination, { duration: .45, immediate: motion.matches });
+      else window.scrollTo({ top: destination, behavior: motion.matches ? "instant" : "smooth" });
+    };
 
     const update = () => {
       const bounds = wrapper.getBoundingClientRect();
@@ -50,7 +81,8 @@ function useHeroSelection(split: boolean, naturalStepNavigation: boolean) {
       const scaled = nextProgress * (split ? HERO_STAGE_COUNT - 1 : HERO_STAGE_COUNT);
       const base = Math.min(HERO_STAGE_COUNT - 1, Math.floor(scaled));
       const advance = !motion.matches && scaled - base >= HERO_COPY_SWAP;
-      const storyIndex = Math.min(HERO_STAGE_COUNT - 1, base + (split ? 1 : Number(advance)));
+      const storyIndex = snapSteps ? Math.round(nextProgress * (lastStep - 1)) + 1
+        : Math.min(lastStep, base + (split ? 1 : Number(advance)));
       const override = preview.current ?? manual.current ?? wheelStep.current;
       control.progress = nextProgress;
       const next = override ?? storyIndex;
@@ -79,6 +111,14 @@ function useHeroSelection(split: boolean, naturalStepNavigation: boolean) {
     };
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (snapSteps) {
+        const pixels = Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
+        snap(Math.sign(event.deltaY), pixels, () => {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }, true);
+        return;
+      }
       if (split) {
         const landing = wrapper.previousElementSibling;
         if (naturalStepNavigation || landingAdvanceUsed || motion.matches || window.innerWidth <= 850 || window.scrollY > 16 || event.deltaY < 0 ||
@@ -107,24 +147,62 @@ function useHeroSelection(split: boolean, naturalStepNavigation: boolean) {
       update();
     };
     const onKey = (event: KeyboardEvent) => {
+      if (snapSteps && ["ArrowUp", "ArrowDown", "PageUp", "PageDown", " "].includes(event.key) &&
+        !(event.target instanceof HTMLElement && event.target.closest("input, textarea, select, button, a, [contenteditable]"))) {
+        const backward = event.key === "ArrowUp" || event.key === "PageUp" || (event.key === " " && event.shiftKey);
+        snap(backward ? -1 : 1, event.key.startsWith("Arrow") ? 40 : window.innerHeight, () => event.preventDefault());
+      }
       if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
         releaseWheelStep();
       }
+    };
+    const onTouchStart = (event: TouchEvent) => {
+      releaseWheelStep();
+      const point = event.touches[0];
+      touch = point && event.touches.length === 1 ? { x: point.clientX, y: point.clientY, handled: false } : undefined;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (!touch || event.touches.length !== 1 || !event.cancelable) return;
+      if (touch.handled) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      const point = event.touches[0];
+      const delta = touch.y - point.clientY;
+      if (Math.abs(delta) <= Math.max(5, Math.abs(point.clientX - touch.x))) return;
+      snap(Math.sign(delta), Math.abs(delta) + 24, () => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (touch) touch.handled = true;
+      });
+    };
+    const onTouchEnd = (event: TouchEvent) => {
+      if (touch?.handled) event.stopImmediatePropagation();
+      touch = undefined;
     };
 
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     motion.addEventListener("change", update);
-    window.addEventListener("wheel", onWheel, { passive: true, capture: true });
-    window.addEventListener("touchstart", releaseWheelStep, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: !snapSteps, capture: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    if (snapSteps) {
+      window.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
+      window.addEventListener("touchend", onTouchEnd, true);
+      window.addEventListener("touchcancel", onTouchEnd, true);
+    }
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       motion.removeEventListener("change", update);
       window.removeEventListener("wheel", onWheel, true);
-      window.removeEventListener("touchstart", releaseWheelStep);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove, true);
+      window.removeEventListener("touchend", onTouchEnd, true);
+      window.removeEventListener("touchcancel", onTouchEnd, true);
       window.removeEventListener("keydown", onKey);
       window.clearTimeout(transition);
       window.cancelAnimationFrame(landingFrame);
@@ -155,11 +233,13 @@ function useHeroSelection(split: boolean, naturalStepNavigation: boolean) {
     const wrapper = spacer.current;
     if (!jump || !wrapper) return;
     const top = wrapper.getBoundingClientRect().top + window.scrollY;
-    const fraction = split ? (next - 1 + (next === 1 ? 0 : .12)) / (HERO_STAGE_COUNT - 1) : next / HERO_STAGE_COUNT;
+    const snapSteps = split && !naturalStepNavigation;
+    const fraction = snapSteps ? (next - 1) / (HERO_STAGE_COUNT - 2)
+      : split ? (next - 1 + (next === 1 ? 0 : .12)) / (HERO_STAGE_COUNT - 1) : next / HERO_STAGE_COUNT;
     const target = top + fraction * Math.max(0, wrapper.offsetHeight - window.innerHeight);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (lenis) lenis.scrollTo(target, { immediate: reduced });
-    else window.scrollTo({ top: target, behavior: reduced ? "instant" : "smooth" });
+    if (lenis) lenis.scrollTo(target, { immediate: reduced || snapSteps });
+    else window.scrollTo({ top: target, behavior: reduced || snapSteps ? "instant" : "smooth" });
   };
 
   return { spacer, stage, sceneControl, index, visible, previewStep, clearPreview, selectStep };
