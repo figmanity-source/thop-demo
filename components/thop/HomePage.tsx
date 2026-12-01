@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { SiteFrame } from "./SiteFrame";
+import { LiquidGlassEffects } from "@/components/ui/LiquidGlassButton";
 import { Blueprint, Cellution, Centre, Contact, Continuum, Discover, Dox, FounderIntro, Healthspan, Hero, HeroV2, HERO_STAGE_COUNT, LandingHero, ThopSteps, HomeFaq, HowCellution, JourneyIntro, ScrollJourney, TeamIntro, Twin, TwinFollowUp, WhyBiovity } from "./sections";
 import { HERO_COPY_SWAP, type Variant } from "./types";
 import { useThopScenes, type HeroSceneControl } from "./useThopScenes";
@@ -323,6 +324,7 @@ function HomeContent({ variant, interactiveHero, naturalStepNavigation = false }
         <Contact />
         </Chapters>
       </main>
+      {mainHomepage ? <LiquidGlassEffects scope=".site" /> : null}
       {status ? <p className="scene-status">{status}</p> : null}
     </>
   );
