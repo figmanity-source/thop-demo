@@ -15,7 +15,6 @@ export function Header({ variant }: { variant: Variant }) {
   const canonical = canonicalPath(pathname);
   const current = canonical === "/home-v2" ? "/" : canonical === "/members" ? "/member-login" : canonical === "/bioblueprint" ? "/pathways" : canonical;
   const home = hrefFor("/", variant);
-  const onHome = current === "/";
   const toggleRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const highlightRef = useRef<HTMLSpanElement>(null);
@@ -108,7 +107,18 @@ export function Header({ variant }: { variant: Variant }) {
 
   return (
     <header>
-      <Link className="brand" href={onHome ? "#top" : home} onClick={() => setOpen(false)}>
+      <Link
+        className="brand"
+        href={home}
+        onClick={(event) => {
+          setOpen(false);
+          if (pathname !== home || open || window.location.search || window.location.hash ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: "instant" });
+          lenisRef.current?.resize();
+        }}
+      >
         BIOVITY
         <small>BIOLOGICAL LONGEVITY CENTRE</small>
       </Link>
