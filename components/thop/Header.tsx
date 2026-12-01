@@ -38,7 +38,6 @@ export function Header({ variant }: { variant: Variant }) {
     highlight.style.setProperty("--nav-highlight-x", `${bounds.left - nav.getBoundingClientRect().left}px`);
     highlight.style.setProperty("--nav-highlight-width", `${bounds.width}px`);
     highlight.setAttribute("data-visible", "");
-    highlight.toggleAttribute("data-preview", Boolean(hoveredLink.current || focusedLink.current));
   }, []);
 
   useLayoutEffect(() => {

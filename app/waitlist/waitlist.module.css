@@ -11,6 +11,7 @@
   --edge: calc(2.9 * var(--design-unit));
   min-height: 100svh;
   padding-bottom: calc(7 * var(--design-unit));
+  --lg-font: "Hanken Grotesk", Arial, sans-serif;
   color-scheme: dark;
   background: var(--bg-primary) var(--grad-cinematic);
   color: var(--text-primary);
@@ -93,6 +94,9 @@
 .fields textarea { height: calc(6.8 * var(--design-unit)); resize: none; }
 .fields :is(input, textarea):focus { outline: none; border-bottom-color: var(--metal-highlight); }
 .fields button {
+  --lg-tracking: .08em;
+  --lg-font-size: clamp(12px, calc(1.34 * var(--design-unit)), 27px);
+  justify-content: center;
   justify-self: center;
   width: min(calc(17.6 * var(--design-unit)), 100%);
   min-height: max(32px, calc(2.8 * var(--design-unit)));
