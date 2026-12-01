@@ -1,9 +1,10 @@
 /* Liquid glass buttons — same glass language as LiquidGlassSwitch (matched to the shot video):
    clear glass, fixed light source (crescent top-left, thin rim bottom-right), soft drop shadow,
    rim refraction of what's behind (Chromium), no squash/stretch/bounce.
-   Brand type: Poppins Medium 500, 13px, UPPERCASE, 0.16em. */
+   Brand type: Poppins Medium 500, 13px, UPPERCASE, 0.16em.
+   The :not(#lg-a):not(#lg-b) prefix only raises specificity so these win over the older home button rules. */
 
-html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)) {
+html:not(#lg-a):not(#lg-b) body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)) {
   --lg-ease: cubic-bezier(0.65, 0, 0.35, 1);
   --lg-filter: none;
   position: relative !important;
@@ -23,18 +24,17 @@ html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-c
   text-decoration: none !important;
   text-shadow: 0 1px 2px rgba(22, 21, 20, 0.45);
   background:
-    radial-gradient(90% 70% at 50% 120%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 70%),
-    rgba(43, 41, 39, 0.5) !important;
+    radial-gradient(80% 60% at 50% 115%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 70%),
+    rgba(22, 21, 20, 0.28) !important;
   -webkit-backdrop-filter: blur(6px) saturate(1.3) !important;
   backdrop-filter: blur(6px) saturate(1.3) !important;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
-    inset 2px 2px 1px -1px rgba(255, 255, 255, 0.6),
-    inset -1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.35),
-    inset -1px 0 1px -0.5px rgba(110, 170, 255, 0.45),
-    -4px 10px 22px rgba(10, 10, 12, 0.3),
-    0 2px 6px rgba(10, 10, 12, 0.18) !important;
-  transform: none !important;
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 3px 3px 2px -2px rgba(255, 255, 255, 0.75),
+    inset -2px -2px 2px -1.5px rgba(255, 255, 255, 0.4),
+    inset -1px 0 1px -0.5px rgba(110, 170, 255, 0.6),
+    -6px 14px 26px rgba(0, 0, 0, 0.38),
+    0 3px 8px rgba(0, 0, 0, 0.22) !important;
   transition:
     background 360ms var(--lg-ease),
     box-shadow 360ms var(--lg-ease),
@@ -43,21 +43,20 @@ html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-c
   cursor: pointer;
 }
 
-html.lg-refract body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)) {
-  backdrop-filter: var(--lg-filter) blur(1.5px) saturate(1.3) !important;
+html.lg-refract:not(#lg-a):not(#lg-b) body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)) {
+  backdrop-filter: var(--lg-filter) blur(0.6px) saturate(1.4) brightness(1.08) !important;
 }
 
-/* Primary CTA: Platinum-tinted glass with Carbon text so it reads on dark, light and imagery. */
-html body :is(.liquid-glass-btn.fill, .lg-home-scope :is(#home-content .pill.fill, #home-content #enquiry, header .header-enquire)) {
-  color: #2b2927 !important;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+/* Primary CTA: slightly brighter Platinum-tinted glass. */
+html:not(#lg-a):not(#lg-b) body :is(.liquid-glass-btn.fill, .lg-home-scope :is(#home-content .pill.fill, #home-content #enquiry, header .header-enquire)) {
+  color: #f2f1ee !important;
   background:
-    radial-gradient(90% 70% at 50% 120%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 70%),
-    rgba(242, 241, 238, 0.8) !important;
+    radial-gradient(80% 60% at 50% 115%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 70%),
+    rgba(214, 212, 208, 0.14) !important;
 }
 
-/* Fixed crescent highlight top-left. Replaces any old metallic sheen pseudo-element. */
-html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire))::before {
+/* Fixed crescent highlight top-left. Replaces the old metallic sheen pseudo-element. */
+html:not(#lg-a):not(#lg-b) body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire))::before {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
@@ -67,47 +66,59 @@ html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-c
   opacity: 1 !important;
   transform: none !important;
   animation: none !important;
-  background: radial-gradient(40% 90% at 14% 8%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 60%) !important;
+  background: radial-gradient(45% 100% at 12% 0%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 65%) !important;
+  border: 0 solid rgba(255, 255, 255, 0.85) !important;
+  border-top-width: 2px !important;
+  border-left-width: 2px !important;
+  -webkit-mask-image: linear-gradient(150deg, #000 0%, rgba(0, 0, 0, 0.6) 22%, transparent 48%) !important;
+  mask-image: linear-gradient(150deg, #000 0%, rgba(0, 0, 0, 0.6) 22%, transparent 48%) !important;
+  box-sizing: border-box !important;
   transition: opacity 360ms var(--lg-ease) !important;
 }
 /* Thin rim bottom-right. */
-html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire))::after {
+html:not(#lg-a):not(#lg-b) body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire))::after {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
   z-index: -1 !important;
   border-radius: inherit !important;
   pointer-events: none;
-  background: radial-gradient(35% 80% at 90% 100%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 60%) !important;
+  background: radial-gradient(35% 80% at 90% 100%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 60%) !important;
+  border: 0 solid rgba(255, 255, 255, 0.55) !important;
+  border-bottom-width: 1.5px !important;
+  border-right-width: 1.5px !important;
+  -webkit-mask-image: linear-gradient(330deg, #000 0%, rgba(0, 0, 0, 0.5) 18%, transparent 40%) !important;
+  mask-image: linear-gradient(330deg, #000 0%, rgba(0, 0, 0, 0.5) 18%, transparent 40%) !important;
+  box-sizing: border-box !important;
   opacity: 1 !important;
   transform: none !important;
 }
-html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)) > * {
+html:not(#lg-a):not(#lg-b) body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)) > * {
   position: relative;
   z-index: 1;
 }
 
 /* Hover: smooth ease-in-out lift of light, no scale. */
-html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)):not(:disabled):is(:hover, :focus-visible) {
+html:not(#lg-a):not(#lg-b) body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)):not(:disabled):is(:hover, :focus-visible) {
   translate: 0 -1px;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.42),
-    inset 2px 2px 1px -1px rgba(255, 255, 255, 0.8),
-    inset -1.5px -1.5px 1px -1px rgba(255, 255, 255, 0.45),
-    inset -1px 0 1px -0.5px rgba(110, 170, 255, 0.55),
-    -5px 14px 28px rgba(10, 10, 12, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.36),
+    inset 3px 3px 2px -2px rgba(255, 255, 255, 0.95),
+    inset -2px -2px 2px -1.5px rgba(255, 255, 255, 0.55),
+    inset -1px 0 1px -0.5px rgba(110, 170, 255, 0.75),
+    -7px 18px 32px rgba(0, 0, 0, 0.42),
     0 0 22px rgba(243, 220, 192, 0.18) !important;
 }
-html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)):not(:disabled):active {
+html:not(#lg-a):not(#lg-b) body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)):not(:disabled):active {
   translate: 0 0;
 }
-html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)):focus-visible {
+html:not(#lg-a):not(#lg-b) body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)):focus-visible {
   outline: 2px solid rgba(243, 220, 192, 0.95) !important;
   outline-offset: 3px !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)) {
+  html:not(#lg-a):not(#lg-b) body :is(.liquid-glass-btn, .lg-home-scope :is(#home-content .pill, #home-content .discover-consultation, #home-content #enquiry, header .header-enquire)) {
     transition-duration: 1ms !important;
     translate: none !important;
   }

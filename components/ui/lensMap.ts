@@ -47,7 +47,7 @@ export function supportsBackdropSvgFilter() {
  * Displacement map for a pill (border-radius = h/2) of any size: a band along the rim samples the
  * backdrop from further inside, so what's behind bends and bulges at the edge like a glass dome.
  */
-export function createPillLensMap(width: number, height: number, { band = 14, strength = 9 } = {}) {
+export function createPillLensMap(width: number, height: number, { band = 18, strength = 14 } = {}) {
   const w = Math.max(2, Math.round(width));
   const h = Math.max(2, Math.round(height));
   const canvas = document.createElement("canvas");
