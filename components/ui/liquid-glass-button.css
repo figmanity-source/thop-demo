@@ -57,12 +57,12 @@ html body :is(.liquid-glass-btn, .lg-site-scope :is(.pill, .discover-consultatio
   z-index: 1;
 }
 
-/* The oversized glass lens appears only while a mouse is over the CTA. */
+/* Original lens size (184% tall oval); vertically centered — slides left/right only. */
 html body :is(.liquid-glass-btn, .lg-site-scope :is(.pill, .discover-consultation, #home-content #enquiry, .header-enquire, .enquiry-submit))::after {
   content: "" !important;
   position: absolute !important;
   inset: auto !important;
-  top: var(--lg-lens-y, 50%) !important;
+  top: 50% !important;
   left: var(--lg-lens-x, 50%) !important;
   height: 184%;
   width: auto;

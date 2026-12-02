@@ -47,11 +47,3 @@ export function GlassLink({ href, large, external, children }: { href: string; l
     </a>
   );
 }
-
-export function Guides() {
-  return (
-    <div className="nh-guides" aria-hidden="true">
-      <div className="nh-wrap"><span /><span /><span /><span /></div>
-    </div>
-  );
-}

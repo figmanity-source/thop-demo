@@ -23,9 +23,7 @@ export function LiquidGlassEffects() {
     let frame = 0;
     let previousTime = 0;
     let x = 0;
-    let y = 0;
     let targetX = 0;
-    let targetY = 0;
 
     const paint = (time: number) => {
       frame = 0;
@@ -34,15 +32,12 @@ export function LiquidGlassEffects() {
       previousTime = time;
       const blend = reducedMotion.matches ? 1 : 1 - Math.exp(-delta / 45);
       x += (targetX - x) * blend;
-      y += (targetY - y) * blend;
-      const settled = Math.hypot(targetX - x, targetY - y) < .2;
+      const settled = Math.abs(targetX - x) < .2;
       if (settled) {
         x = targetX;
-        y = targetY;
         previousTime = 0;
       }
       active.style.setProperty("--lg-lens-x", `${x.toFixed(2)}px`);
-      active.style.setProperty("--lg-lens-y", `${y.toFixed(2)}px`);
       if (!settled) frame = requestAnimationFrame(paint);
     };
 
@@ -54,12 +49,13 @@ export function LiquidGlassEffects() {
         return;
       }
       const bounds = button.getBoundingClientRect();
-      targetX = event.clientX - bounds.left;
-      targetY = event.clientY - bounds.top;
+      // Original lens width ≈ 1.47× button height; clamp X so it stays on the pill track.
+      const halfWidth = (bounds.height * 1.47) / 2;
+      const nextX = Math.min(Math.max(event.clientX - bounds.left, halfWidth), bounds.width - halfWidth);
+      targetX = nextX;
       if (button !== active) {
         active = button;
-        x = targetX;
-        y = targetY;
+        x = nextX;
         previousTime = 0;
       }
       if (!frame) frame = requestAnimationFrame(paint);

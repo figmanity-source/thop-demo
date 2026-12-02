@@ -11,7 +11,7 @@ import { NewHeader } from "./NewHeader";
 import { NewFooter } from "./NewFooter";
 import { StepsStage } from "./StepsStage";
 import { useReveal } from "./useReveal";
-import { Arrow, EnquireGlass, Eyebrow, GlassLink, Guides, Lines } from "./ui";
+import { Arrow, EnquireGlass, Eyebrow, GlassLink, Lines } from "./ui";
 import {
   BIOLOGY, BLUEPRINT, CELLUTION, CENTRE, CLOSING, CONTINUUM, CTA_LABEL, DISCOVER, DOX, FAQ, FOUNDER,
   HEALTHSPAN, HERO, HOW_CELLUTION, PATHWAYS, STEPS, TEAM, TWIN, WHY,
@@ -37,7 +37,6 @@ const BIO_LATER = [62, 70, 58, 66, 61, 72, 64, 57];
 function Hero() {
   return (
     <section className="nh-hero nh-sec" id="top">
-      <Guides />
       <div className="nh-wrap nh-hero-grid">
         <div className="nh-hero-l">
           <span className="nh-mono nh-eyebrow nh-ink3">{HERO.tag}</span>
@@ -46,6 +45,7 @@ function Hero() {
           <p className="nh-body nh-rv">{HERO.body}</p>
         </div>
         <div className="nh-hero-r">
+          <span className="nh-hero-glow" aria-hidden="true" />
           <span className="nh-halo-line" aria-hidden="true" />
           <strong className="nh-thop">{HERO.center}</strong>
           <div className="nh-tag nh-mono"><span>{HERO.sub}</span></div>
@@ -71,7 +71,6 @@ function Hero() {
 function Healthspan() {
   return (
     <section className="nh-span nh-sec" id="healthspan">
-      <Guides />
       <div className="nh-wrap nh-two">
         <div className="nh-l">
           <Eyebrow>{HEALTHSPAN.eyebrow}</Eyebrow>
@@ -105,7 +104,6 @@ function Healthspan() {
 function Why() {
   return (
     <section className="nh-why nh-sec" id="why">
-      <Guides />
       <div className="nh-wrap">
         <div className="nh-two">
           <div className="nh-l">
@@ -137,7 +135,6 @@ function Why() {
 function Pathways() {
   return (
     <section className="nh-paths nh-sec" id="pathways">
-      <Guides />
       <div className="nh-wrap">
         <div className="nh-head">
           <div><Eyebrow>{PATHWAYS.eyebrow}</Eyebrow><Lines className="nh-h1" lines={PATHWAYS.lines} /></div>
@@ -178,7 +175,6 @@ function Chapters() {
   return (
     <div className="nh-chapters">
       <section className="nh-chapter nh-sec" id="discover">
-        <Guides />
         <div className="nh-wrap">
           <ChapterHead num={1} tag={DISCOVER.tag} lines={DISCOVER.lines}>
             <p className="nh-lede">{DISCOVER.body}</p>
@@ -192,14 +188,13 @@ function Chapters() {
       </section>
 
       <section className="nh-chapter nh-sec" id="bioblueprint">
-        <Guides />
         <div className="nh-wrap">
           <ChapterHead num={2} tag={BLUEPRINT.tag} lines={BLUEPRINT.lines}>
             <p className="nh-lede">{BLUEPRINT.body}</p>
             <div className="nh-ctas"><GlassLink href="#twin">{BLUEPRINT.cta}</GlassLink></div>
             <p className="nh-fine" style={{ marginTop: 26 }}>{BLUEPRINT.fine}</p>
           </ChapterHead>
-          <div className="nh-cols nh-rv">
+          <div className="nh-cols nh-rv nh-stagger">
             {BLUEPRINT.tests.map((test, i) => (
               <div key={test.name}>
                 <span className="nh-outline">{pad(i + 1)}</span>
@@ -213,7 +208,6 @@ function Chapters() {
       </section>
 
       <section className="nh-chapter nh-sec" id="twin">
-        <Guides />
         <div className="nh-wrap nh-twin">
           <div className="nh-twin-panel nh-glass nh-rv">
             <span className="nh-mono nh-ink3">{TWIN.visualLabel}</span>
@@ -236,7 +230,6 @@ function Chapters() {
       </section>
 
       <section className="nh-chapter nh-sec" id="dox">
-        <Guides />
         <div className="nh-wrap">
           <ChapterHead num={3} tag={DOX.tag} lines={DOX.lines}>
             <p className="nh-lede">{DOX.body}</p>
@@ -246,7 +239,7 @@ function Chapters() {
               <div className="nh-card nh-glass nh-rv" key={part.title}><span className="nh-mono">{part.title}</span><p>{part.text}</p></div>
             ))}
           </div>
-          <div className="nh-cols c2 nh-rv" style={{ marginTop: 50 }}>
+          <div className="nh-cols c2 nh-rv nh-stagger" style={{ marginTop: 50 }}>
             {DOX.details.map((d) => <div key={d.title}><span className="nh-mono">{d.title}</span><p>{d.text}</p></div>)}
           </div>
           <div className="nh-ctas" style={{ justifyContent: "space-between" }}>
@@ -257,7 +250,6 @@ function Chapters() {
       </section>
 
       <section className="nh-chapter nh-sec" id="cellution">
-        <Guides />
         <div className="nh-wrap">
           <ChapterHead num={4} tag={CELLUTION.tag} lines={CELLUTION.lines}>
             <p className="nh-lede">{CELLUTION.body}</p>
@@ -268,7 +260,7 @@ function Chapters() {
               <div className="nh-card nh-glass nh-rv" key={part.title}><span className="nh-mono">{part.title}</span><p>{part.text}</p></div>
             ))}
           </div>
-          <div className="nh-cols nh-rv" style={{ marginTop: 50 }}>
+          <div className="nh-cols nh-rv nh-stagger" style={{ marginTop: 50 }}>
             {CELLUTION.nothing.map((n) => <div key={n.title}><span className="nh-mono">{n.title}</span><p>{n.text}</p></div>)}
           </div>
           <div className="nh-two nh-rv" style={{ marginTop: 50, borderTop: "1px solid var(--line)", paddingTop: 30 }}>
@@ -279,13 +271,12 @@ function Chapters() {
       </section>
 
       <section className="nh-chapter nh-sec" id="how-cellution">
-        <Guides />
         <div className="nh-wrap">
           <div className="nh-head" style={{ borderBottom: 0, paddingBottom: 0 }}>
             <div><Eyebrow>{HOW_CELLUTION.eyebrow}</Eyebrow><Lines className="nh-h1" lines={HOW_CELLUTION.lines} /></div>
             <div className="nh-r" />
           </div>
-          <div className="nh-cols c5 nh-rv" style={{ marginTop: 50 }}>
+          <div className="nh-cols c5 nh-rv nh-stagger" style={{ marginTop: 50 }}>
             {HOW_CELLUTION.steps.map((s, i) => (
               <div key={s.title}><span className="nh-outline">{pad(i + 1)}</span><span className="nh-mono" style={{ color: "var(--ink)" }}>{s.title}</span><p>{s.text}</p></div>
             ))}
@@ -304,12 +295,11 @@ function Chapters() {
       </section>
 
       <section className="nh-chapter nh-sec" id="continuum">
-        <Guides />
         <div className="nh-wrap">
           <ChapterHead num={5} tag={CONTINUUM.tag} lines={CONTINUUM.lines}>
             <p className="nh-lede">{CONTINUUM.body}</p>
           </ChapterHead>
-          <div className="nh-markers nh-rv">
+          <div className="nh-markers nh-rv nh-stagger">
             {CONTINUUM.markers.map((m, i) => <div key={m}><span className="nh-mono">{pad(i + 1)} / {m}</span></div>)}
           </div>
           <div className="nh-include nh-rv">
@@ -325,7 +315,6 @@ function Chapters() {
       </section>
 
       <section className="nh-chapter nh-sec" id="biology">
-        <Guides />
         <div className="nh-wrap">
           <ChapterHead tag={BIOLOGY.eyebrow} lines={BIOLOGY.lines}>
             <p className="nh-body">{BIOLOGY.body}</p>
@@ -350,7 +339,6 @@ function People() {
   return (
     <>
       <section className="nh-founder nh-sec" id="founder">
-        <Guides />
         <div className="nh-wrap nh-two">
           <div className="nh-l">
             <div className="nh-photo nh-rv">
@@ -368,7 +356,6 @@ function People() {
       </section>
 
       <section className="nh-team nh-sec" id="team">
-        <Guides />
         <div className="nh-wrap">
           <div className="nh-head">
             <div><Eyebrow>{TEAM.eyebrow}</Eyebrow><Lines className="nh-h1" lines={TEAM.lines} /></div>
@@ -388,7 +375,6 @@ function People() {
       </section>
 
       <section className="nh-centre nh-sec" id="centre">
-        <Guides />
         <div className="nh-wrap nh-centre-grid">
           <div className="nh-photo nh-rv">
             <Image src={CENTRE.image} alt="" fill sizes="(max-width: 760px) 92vw, 56vw" style={{ objectFit: "cover" }} />
@@ -410,7 +396,6 @@ function FaqAndClosing() {
   return (
     <>
       <section className="nh-faq nh-sec" id="faq">
-        <Guides />
         <div className="nh-wrap nh-two">
           <div className="nh-l"><Eyebrow>{FAQ.eyebrow}</Eyebrow><Lines className="nh-h1" lines={FAQ.lines} /></div>
           <div className="nh-r nh-qa nh-rv" style={{ borderLeft: 0 }}>
@@ -424,7 +409,6 @@ function FaqAndClosing() {
         </div>
       </section>
       <section className="nh-closing nh-sec" id="contact">
-        <Guides />
         <div className="nh-wrap nh-two">
           <div className="nh-l"><Eyebrow>{CLOSING.eyebrow}</Eyebrow><Lines className="nh-display" lines={CLOSING.lines} /></div>
           <div className="nh-r" style={{ borderLeft: 0 }}>
@@ -447,6 +431,7 @@ export function NewHomePage({ fontClassName }: { fontClassName: string }) {
     <EnquiryProvider>
       <ReactLenis root options={lenisOptions}>
         <div className={`nh ${fontClassName}`} ref={root}>
+          <div className="nh-grain" aria-hidden="true" />
           <NewHeader />
           <main>
             <Hero />
