@@ -57,7 +57,7 @@ html body :is(.liquid-glass-btn, .lg-site-scope :is(.pill, .discover-consultatio
   z-index: 1;
 }
 
-/* Original lens size; vertically centered — slides left/right only. */
+/* Original lens size (184% tall oval); vertically centered — slides left/right only. */
 html body :is(.liquid-glass-btn, .lg-site-scope :is(.pill, .discover-consultation, #home-content #enquiry, .header-enquire, .enquiry-submit))::after {
   content: "" !important;
   position: absolute !important;
