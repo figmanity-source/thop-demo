@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import NewHomeDemo from "@/components/new-home-demo/NewHomeDemo";
+import { EnquiryProvider } from "@/components/thop/EnquiryContext";
+import { EnquiryModal } from "@/components/thop/EnquiryModal";
 
 export const metadata: Metadata = {
   title: "BIOVITY — THOP · New home demo",
@@ -7,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <NewHomeDemo />;
+  return (
+    <EnquiryProvider>
+      <NewHomeDemo />
+      <div className="site variant-dark lg-site-scope"><EnquiryModal /></div>
+    </EnquiryProvider>
+  );
 }

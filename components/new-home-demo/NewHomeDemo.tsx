@@ -2,16 +2,12 @@
 import { useEffect, useRef } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
-import { Arrow, Brackets, DiamondIcon, DotsButton, Eyebrow, PillButton } from "./ui";
+import { Arrow, Brackets, DiamondIcon, JourneyButton, Eyebrow, PillButton } from "./ui";
 import { CENTRE, CLOSING, CONCEPT, FAQ, HERO, HIW, JOURNEY, LOADER, PATHWAYS, PROTOCOL, STEPS, STEPS_CTA, TEAM, WHY } from "./content";
 import { initMotion } from "./motion";
 import { IMG } from "./assets";
-import { Fraunces, Hanken_Grotesk } from "next/font/google";
+import { LiquidGlassEffects } from "@/components/ui/LiquidGlassButton";
 import "./new-home-demo.css";
-
-// Close free equivalents of the reference fonts: Concrette M (soft serif) -> Fraunces, Season Sans -> Hanken Grotesk.
-const display = Fraunces({ subsets: ["latin"], axes: ["SOFT", "opsz"], variable: "--nhd-display", display: "swap" });
-const body = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--nhd-body", display: "swap" });
 
 const DIAMOND_MASK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 593 593'%3E%3Crect x='86.8' y='86.8' width='419.4' height='419.4' rx='52.3' fill='%23fff' transform='rotate(45 296.5 296.5)'/%3E%3C/svg%3E")`;
 
@@ -23,7 +19,8 @@ export default function NewHomeDemo() {
   }, []);
 
   return (
-    <div ref={root} className={`nhd ${display.variable} ${body.variable}`} id="nhd-top">
+    <div ref={root} className="nhd" id="nhd-top">
+      <LiquidGlassEffects />
       {/* 0 · LOADER */}
       <div className="loader" data-loader>
         <p className="loader_cap is-left">{LOADER.left}</p>
@@ -47,13 +44,13 @@ export default function NewHomeDemo() {
           <div className="container nh-hero_copy">
             <h1 className="h-l nh-hero_heading" data-hero-split>{HERO.title}</h1>
             <p className="t-s nh-hero_sub" data-hero-split>{HERO.supporting}</p>
-            <DotsButton href="#closing" className="nh-hero_cta is-mobile">{HERO.cta}</DotsButton>
+            <JourneyButton className="nh-hero_cta is-mobile">{HERO.cta}</JourneyButton>
           </div>
           <a href="#hiw" className="nh-hero_arrow" aria-label="Scroll down" data-ui-reveal>
             <span className="nh-hero_arrow-glow" />
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><path d="M8 2v11M3.5 9 8 13.5 12.5 9" stroke="currentColor" strokeWidth="1.3" fill="none" /></svg>
           </a>
-          <DotsButton href="#closing" className="nh-hero_cta is-desktop">{HERO.cta}</DotsButton>
+          <div className="nh-hero_cta is-desktop"><JourneyButton>{HERO.cta}</JourneyButton></div>
         </section>
 
         {/* 2 · HOW-IT-WORKS SCRUB (diamond-masked media) */}
@@ -103,7 +100,6 @@ export default function NewHomeDemo() {
                 <h3 className="h-s">{HIW.labelHeading}</h3>
               </div>
             </div>
-            <span className="ai-badge">AI GENERATED VISUAL</span>
           </div>
         </section>
 
@@ -165,15 +161,7 @@ export default function NewHomeDemo() {
                     </div>
                   ))}
                 </div>
-                <PillButton href="#closing">{STEPS_CTA}</PillButton>
-                <div className="kp_steps">
-                  {STEPS.map((s, i) => (
-                    <a href="#steps" className="kp_step" data-step={i} key={s.label}>
-                      <span className="kp_step-line" />
-                      <span className="kp_step-txt"><span className="kp_step-arrow"><Arrow size={12} /></span>{s.label}</span>
-                    </a>
-                  ))}
-                </div>
+                <PillButton>{STEPS_CTA}</PillButton>
               </div>
               <div className="kp_visual">
                 <svg className="kp_ring" viewBox="0 0 600 600" aria-hidden>
@@ -188,6 +176,14 @@ export default function NewHomeDemo() {
                 <div className="kp_pager">
                   <span className="kp_pager-diamond" />
                   <div className="kp_dots">{STEPS.map((s, i) => <span className="kp_dot" data-dot={i} key={s.label} />)}</div>
+                </div>
+                <div className="kp_steps">
+                  {STEPS.map((s, i) => (
+                    <a href="#steps" className="kp_step" data-step={i} key={s.label}>
+                      <span className="kp_step-line" />
+                      <span className="kp_step-txt"><span className="kp_step-arrow"><Arrow size={12} /></span>{s.label}</span>
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
@@ -218,7 +214,7 @@ export default function NewHomeDemo() {
                 <Eyebrow>{JOURNEY.eyebrow}</Eyebrow>
                 <h2 className="h-s" data-split>{JOURNEY.heading}</h2>
                 <p className="b-m muted how_p" data-split>{JOURNEY.body}</p>
-                <PillButton href="#closing">{JOURNEY.cta}</PillButton>
+                <PillButton href="/bioblueprint">{JOURNEY.cta}</PillButton>
                 <div className="how_card" data-img-wrap>
                   <span className="how_card-ci" />
                   <img src={IMG.chromeCapsule} alt="" data-img-scale />
@@ -279,10 +275,7 @@ export default function NewHomeDemo() {
               <div className="pipe_note b-s"><b>{PATHWAYS.note[0]}</b> {PATHWAYS.note[1]}</div>
             </div>
             <div className="pipe_moreWrap">
-              <a href={PATHWAYS.more.href} className="ellipse-cta">
-                <span className="ellipse-cta_ci" /><span className="ellipse-cta_sq" />
-                <span className="ellipse-cta_txt">{PATHWAYS.more.text} <Arrow /></span>
-              </a>
+              <PillButton href={PATHWAYS.more.href}>{PATHWAYS.more.text}</PillButton>
             </div>
           </div>
         </section>
@@ -303,7 +296,13 @@ export default function NewHomeDemo() {
                   </div>
                   <h3 className="b-l meet_name">{p.name}</h3>
                   <p className="b-s muted meet_role">{p.role}</p>
-                  <span className="meet_tag">{p.tag}</span>
+                  <div className="meet_tag-row">
+                    {p.href ? (
+                      <PillButton href={p.href} className="meet_tag">{p.tag}</PillButton>
+                    ) : (
+                      <span className="meet_tag meet_tag--badge">{p.tag}</span>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
@@ -331,7 +330,7 @@ export default function NewHomeDemo() {
                   </div>
                   <div className="ins_bottom">
                     <span className="ins_img"><img src={IMG.curves[f.img]} alt="" /></span>
-                    <span className="ins_more"><span className="ins_more-ci" />Ask us <Arrow /></span>
+                    <PillButton>Ask us</PillButton>
                   </div>
                 </article>
               ))}
@@ -349,10 +348,8 @@ export default function NewHomeDemo() {
             <div className="join_left">
               <h2 className="h-m" data-split>{CENTRE.heading}</h2>
               <p className="b-m join_p" data-split>{CENTRE.body}</p>
-              <PillButton href="#centre" variant="glass">{CENTRE.cta}</PillButton>
-              <a href="#team" className="join_ellipse" data-blur-in>
-                <span className="join_ellipse-sq" /><span>{CENTRE.join} <Arrow /></span>
-              </a>
+              <PillButton href="/centre">{CENTRE.cta}</PillButton>
+              <PillButton href="/founder" className="join-founder-cta">{CENTRE.join}</PillButton>
             </div>
             <div className="join_right">
               <span className="join_vline" data-vline />
@@ -371,7 +368,7 @@ export default function NewHomeDemo() {
           <div className="nh-cta_copy">
             <h2 className="h-l" data-split>{CLOSING.heading}</h2>
             <p className="t-s nh-cta_p" data-split>{CLOSING.body}</p>
-            <div data-blur-in><DotsButton href="#closing" className="nh-cta_btn">{CLOSING.cta}</DotsButton></div>
+            <div data-blur-in><JourneyButton className="nh-cta_btn">{CLOSING.cta}</JourneyButton></div>
           </div>
         </section>
 

@@ -186,24 +186,20 @@ export function initMotion(root: HTMLElement) {
       const lines = qa(".wk_line > span", wk);
       const w1rest = qa(".is-base .diamond-icon, .is-base .wk_note", wk);
       const goal = q("[data-wk-goal]", wk)!;
-      const gs = SplitText.create(goal, { type: "lines", mask: "lines", linesClass: "nhd-line" });
-      splits.push(gs);
       const aplaRest = qa(".is-apla .diamond-icon, .is-apla .wk_note, .wk_goal-title", wk);
-      gsap.set(lines, { yPercent: 110 });
-      gsap.set(gs.lines, { yPercent: 110 });
-      gsap.set([...w1rest, ...aplaRest], { autoAlpha: 0, y: 16 });
-      gsap.set(apla, { clipPath: "inset(100% 0% 0% 0%)" });
-      mm.add({ desk: "(min-width: 992px)", mob: "(max-width: 991px)" }, (c) => {
+      mm.add({ desk: "(min-width: 992px) and (min-height: 481px)", mob: "(max-width: 991px) and (min-height: 721px)" }, (c) => {
+        gsap.set([...lines, goal, ...w1rest, ...aplaRest], { autoAlpha: 0, y: 16 });
+        gsap.set(apla, { clipPath: "inset(100% 0% 0% 0%)" });
         const desk = c.conditions?.desk;
         const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: wk, start: "top top", end: "bottom bottom", scrub: 0.6 } });
         tl.fromTo(img, { filter: "blur(22px)", scale: 1.18, rotation: -6 }, { filter: "blur(0px)", scale: 1, rotation: 0, duration: 4, ease: "power2.out" }, 0);
         if (desk) tl.fromTo(big, { scale: 1, x: 0, y: 0 }, { scale: 0.36, y: () => -innerHeight * 0.06, duration: 2.4, ease: "power2.inOut" }, 0.4);
         else tl.fromTo(big, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1 }, 0.6);
-        tl.to(lines, { yPercent: 0, stagger: 0.25, duration: 0.9, ease: "power2.out" }, 1.6)
+        tl.to(lines, { autoAlpha: 1, y: 0, stagger: 0.25, duration: 0.9, ease: "power2.out" }, 1.6)
           .to(w1rest, { autoAlpha: 1, y: 0, stagger: 0.2, duration: 0.6 }, 3.2)
           .to(apla, { clipPath: "inset(0% 0% 0% 0%)", duration: 2.5, ease: "power1.inOut" }, 5)
           .to(aplaRest[aplaRest.length - 1], { autoAlpha: 1, y: 0, duration: 0.6 }, 6.6)
-          .to(gs.lines, { yPercent: 0, stagger: 0.2, duration: 0.9, ease: "power2.out" }, 7)
+          .to(goal, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power2.out" }, 7)
           .to(aplaRest.slice(0, -1), { autoAlpha: 1, y: 0, stagger: 0.2, duration: 0.6 }, 8)
           .to({}, { duration: 1 }, 9);
       });

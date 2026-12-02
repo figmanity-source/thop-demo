@@ -1,27 +1,28 @@
 "use client";
 import type { ReactNode } from "react";
+import { ArrowIcon } from "@/components/thop/icons";
+import { EnquireButton } from "@/components/thop/EnquireButton";
 
 /** Ref: .primary-button — pill, 2.63rem high, label + arrow that slides in on hover. Chrome variant here. */
-export function PillButton({ children, href = "#", variant = "chrome", className = "" }: { children: ReactNode; href?: string; variant?: "chrome" | "glass" | "dark"; className?: string }) {
-  return (
-    <a href={href} className={`nh-pill nh-pill--${variant} ${className}`}>
+export function PillButton({ children, href, className = "" }: { children: ReactNode; href?: string; className?: string }) {
+  const classes = `nh-pill liquid-glass-btn ${className}`;
+  const label = (
+    <>
       <span className="nh-pill_label">{children}</span>
       <span className="nh-pill_icon" aria-hidden>
         <Arrow />
       </span>
-    </a>
+    </>
   );
+  return href ? <a href={href} className={classes}>{label}</a> : <EnquireButton className={classes}>{label}</EnquireButton>;
 }
 
-/** Ref: .pill-btn "Get in touch" — 4 dots that spin into an arrow on hover. */
-export function DotsButton({ children, href = "#", className = "" }: { children: ReactNode; href?: string; className?: string }) {
+export function JourneyButton({ children, className = "", onOpen }: { children: ReactNode; className?: string; onOpen?: () => void }) {
   return (
-    <a href={href} className={`dots-btn ${className}`}>
-      <span className="dots" aria-hidden>
-        <i /><i /><i /><i />
-      </span>
+    <EnquireButton className={`nh-journey-button liquid-glass-btn ${className}`} onOpen={onOpen}>
       <span>{children}</span>
-    </a>
+      <ArrowIcon />
+    </EnquireButton>
   );
 }
 

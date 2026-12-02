@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "./content";
+import { JourneyButton } from "./ui";
 
 /** Builds one SVG outline of pills joined by curved "necks" — same geometry as the reference nav_menu-bg path. */
 function gooPath(bounds: number[], W: number, H = 42) {
@@ -53,7 +54,7 @@ export default function Header() {
 
   return (
     <div role="banner" className={`nav ${open ? "nh-open" : ""}`} data-nav>
-      <a href="#nhd-top" className="nav_brand" aria-label="BIOVITY home">
+      <a href="/" className="nav_brand" aria-label="BIOVITY home">
         <img src="/waitlist/biovity.png" alt="BIOVITY" width={216} height={49} />
         <span className="nav_brand-sub">Biological Longevity Centre</span>
       </a>
@@ -81,7 +82,7 @@ export default function Header() {
             )
           )}
         </div>
-        <a href="#closing" className="nav_cta">{NAV.cta}</a>
+        <JourneyButton className="nav_cta">{NAV.cta}</JourneyButton>
       </div>
       <button className="nav_burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         <span /><span /><span />
@@ -90,7 +91,7 @@ export default function Header() {
         {NAV.links.map((l, i) => (
           <a key={l.label} href={l.href} onClick={() => setOpen(false)} style={{ transitionDelay: `${0.05 * i + 0.1}s` }}>{l.label}</a>
         ))}
-        <a href="#closing" className="nav_mobile-cta" onClick={() => setOpen(false)}>{NAV.cta}</a>
+        <JourneyButton className="nav_mobile-cta" onOpen={() => setOpen(false)}>{NAV.cta}</JourneyButton>
       </div>
     </div>
   );

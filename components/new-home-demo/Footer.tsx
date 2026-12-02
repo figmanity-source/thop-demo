@@ -7,10 +7,6 @@ export default function Footer() {
         <div className="container footer_grid">
           <div className="footer_left">
             <img className="footer_logo" src="/waitlist/thop.png" alt="THOP" width={278} height={91} />
-            <div className="footer_deco" aria-hidden>
-              <span className="footer_sq"><i /></span>
-              <span className="footer_ci" />
-            </div>
           </div>
           <div className="footer_right">
             <div className="footer_office">
