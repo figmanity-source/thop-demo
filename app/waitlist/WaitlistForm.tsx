@@ -72,7 +72,7 @@ export function WaitlistForm() {
           <input name="phone" type="tel" autoComplete="tel" maxLength={waitlistLimits.phone} required />
         </label>
         <RefractiveGlassButton type="submit">
-          {status === "loading" ? "Submitting…" : "Request Early Access"}
+          {status === "loading" ? "Submitting…" : "REQUEST EARLY ACCESS"}
         </RefractiveGlassButton>
       </fieldset>
       <p className={styles.feedback} data-error={status === "error"} role="status">{feedback}</p>

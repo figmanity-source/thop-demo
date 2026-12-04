@@ -56,14 +56,42 @@
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
+.sweepClip, .reflection {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sweepClip { overflow: hidden; border-radius: inherit; }
+.reflection {
+  opacity: 0;
+  background: linear-gradient(119deg, transparent 20%, #fff2 38%, #fff6 50%, #fff2 62%, transparent 80%);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button:not(:disabled):hover:not(:active) {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow:
+      0 0 0 1px #30303055,
+      0 6px 13px rgba(0, 0, 0, 0.18),
+      inset 3px 0 7px #1616163a,
+      inset -3px 0 7px #1616163a;
+  }
   .button:not(:disabled):hover::after { opacity: 1; }
-  .button:not(:disabled):hover::before { filter: brightness(1.08); }
+  .button:not(:disabled):hover::before { filter: brightness(1.12); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .button::before { transition: filter 180ms ease; }
-  .button::after { transition: opacity 180ms ease; }
+  .button {
+    --glass-easing: cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 500ms var(--glass-easing), box-shadow 500ms var(--glass-easing);
+  }
+  .button::before { transition: filter 500ms var(--glass-easing); }
+  .button::after { transition: opacity 500ms var(--glass-easing); }
+  .button:not(:disabled):active {
+    transform: scale(.98);
+    transition-duration: 120ms, 500ms;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {

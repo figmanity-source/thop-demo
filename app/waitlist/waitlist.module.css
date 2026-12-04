@@ -117,11 +117,6 @@ html:has(.page), body:has(.page) {
   cursor: pointer;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .fields button { transition: scale 170ms ease; }
-  .fields button:not(:disabled):active { scale: .97; }
-}
-
 .fields :is(input, button):focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
 .fields button:disabled { cursor: default; }
 .feedback { position: absolute; inset: 100% 0 auto; margin: 8px 0 0; font-size: 14px; font-weight: 600; }
