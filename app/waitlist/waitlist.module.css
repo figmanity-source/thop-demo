@@ -5,12 +5,17 @@
   font-display: swap;
 }
 
+html:has(.page), body:has(.page) {
+  background-color: #636464;
+}
+
 .page {
   --unit: min(1vw, 1.78svh);
   --edge: clamp(24px, 3.7vw, 76px);
   display: flex;
   flex-direction: column;
   min-height: 100svh;
+  min-height: 100dvh;
   background: #a4a5a5 url("/waitlist/metal-background.webp") center / 100% 100% no-repeat;
   color: #101010;
   color-scheme: light;
@@ -18,17 +23,26 @@
 }
 
 .header {
+  --logo-inset: 2.75vw;
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding: clamp(7px, .75vw, 15px) 2.75vw 0;
+  padding: clamp(7px, .75vw, 15px) var(--logo-inset) 0;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 var(--logo-inset);
   border-bottom: 1px solid #18181885;
+  pointer-events: none;
 }
 
 .biovity, .thop { display: block; height: auto; max-width: 100%; }
-.thop { width: clamp(115px, 14.6vw, 278px); }
-.biovity { width: clamp(92px, 11.4vw, 216px); }
+.thop { width: clamp(115px, 14.6vw, 278px); translate: 0 calc(2.2% + 1px); }
+.biovity { width: clamp(92px, 11.4vw, 216px); translate: 0 calc(2% + 1px); }
 
 .layout {
   flex: 1;
@@ -72,7 +86,7 @@
 
 .fields { display: grid; gap: clamp(15px, calc(1.75 * var(--unit)), 34px); min-width: 0; margin: 0; padding: 0; border: 0; }
 .fields label { display: grid; gap: clamp(6px, calc(.65 * var(--unit)), 12px); text-transform: uppercase; }
-.fields label, .fields button { font-size: clamp(16px, calc(1.7 * var(--unit)), 32px); }
+.fields label { font-size: clamp(16px, calc(1.7 * var(--unit)), 32px); }
 .fields input, .fields button {
   width: 100%;
   min-height: clamp(38px, calc(3.88 * var(--unit)), 75px);
@@ -90,12 +104,64 @@
   -webkit-text-fill-color: #101010;
 }
 .fields button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
   margin-top: calc(1.45 * var(--unit));
-  background: #ffffff80;
+  background:
+    linear-gradient(180deg, #b9c9d349, transparent 25%, transparent 68%, #dceaf35e),
+    linear-gradient(180deg, #42525d5c, #4f606a64 50%, #697e8b49);
+  -webkit-backdrop-filter: blur(12px) saturate(.85);
+  backdrop-filter: blur(12px) saturate(.85);
+  box-shadow:
+    0 0 0 1px #24313b70,
+    0 3px 7px #222c3452,
+    inset 0 3px 6px #e9f5ff34,
+    inset 0 -4px 7px #edf7ff45;
+  color: #f6f9fb;
+  font-size: clamp(14px, calc(1.56 * var(--unit)), 29px);
+  font-weight: 500;
   cursor: pointer;
-  text-transform: uppercase;
 }
-.fields button:hover:not(:disabled) { background: #ffffffb0; }
+
+.fields button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: clamp(1.5px, .12vw, 2.5px);
+  background: linear-gradient(180deg, #f4fbff 0%, #d5e4eeaf 14%, #34455160 49%, #56677278 62%, #f4fbff 100%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.fields button svg { width: .85em; height: .85em; flex: none; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fields button::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 30%, #eaf7ff24 43%, #f5fcff60 50%, #eaf7ff24 57%, transparent 70%);
+    opacity: 0;
+    transform: translateX(-75%);
+    transition: opacity 220ms ease, transform 760ms cubic-bezier(.2, .65, .3, 1);
+  }
+
+  .fields button:not(:disabled):hover::after {
+    opacity: 1;
+    transform: translateX(55%);
+  }
+}
+
 .fields :is(input, button):focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
 .fields button:disabled { cursor: default; }
 .feedback { position: absolute; inset: 100% 0 auto; margin: 8px 0 0; font-size: 14px; font-weight: 600; }
@@ -109,7 +175,7 @@
     background-position: center, left center;
     background-size: 100% 100%, 175% 100%;
   }
-  .header { align-items: center; padding: 12px var(--edge); }
+  .header { --logo-inset: var(--edge); padding-top: 12px; }
   .thop { width: clamp(96px, 28vw, 150px); }
   .biovity { width: clamp(78px, 23vw, 124px); }
   .layout { grid-template-columns: minmax(0, 1fr); padding-block: clamp(24px, 6vw, 40px) 36px; gap: clamp(24px, 6vw, 44px); }
