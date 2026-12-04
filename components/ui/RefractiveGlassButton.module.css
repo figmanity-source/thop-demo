@@ -1,0 +1,80 @@
+﻿.button {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+  color: #F5F5F5;
+  background:
+    linear-gradient(90deg, #24242430, transparent 14% 86%, #24242430),
+    linear-gradient(180deg, rgba(35, 35, 35, 0.35), rgba(80, 80, 80, 0.18) 58%, #77777769);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow:
+    0 0 0 1px #30303055,
+    0 4px 10px rgba(0, 0, 0, 0.18),
+    inset 3px 0 7px #1616163a,
+    inset -3px 0 7px #1616163a;
+}
+
+.button::before,
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.button::before {
+  z-index: 1;
+  padding: clamp(1.5px, .15vw, 2.5px);
+  background:
+    radial-gradient(ellipse 60% 35% at 50% 100%, rgba(255, 255, 255, 0.95) 28%, #ffffffed 55%, transparent 100%),
+    radial-gradient(ellipse 56% 28% at 50% 0%, rgba(255, 255, 255, 0.70) 14%, #ffffff86 48%, transparent 100%),
+    linear-gradient(180deg, #dedede5c, #45454560 49%, #dedede68);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.button::after {
+  z-index: -1;
+  opacity: .86;
+  background: radial-gradient(ellipse 72% 80% at 50% 110%, rgba(255, 255, 255, 0.28), #ffffff2e 53%, transparent 100%);
+}
+
+.label {
+  position: relative;
+  text-shadow: 0 1px 1px #00000038;
+}
+
+@supports (background-clip: text) {
+  .label {
+    color: transparent;
+    background: linear-gradient(180deg, #F5F5F5 12%, #e8e8e8 88%);
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 1px 0 #00000036);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:not(:disabled):hover::after { opacity: 1; }
+  .button:not(:disabled):hover::before { filter: brightness(1.08); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button::before { transition: filter 180ms ease; }
+  .button::after { transition: opacity 180ms ease; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .button {
+    background-color: #555555;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .button { outline: 1px solid ButtonText; }
+  .label { color: ButtonText; background: none; filter: none; }
+}
