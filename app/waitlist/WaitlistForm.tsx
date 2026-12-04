@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { ArrowIcon } from "@/components/thop/icons";
 import { parseWaitlistFields, waitlistLimits } from "./fields";
 import styles from "./waitlist.module.css";
 
@@ -73,7 +72,6 @@ export function WaitlistForm() {
         </label>
         <button type="submit">
           {status === "loading" ? "Submitting…" : "Request Early Access"}
-          <ArrowIcon />
         </button>
       </fieldset>
       <p className={styles.feedback} data-error={status === "error"} role="status">{feedback}</p>

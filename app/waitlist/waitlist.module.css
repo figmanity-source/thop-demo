@@ -110,21 +110,19 @@ html:has(.page), body:has(.page) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .65em;
   margin-top: calc(1.45 * var(--unit));
   background:
-    linear-gradient(180deg, #b9c9d349, transparent 25%, transparent 68%, #dceaf35e),
-    linear-gradient(180deg, #42525d5c, #4f606a64 50%, #697e8b49);
+    linear-gradient(180deg, #ffffff33, transparent 48%, #ffffff1f),
+    #e4e4e48f;
   -webkit-backdrop-filter: blur(12px) saturate(.85);
   backdrop-filter: blur(12px) saturate(.85);
   box-shadow:
-    0 0 0 1px #24313b70,
-    0 3px 7px #222c3452,
-    inset 0 3px 6px #e9f5ff34,
-    inset 0 -4px 7px #edf7ff45;
-  color: #f6f9fb;
+    0 2px 5px #222c3426,
+    inset 0 1px 3px #e9f5ff1f;
+  color: #101010;
   font-size: clamp(14px, calc(1.56 * var(--unit)), 29px);
   font-weight: 500;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
@@ -134,13 +132,11 @@ html:has(.page), body:has(.page) {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  padding: clamp(1.5px, .12vw, 2.5px);
-  background: linear-gradient(180deg, #f4fbff 0%, #d5e4eeaf 14%, #34455160 49%, #56677278 62%, #f4fbff 100%);
+  padding: 1px;
+  background: linear-gradient(135deg, #f4fbffe8, #d5e4ee69 34%, #d5e4ee00 55%, #d5e4ee38 76%, #f4fbffe8);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
 }
-
-.fields button svg { width: .85em; height: .85em; flex: none; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .fields button::after {
