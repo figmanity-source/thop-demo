@@ -817,7 +817,7 @@ export function Centre({ canvasRef }: { canvasRef: CanvasRef }) {
         <SectionHead>THE BIOVITY CENTRE</SectionHead>
         <Display lines={["A calm space in Mumbai,", "designed for clarity."]} />
         <p className="body">Quiet. Private. Discreet. Your consultation, tests, results and treatment, all under one roof.</p>
-        <a className="pill" href={centreHref} style={{ alignSelf: "flex-start" }}>
+        <a className="pill glass-pill" href={centreHref} style={{ alignSelf: "flex-start" }}>
           VISIT THE CENTRE <ArrowIcon />
         </a>
       </div>
