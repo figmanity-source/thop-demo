@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { LiquidGlassButton, LiquidGlassEffects } from "@/components/ui/LiquidGlassButton";
 import { parseWaitlistFields, waitlistLimits } from "./fields";
 import styles from "./waitlist.module.css";
 
@@ -18,7 +17,7 @@ export function WaitlistForm() {
     if (submitting.current) return;
     const fields = parseWaitlistFields(Object.fromEntries(new FormData(event.currentTarget)));
     if (!fields) {
-      setFeedback("Enter your name and a valid email address.");
+      setFeedback("Enter your name, a valid email address, and a valid phone number.");
       setStatus("error");
       return;
     }
@@ -68,13 +67,12 @@ export function WaitlistForm() {
           <input name="email" type="email" autoComplete="email" maxLength={waitlistLimits.email} required />
         </label>
         <label>
-          Message
-          <textarea name="message" rows={2} maxLength={waitlistLimits.message} />
+          Phone
+          <input name="phone" type="tel" autoComplete="tel" maxLength={waitlistLimits.phone} required />
         </label>
-        <LiquidGlassButton type="submit">{status === "loading" ? "JOINING…" : "JOIN THE WAITLIST"}</LiquidGlassButton>
+        <button type="submit">{status === "loading" ? "Submitting…" : "Request early access"}</button>
       </fieldset>
       <p className={styles.feedback} data-error={status === "error"} role="status">{feedback}</p>
-      <LiquidGlassEffects />
     </form>
   );
 }
