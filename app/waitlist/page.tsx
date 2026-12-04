@@ -12,8 +12,8 @@ export default function WaitlistPage() {
   return (
     <div className={styles.page}>
       <div className={styles.header} role="banner">
-        <Image className={styles.thop} src="/waitlist/thop.png" width={278} height={91} alt="THOP" priority />
-        <Image className={styles.biovity} src="/waitlist/biovity.png" width={216} height={49} alt="BIOVITY" priority />
+        <Image className={styles.thop} src="/waitlist/thop_logo.svg" width={340} height={108} alt="THOP" priority />
+        <Image className={styles.biovity} src="/waitlist/biovity_logo.svg" width={838} height={107} alt="BIOVITY" priority />
       </div>
       <main className={styles.layout}>
         <section className={styles.copy} aria-labelledby="waitlist-title">

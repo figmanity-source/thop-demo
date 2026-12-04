@@ -24,6 +24,7 @@ html:has(.page), body:has(.page) {
 
 .header {
   --logo-inset: 2.75vw;
+  --thop-width: clamp(115px, 14.6vw, 278px);
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -35,14 +36,15 @@ html:has(.page), body:has(.page) {
 .header::after {
   content: "";
   position: absolute;
-  inset: auto 0 0 var(--logo-inset);
+  /* The base of the T starts 8% into the THOP artwork. */
+  inset: auto 0 0 calc(var(--logo-inset) + var(--thop-width) * .08);
   border-bottom: 1px solid #18181885;
   pointer-events: none;
 }
 
 .biovity, .thop { display: block; height: auto; max-width: 100%; }
-.thop { width: clamp(115px, 14.6vw, 278px); translate: 0 calc(2.2% + 1px); }
-.biovity { width: clamp(92px, 11.4vw, 216px); translate: 0 calc(2% + 1px); }
+.thop { width: var(--thop-width); translate: 0 clamp(2px, .18vw, 4px); }
+.biovity { width: clamp(92px, 11.4vw, 216px); }
 
 .layout {
   flex: 1;
@@ -130,8 +132,7 @@ html:has(.page), body:has(.page) {
     background-position: center, left center;
     background-size: 100% 100%, 175% 100%;
   }
-  .header { --logo-inset: var(--edge); padding-top: 12px; }
-  .thop { width: clamp(96px, 28vw, 150px); }
+  .header { --logo-inset: var(--edge); --thop-width: clamp(96px, 28vw, 150px); padding-top: 12px; }
   .biovity { width: clamp(78px, 23vw, 124px); }
   .layout { grid-template-columns: minmax(0, 1fr); padding-block: clamp(24px, 6vw, 40px) 36px; gap: clamp(24px, 6vw, 44px); }
   .copy { padding-inline: var(--edge); }
