@@ -112,13 +112,16 @@ html:has(.page), body:has(.page) {
   justify-content: center;
   margin-top: calc(1.45 * var(--unit));
   background:
-    linear-gradient(180deg, #ffffff33, transparent 48%, #ffffff1f),
-    #e4e4e48f;
-  -webkit-backdrop-filter: blur(12px) saturate(.85);
-  backdrop-filter: blur(12px) saturate(.85);
+    radial-gradient(ellipse at 85% 115%, #fff8, transparent 56%),
+    linear-gradient(170deg, #ffffff59, #ffffff10 46%, #e6eff329 68%, #ffffff49),
+    #e4e4e449;
+  -webkit-backdrop-filter: blur(8px) saturate(1.14);
+  backdrop-filter: blur(8px) saturate(1.14);
   box-shadow:
     0 2px 5px #222c3426,
-    inset 0 1px 3px #e9f5ff1f;
+    inset 0 1px 2px #fff9,
+    inset 0 5px 10px #25334328,
+    inset 0 -3px 6px #f7fcff69;
   color: #101010;
   font-size: clamp(14px, calc(1.56 * var(--unit)), 29px);
   font-weight: 500;
@@ -133,9 +136,14 @@ html:has(.page), body:has(.page) {
   border-radius: inherit;
   pointer-events: none;
   padding: 1px;
-  background: linear-gradient(135deg, #f4fbffe8, #d5e4ee69 34%, #d5e4ee00 55%, #d5e4ee38 76%, #f4fbffe8);
+  background: linear-gradient(158deg, #fff, #d5e4ee78 32%, #d5e4ee33 54%, #d5e4ee84 75%, #fff);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fields button { transition: scale 170ms ease; }
+  .fields button:not(:disabled):active { scale: .97; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -147,7 +155,7 @@ html:has(.page), body:has(.page) {
     border-radius: inherit;
     pointer-events: none;
     background: linear-gradient(112deg, transparent 30%, #eaf7ff24 43%, #f5fcff60 50%, #eaf7ff24 57%, transparent 70%);
-    opacity: 0;
+    opacity: .34;
     transform: translateX(-75%);
     transition: opacity 220ms ease, transform 760ms cubic-bezier(.2, .65, .3, 1);
   }
